@@ -1,0 +1,115 @@
+import type { ModuleReview } from '../types'
+
+export const review: ModuleReview = {
+  module: 6,
+  quiz: [
+    {
+      q: '¿Cuál es el orden correcto de los precursores eritroides?',
+      options: [
+        'Proeritroblasto → eritroblasto policromatófilo → basófilo → ortocromático → reticulocito',
+        'Proeritroblasto → eritroblasto basófilo → policromatófilo → ortocromático → reticulocito → eritrocito',
+        'UFC-E → reticulocito → proeritroblasto → eritrocito',
+        'Eritroblasto basófilo → proeritroblasto → ortocromático → policromatófilo',
+      ],
+      answer: 1,
+      explain: 'La secuencia sigue el color del citoplasma: basófilo (azul) → policromatófilo (azul + rosa) → ortocromático (rosa) y luego la pérdida del núcleo (reticulocito) y la maduración final.',
+    },
+    {
+      q: '¿Por qué el eritroblasto policromatófilo tiene áreas azules y rosas?',
+      options: [
+        'Por la presencia simultánea de polirribosomas (basofilia) y hemoglobina (acidofilia)',
+        'Porque tiene dos núcleos',
+        'Por los gránulos primarios',
+        'Por un artefacto de la tinción',
+      ],
+      answer: 0,
+      explain: 'Según el texto, la basofilia se debe a la abundante cantidad de polirribosomas y la acidofilia al depósito de hemoglobina.',
+    },
+    {
+      q: '¿Qué indica la zona pálida del citoplasma del eritroblasto basófilo?',
+      options: ['El núcleo picnótico', 'El complejo de Golgi', 'Una vacuola lipídica', 'Hemoglobina'],
+      answer: 1,
+      explain: 'El citoplasma es intensamente basófilo, excepto en un área pálida donde se encuentra el complejo de Golgi (flecha delgada de la Fig. 6B).',
+    },
+    {
+      q: '¿Quién fagocita el núcleo expulsado del eritroblasto ortocromático?',
+      options: ['Un neutrófilo', 'Una célula reticular adventicia', 'El macrófago del islote eritroide', 'El endotelio del sinusoide'],
+      answer: 2,
+      explain: 'El núcleo se expulsa rodeado de un halo de citoplasma y es fagocitado por el macrófago central del islote eritroide (Fig. 3).',
+    },
+    {
+      q: 'La condensación nuclear del eritroblasto…',
+      options: [
+        'Es idéntica a la apoptosis',
+        'Es idéntica a la mitosis',
+        'Es diferente de ambas, pero comparte cambios en láminas e histonas (como la mitosis) y activación de caspasa 3 (como la apoptosis)',
+        'No involucra ninguna enzima',
+      ],
+      answer: 2,
+      explain: 'Es un proceso propio que «toma prestados» mecanismos de la mitosis y de la apoptosis.',
+    },
+    {
+      q: '¿En cuánto tiempo madura un reticulocito en la circulación?',
+      options: ['2–4 horas', '24–48 horas', '7–10 días', '120 días'],
+      answer: 1,
+      explain: 'Los reticulocitos se liberan a la circulación y maduran en 24–48 h, al terminar la síntesis de hemoglobina.',
+    },
+    {
+      q: '¿Para qué sirve la reserva de reticulocitos de la médula ósea?',
+      options: [
+        'Para fagocitar bacterias',
+        'Para liberarse ante una gran pérdida de eritrocitos, como en las hemorragias agudas',
+        'Para producir EPO',
+        'Para formar plaquetas',
+      ],
+      answer: 1,
+      explain: 'Es una reserva permanente que se libera cuando hay una gran pérdida de eritrocitos.',
+    },
+    {
+      q: '¿Qué tamaño tiene el proeritroblasto según el capítulo?',
+      options: ['10–15 µm', '12–15 µm', '16–18 µm', '20–25 µm'],
+      answer: 3,
+      explain: 'Proeritroblasto 20–25 µm; basófilo 16–18; policromatófilo 12–15; ortocromático 10–15.',
+    },
+    {
+      q: '¿Cuál de estos estadios eritroides ya NO se divide?',
+      options: ['Proeritroblasto', 'Eritroblasto basófilo', 'Eritroblasto policromatófilo', 'Eritroblasto ortocromático'],
+      answer: 3,
+      explain: 'Los policromatófilos «se dividen y diferencian» a ortocromáticos, que ya no se dividen: su núcleo picnótico será expulsado.',
+    },
+    {
+      q: '(Ampliación) Un perro sufrió una hemorragia aguda hace 24 h y casi no tiene reticulocitos. ¿Qué se concluye?',
+      options: ['Que su médula está enferma', 'Nada definitivo todavía: la reticulocitosis tarda 3–4 días en aparecer, así que hay que repetir el análisis', 'Que es un caballo', 'Que la anemia es por falta de hierro'],
+      answer: 1,
+      explain: 'Toda anemia aguda parece no regenerativa al principio; la reticulocitosis se hace evidente a los 3–4 días y tiene su pico a los ~7–10 (MSD; USask).',
+    },
+    {
+      q: '(Ampliación) ¿Por qué en el gato solo se cuentan los reticulocitos agregados?',
+      options: ['Porque los punteados no existen', 'Porque los agregados pasan a punteados en 12–24 h y los punteados persisten días: solo los agregados reflejan la respuesta actual', 'Porque los agregados son leucocitos', 'Porque los punteados son artefactos'],
+      answer: 1,
+      explain: 'Los punteados viven ~7 días (hasta 21) y reflejan una regeneración pasada (eClinPath).',
+    },
+    {
+      q: '(Ampliación) ¿Cómo se evalúa si la anemia de un caballo es regenerativa?',
+      options: ['Con el recuento de reticulocitos, como en el perro', 'Con los macrocitos (aumento del VCM y del RDW), la evolución del hematocrito y, si hace falta, la médula ósea', 'No se puede evaluar de ninguna forma', 'Contando eritrocitos nucleados'],
+      answer: 1,
+      explain: 'El caballo casi no libera reticulocitos a la sangre; el VCM y el RDW suben hacia el día 14 y llegan al pico a los 21–28 días (eClinPath).',
+    },
+  ],
+  cards: [
+    { id: 'm6-1', module: 6, front: 'Camino completo de la eritropoyesis', back: 'UFC-GEMM → (UFC-MegE) → CMHem-E → UFC-E → proeritroblasto → eritroblasto basófilo → policromatófilo → ortocromático (normoblasto) → reticulocito → eritrocito.' },
+    { id: 'm6-2', module: 6, front: 'Proeritroblasto: tamaño, núcleo y citoplasma', back: '20–25 µm, ovalado. Núcleo grande, central, con 1–2 nucléolos. Citoplasma moderadamente basófilo.' },
+    { id: 'm6-3', module: 6, front: 'Eritroblasto basófilo: rasgos', back: '16–18 µm. Núcleo más pequeño y denso, sin nucléolo evidente. Citoplasma intensamente basófilo con área pálida (Golgi).' },
+    { id: 'm6-4', module: 6, front: 'Eritroblasto policromatófilo: rasgos', back: '12–15 µm. Áreas basófilas (polirribosomas) + acidófilas (hemoglobina). Núcleo ≈ ½ del volumen celular.' },
+    { id: 'm6-5', module: 6, front: 'Eritroblasto ortocromático (normoblasto): rasgos', back: '10–15 µm. Citoplasma acidófilo. Núcleo pequeño, picnótico y excéntrico, que se expulsa.' },
+    { id: 'm6-6', module: 6, front: '¿Qué es un reticulocito?', back: 'Eritrocito inmaduro, sin núcleo, con algunos ribosomas y mitocondrias. Madura en sangre en 24–48 h. Hay una reserva medular para hemorragias agudas.' },
+    { id: 'm6-7', module: 6, front: 'Tres tendencias de la eritropoyesis', back: '1) El tamaño celular baja. 2) El núcleo se achica, se condensa y se expulsa. 3) Los ribosomas bajan y la hemoglobina sube → el eritrocito es acidófilo.' },
+    { id: 'm6-8', module: 6, front: 'Condensación nuclear eritroide vs. mitosis y apoptosis', back: 'Es distinta de ambas; comparte cambios en láminas e histonas (mitosis) y activación de caspasa 3 (apoptosis).' },
+    { id: 'm6-9', module: 6, front: '¿Qué es un islote eritroide?', back: 'Un macrófago central rodeado por precursores eritroides, cerca del sinusoide. Fagocita los núcleos expulsados.' },
+    { id: 'm6-10', module: 6, front: '¿Qué significa «ortocromático»?', back: '«Color correcto»: el citoplasma ya tiene el color (acidófilo) del eritrocito maduro.' },
+    { id: 'm6-11', module: 6, front: '¿Sobre qué células actúa la EPO en la Fig. 5?', back: 'Sobre la CMHem-E y la UFC-E (estimula la producción de eritrocitos).' },
+    { id: 'm6-12', module: 6, front: '(Ampliación) Anemia regenerativa: cuándo y cómo se ve', back: 'Reticulocitosis a los 3–4 días, pico a los ~7–10. Perro: todos los reticulocitos (no regenerativa si < ~60–92 mil/µL). Gato: solo agregados (< ~50–61 mil/µL). Caballo: no sirven; se usan el VCM, el RDW y el hematocrito seriado.' },
+    { id: 'm6-13', module: 6, front: '(Ampliación) Vida del eritrocito por especie', back: 'Perro 110–120 d; gato 65–76 d; caballo 140–150 d; bovino ~160 d; cabra ~125 d; oveja ~110–120 d; cerdo ~86 d; llama ~60 d.' },
+    { id: 'm6-14', module: 6, front: '(Ampliación) Hepcidina y ferroportina', back: 'La ferroportina es el único exportador de hierro; la hepcidina (hígado) la degrada. Más hepcidina (inflamación) → menos hierro disponible; la EPO, vía eritroferrona, baja la hepcidina.' },
+  ],
+}

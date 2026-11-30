@@ -1,0 +1,116 @@
+import type { ModuleReview } from '../types'
+
+export const review: ModuleReview = {
+  module: 4,
+  quiz: [
+    {
+      q: '¿Qué afirma el capítulo sobre la cantidad y la actividad de las CMHem en la médula ósea?',
+      options: [
+        'Son la población nucleada más abundante y se dividen continuamente',
+        'Son escasas en relación con las otras células nucleadas y muchas están en G0',
+        'Solo existen durante la vida fetal',
+        'Están siempre en fase S',
+      ],
+      answer: 1,
+      explain: 'La cantidad de CMHem es baja respecto de los otros tipos celulares nucleados y muchas se mantienen en G0, sin realizar mitosis.',
+    },
+    {
+      q: '¿Qué dos poblaciones forma la CMHem al diferenciarse?',
+      options: ['UFC-MegE y UFC-GM', 'CMLT y CMLB', 'CML/PL y UFC-GEMM', 'CMHem-E y UFC-E'],
+      answer: 2,
+      explain: 'Las CMHem originan las células madre linfoides (CML o PL) y la UFC-GEMM (progenitora mieloide).',
+    },
+    {
+      q: '¿Qué capacidad tienen las CML y las UFC-GEMM que NO tienen?',
+      options: ['Proliferar', 'Diferenciarse', 'Autorrenovarse', 'Formar colonias'],
+      answer: 2,
+      explain: 'Son «pluripotentes» (más precisamente multipotentes) pero no tienen capacidad para autorrenovarse.',
+    },
+    {
+      q: '¿Dónde maduran los linfocitos B en los rumiantes?',
+      options: ['En el timo', 'En la bolsa de Fabricio', 'En las placas de Peyer', 'En el bazo fetal'],
+      answer: 2,
+      explain: 'En la mayoría de los domésticos las CMLB permanecen en la MO; en rumiantes se trasladan a las placas de Peyer; en aves, a la bolsa de Fabricio.',
+    },
+    {
+      q: 'La CMLT llega al timo…',
+      options: ['Por vía linfática desde el bazo', 'Circulando por la sangre desde la médula ósea', 'Por migración a través del tejido conectivo', 'No llega: madura en la MO'],
+      answer: 1,
+      explain: 'Las CMLT circulan por la sangre desde la MO hasta el timo, donde se diferencian a pro-T, pre-T y linfocitos T.',
+    },
+    {
+      q: '¿Qué originan las dos células madre derivadas de la UFC-GEMM?',
+      options: [
+        'UFC-MegE → linajes megacariocítico y eritroide; UFC-GM → UFC granulocítica y UFC monocítica',
+        'UFC-MegE → monocitos; UFC-GM → plaquetas',
+        'UFC-MegE → linfocitos; UFC-GM → eritrocitos',
+        'Ambas originan solo neutrófilos',
+      ],
+      answer: 0,
+      explain: 'Ver la pág. 194 y la Fig. 4.',
+    },
+    {
+      q: 'Las UFC de granulocitos forman…',
+      options: ['Una única colonia mixta', 'Tres colonias que dan mieloblastos basófilos, eosinófilos y neutrófilos', 'Colonias de monoblastos', 'Colonias de megacarioblastos'],
+      answer: 1,
+      explain: 'Forman tres colonias diferentes que dan origen a los mieloblastos basófilos, eosinófilos y neutrófilos.',
+    },
+    {
+      q: '¿Cuál es la potencialidad de la UFC monocítica?',
+      options: ['Pluripotente', 'Multipotente', 'Bipotente', 'Unipotente'],
+      answer: 3,
+      explain: 'La UFC monocítica es unipotente y origina los monoblastos (precursores de los monocitos).',
+    },
+    {
+      q: '¿Qué sinónimos de la Fig. 4 son correctos?',
+      options: ['PM = UFC-GEMM y PL = UFC-L', 'PM = UFC-L y PL = UFC-GEMM', 'CMP = UFC-E', 'UFC-MegE = UFC-GM'],
+      answer: 0,
+      explain: 'PM (progenitora mieloide) = UFC-GEMM; PL (progenitora linfoide) = UFC-L = CML; CMP = UFC-ML.',
+    },
+    {
+      q: 'Las pro-T y las pre-T…',
+      options: ['Se distinguen por sus gránulos', 'No se distinguen morfológicamente', 'Están en la médula ósea', 'Son células plasmáticas'],
+      answer: 1,
+      explain: 'El texto aclara que pro-T y pre-T no se distinguen morfológicamente.',
+    },
+    {
+      q: '(Ampliación) ¿Qué muestran la secuenciación de células individuales y el seguimiento de linajes sobre el árbol clásico?',
+      options: [
+        'Que el árbol es exacto y cada progenitor es una población homogénea',
+        'Que la diferenciación se parece más a un continuo, con poblaciones heterogéneas y una vía megacariocítica casi directa desde la HSC',
+        'Que los linfocitos derivan de la UFC-GM',
+        'Que las HSC no existen',
+      ],
+      answer: 1,
+      explain: 'El árbol sigue siendo útil como modelo, pero los datos modernos (ratón y humanos) muestran trayectorias graduales, poblaciones «puras» que en realidad son mezclas y HSC sesgadas hacia los megacariocitos.',
+    },
+    {
+      q: '(Ampliación) ¿Por qué la quiescencia (G0) protege a las CMHem?',
+      options: [
+        'Porque en G0 las células no necesitan energía',
+        'Porque salir de la quiescencia y dividirse les causa daño en el ADN y desgaste, y pocas divisiones pueden agotar su autorrenovación',
+        'Porque en G0 se convierten en progenitores',
+        'Porque solo en G0 pueden responder a la EPO',
+      ],
+      answer: 1,
+      explain: 'En ratón, forzar la salida de la quiescencia provoca daño en el ADN, y se estima que unas pocas divisiones bastan para perder la autorrenovación. La quiescencia preserva el «stock».',
+    },
+  ],
+  cards: [
+    { id: 'm4-1', module: 4, front: '¿Cuántas CMHem hay y en qué fase están?', back: 'Pocas en relación con las demás células nucleadas de la MO; muchas en G0 (sin mitosis).' },
+    { id: 'm4-2', module: 4, front: '¿Qué produce una CMHem al dividirse?', back: 'Nuevas CMHem (autorrenovación) y células que se diferencian a dos linajes: CML/PL (linfoide) y UFC-GEMM/PM (mieloide).' },
+    { id: 'm4-3', module: 4, front: 'CML y UFC-GEMM: ¿se autorrenuevan?', back: 'No. Son «pluripotentes» (en rigor, multipotentes) pero sin capacidad de autorrenovación.' },
+    { id: 'm4-4', module: 4, front: '¿Qué significa GEMM en UFC-GEMM?', back: 'Granulocítica, Eritroide, Monocítica, Megacariocítica.' },
+    { id: 'm4-5', module: 4, front: 'Ruta de maduración T', back: 'CML → CMLT → sangre → timo → pro-T → pre-T (indistinguibles morfológicamente) → linfocito T.' },
+    { id: 'm4-6', module: 4, front: 'Dónde madura la CMLB según la especie', back: 'Mayoría de los domésticos: médula ósea. Rumiantes: placas de Peyer. Aves: bolsa de Fabricio.' },
+    { id: 'm4-7', module: 4, front: '¿En qué se diferencia el linfocito B?', back: 'En célula plasmática, productora de anticuerpos.' },
+    { id: 'm4-8', module: 4, front: '¿Qué origina la UFC-MegE?', back: 'Los linajes megacariocítico (plaquetas) y eritroide (eritrocitos).' },
+    { id: 'm4-9', module: 4, front: '¿Qué origina la UFC-GM?', back: 'La UFC granulocítica (3 colonias: mieloblastos basófilos, eosinófilos y neutrófilos) y la UFC monocítica (unipotente → monoblastos).' },
+    { id: 'm4-10', module: 4, front: 'Sinónimos: PM, PL, CMP', back: 'PM = UFC-GEMM (progenitora mieloide); PL = CML = UFC-L (progenitora linfoide); CMP = UFC-ML (mielolinfoide).' },
+    { id: 'm4-11', module: 4, front: 'Potencialidad = …', back: 'El número de tipos de célula madura alcanzables desde esa célula. Disminuye en cada paso de la diferenciación.' },
+    { id: 'm4-12', module: 4, front: '¿Por qué conviene que las CMHem estén en G0?', back: '(Concepto extra) Así se protege al reservorio de los errores de replicación y del agotamiento; las divisiones masivas las hacen los progenitores.' },
+    { id: 'm4-13', module: 4, front: '(Ampliación) Árbol discreto frente a paisaje continuo', back: 'Clásico: clases discretas y bifurcaciones binarias. Moderno (células individuales): trayectorias continuas que se separan gradualmente, como bolas que ruedan por los valles de un paisaje de Waddington.' },
+    { id: 'm4-14', module: 4, front: '(Ampliación) LT-HSC, ST-HSC, MPP', back: 'LT-HSC: repueblan de por vida y en trasplantes secundarios. ST-HSC: repoblación transitoria. MPP: multipotentes sin autorrenovación duradera; sostienen gran parte de la producción diaria.' },
+    { id: 'm4-15', module: 4, front: '(Ampliación) ¿Cada cuánto se divide una CMHem?', back: 'Ratón: las durmientes ≈ cada 145 días (≈ 5 veces en la vida). Humanos: ≈ cada 40 semanas (estimación indirecta). Ante el estrés salen de G0 y luego vuelven al reposo.' },
+  ],
+}

@@ -1,0 +1,163 @@
+import type { ModuleReview } from '../types'
+
+export const review: ModuleReview = {
+  module: 2,
+  quiz: [
+    {
+      q: '¿Dónde se aloja la médula ósea?',
+      options: [
+        'Solo en la cavidad medular de los huesos largos',
+        'Entre las trabéculas de algunos huesos planos (ilion, esternón) y en la cavidad medular de ciertos huesos largos (fémur, húmero)',
+        'Solo en el endostio',
+        'En el periostio de todos los huesos',
+      ],
+      answer: 1,
+      explain: 'El texto da los dos «envases»: los espacios entre las trabéculas de huesos planos y la cavidad medular de huesos largos.',
+    },
+    {
+      q: '¿Cuál de estos sitios NO conserva MO roja en el animal adulto, según el capítulo?',
+      options: ['Esternón', 'Costillas', 'Diáfisis del fémur', 'Radio y tibia'],
+      answer: 3,
+      explain: 'La MO roja del adulto persiste en vértebras, esternón, escápulas, costillas, cráneo, pelvis y diáfisis del húmero y del fémur. Los huesos distales de los miembros tienen MO amarilla.',
+    },
+    {
+      q: 'Tras una hemorragia con gran pérdida de sangre…',
+      options: [
+        'La MO roja se transforma en amarilla',
+        'Parte de la MO amarilla se diferencia a roja',
+        'La MO deja de producir células',
+        'Solo el bazo responde',
+      ],
+      answer: 1,
+      explain: 'Ambos tipos de MO pueden interconvertirse: ante una gran pérdida de sangre, parte de la amarilla se diferencia a roja.',
+    },
+    {
+      q: '¿Qué forma el estroma del compartimento hematopoyético?',
+      options: [
+        'CMHem y UFC',
+        'Células reticulares, fibras reticulares, macrófagos y adipocitos',
+        'Solo células endoteliales',
+        'Eritrocitos y plaquetas',
+      ],
+      answer: 1,
+      explain: 'Las CMHem, las UFC y los linajes forman el parénquima; el estroma son las células reticulares (estromales), las fibras reticulares, los macrófagos y los adipocitos.',
+    },
+    {
+      q: '¿De qué está compuesta la sustancia fundamental de la MO?',
+      options: [
+        'Colágeno tipo I y elastina',
+        'Proteoglicanos y glicoproteínas multiadhesivas, especialmente fibronectina y laminina',
+        'Hidroxiapatita',
+        'Solo agua y sales',
+      ],
+      answer: 1,
+      explain: 'Texto de la pág. 190: proteoglicanos y glicoproteínas multiadhesivas (fibronectina y laminina, especialmente).',
+    },
+    {
+      q: '¿Cómo es la pared de los sinusoides de la MO?',
+      options: [
+        'Endotelio continuo sobre una lámina basal continua',
+        'Endotelio con poros con diafragma sobre una lámina basal discontinua',
+        'Músculo liso grueso',
+        'Epitelio estratificado',
+      ],
+      answer: 1,
+      explain: 'Las células endoteliales tienen poros con diafragma y se apoyan en una lámina basal discontinua.',
+    },
+    {
+      q: '¿Qué característica NO corresponde a las células reticulares adventicias?',
+      options: [
+        'Son un tipo especial de pericito',
+        'Expresan actina de músculo liso y son contráctiles',
+        'Secretan colágeno tipo III',
+        'Fagocitan los núcleos expulsados de los eritroblastos',
+      ],
+      answer: 3,
+      explain: 'Esa es una función del macrófago del islote eritroide. Las adventicias son pericitos contráctiles que secretan colágeno III, forman una red de sostén y pueden diferenciarse a adipocitos.',
+    },
+    {
+      q: '¿Qué fracción del sinusoide cubren las células reticulares adventicias en el perro y qué consecuencia tiene?',
+      options: [
+        '2/3, lo que reduce la salida de células',
+        '1/4, lo que deja más superficie disponible para que las células salgan a la circulación',
+        'La totalidad, lo que impide la salida',
+        '1/2, igual que en el ratón',
+      ],
+      answer: 1,
+      explain: 'Ratón ≈ 2/3 de la longitud; perro ≈ 1/4 de la superficie → mayor superficie disponible para la liberación de células.',
+    },
+    {
+      q: '¿Por dónde pasan las células maduras hacia la sangre?',
+      options: [
+        'A través de los poros con diafragma',
+        'Por las uniones intercelulares del endotelio',
+        'A través de la trabécula ósea',
+        'Por los vasos linfáticos',
+      ],
+      answer: 1,
+      explain: 'Las células hematopoyéticas maduras pasan a través de las uniones intercelulares del endotelio hacia el torrente sanguíneo.',
+    },
+    {
+      q: '¿Por qué la MO se considera un órgano linfoide primario?',
+      options: [
+        'Porque allí se encuentran los antígenos',
+        'Porque es el lugar de maduración y selección de los linfocitos B en la mayoría de los mamíferos',
+        'Porque produce anticuerpos',
+        'Porque allí maduran los linfocitos T',
+      ],
+      answer: 1,
+      explain: 'Los linfocitos T maduran en el timo; la MO es el sitio de maduración y selección de los linfocitos B (en la mayoría de los mamíferos).',
+    },
+    {
+      q: '(Ampliación) ¿Cómo moviliza el G-CSF las CMHem de la MO a la sangre?',
+      options: [
+        'Destruyendo los sinusoides',
+        'Reduciendo el CXCL12 del nicho, la señal que las retiene a través de su receptor CXCR4',
+        'Aumentando el número de osteoblastos',
+        'Convirtiendo la MO roja en amarilla',
+      ],
+      answer: 1,
+      explain: 'Las CMHem quedan retenidas por el CXCL12 (producido sobre todo por las células CAR/LepR+), que leen con el receptor CXCR4. El G-CSF baja el CXCL12; los antagonistas de CXCR4 (plerixafor) bloquean el receptor. Se usa para recolectar células madre por aféresis para trasplantes.',
+    },
+    {
+      q: '(Ampliación) ¿Qué ventaja tiene la biopsia con trocar sobre el aspirado de MO?',
+      options: [
+        'Da resultados en minutos',
+        'Muestra mejor la morfología de cada célula',
+        'Conserva la arquitectura: permite valorar la celularidad real, la mielofibrosis y las lesiones focales',
+        'No requiere anestesia',
+      ],
+      answer: 2,
+      explain: 'El aspirado es rápido y da excelente morfología celular; la biopsia conserva la arquitectura (celularidad, fibrosis, infiltrados focales, metástasis), pero requiere fijación y descalcificación.',
+    },
+    {
+      q: '(Ampliación) Un perro anémico tiene una relación M:E de 4:1 en la MO. ¿Qué se puede concluir solo con ese dato?',
+      options: [
+        'Que tiene hiperplasia mieloide con seguridad',
+        'Que tiene hipoplasia eritroide con seguridad',
+        'Nada definitivo: un cociente alto puede deberse a más mieloides, a menos eritroides o a ambos; hay que mirar la celularidad y el hemograma',
+        'Que la MO es normal',
+      ],
+      answer: 2,
+      explain: 'La M:E es un cociente. Con anemia no regenerativa y una M:E alta, lo más probable es la hipoplasia eritroide, pero hace falta el contexto (celularidad, neutrófilos en sangre).',
+    },
+  ],
+  cards: [
+    { id: 'm2-1', module: 2, front: '¿De qué está constituida la médula ósea?', back: 'Tejido conectivo reticular + células hematopoyéticas.' },
+    { id: 'm2-2', module: 2, front: '¿Dónde se ubica la MO?', back: 'Entre las trabéculas de algunos huesos planos (ilion, esternón) y en la cavidad medular de ciertos huesos largos (fémur, húmero).' },
+    { id: 'm2-3', module: 2, front: 'MO roja vs. MO amarilla', back: 'Roja: con actividad hematopoyética. Amarilla: gran cantidad de adipocitos, sin capacidad hematopoyética. La roja disminuye con la edad; pueden interconvertirse (hemorragia → amarilla a roja).' },
+    { id: 'm2-4', module: 2, front: 'Sitios con MO roja en el animal adulto', back: 'Vértebras, esternón, escápulas, costillas, huesos del cráneo, pelvis y diáfisis del húmero y del fémur.' },
+    { id: 'm2-5', module: 2, front: 'Los dos compartimentos de la MO', back: 'Compartimento hematopoyético (CH) y compartimento vascular (CV = sinusoides + vena central).' },
+    { id: 'm2-6', module: 2, front: 'Compartimento hematopoyético: componentes', back: 'Parénquima (CMHem, UFC, linajes) + estroma (células reticulares o estromales, fibras reticulares, macrófagos, adipocitos). El estroma forma columnas entre los sinusoides.' },
+    { id: 'm2-7', module: 2, front: 'Sustancia fundamental de la MO', back: 'Proteoglicanos y glicoproteínas multiadhesivas (sobre todo fibronectina y laminina).' },
+    { id: 'm2-8', module: 2, front: 'Recorrido de la sangre en la MO', back: 'Arterias nutricias → capilares sinusoides → vena central → sistema venoso.' },
+    { id: 'm2-9', module: 2, front: 'Pared del sinusoide medular', back: 'Endotelio con poros con diafragma, lámina basal discontinua y, por fuera, células reticulares adventicias.' },
+    { id: 'm2-10', module: 2, front: 'Células reticulares adventicias: 4 propiedades', back: '1) Pericitos especiales con prolongaciones que, con las fibras reticulares, forman una red de sostén. 2) Actina de músculo liso: contráctiles. 3) Secretan colágeno III. 4) Células madre que se diferencian a adipocitos (roja → amarilla).' },
+    { id: 'm2-11', module: 2, front: 'Cobertura adventicia: ratón vs. perro', back: 'Ratón ≈ 2/3 de la longitud del sinusoide; perro ≈ 1/4 de la superficie → en el perro hay más superficie para liberar células.' },
+    { id: 'm2-12', module: 2, front: '¿Cómo salen las células maduras a la sangre?', back: 'Atraviesan las uniones intercelulares del endotelio sinusoidal, desde el compartimento hematopoyético hacia el torrente sanguíneo.' },
+    { id: 'm2-13', module: 2, front: 'Fig. 3: ¿qué representan 1–6 y la flecha?', back: '1 compartimento vascular; 2 compartimento hematopoyético; 3 islote eritroide; 4 granulopoyesis; 5 megacariocito; 6 tejido óseo; flecha: plaquetas.' },
+    { id: 'm2-14', module: 2, front: '(Ampliación) Células CAR/LepR+', back: 'Células reticulares perivasculares (sobre todo perisinusoidales) que producen la mayor parte del CXCL12 y el SCF del nicho y originan adipocitos y osteoblastos. Corresponden en gran parte a las células reticulares adventicias del capítulo.' },
+    { id: 'm2-15', module: 2, front: '(Ampliación) Sitios de punción de MO', back: 'Perro y gato: húmero proximal (el más usado), cresta ilíaca dorsal (perros medianos a grandes), fémur proximal (gatos y razas miniatura). Grandes animales: esternón o costillas proximales.' },
+    { id: 'm2-16', module: 2, front: '(Ampliación) Relación M:E normal', back: 'Aprox. 1:1 a 2:1 en la mayoría de las especies (perro 0,75–2,5; gato 0,6–3,9; vaca 0,3–1,8; caballo 0,5–1,5, según el MSD Vet Manual). Se interpreta con la celularidad y el hemograma.' },
+  ],
+}

@@ -1,0 +1,120 @@
+import type { ModuleReview } from '../types'
+
+export const review: ModuleReview = {
+  module: 1,
+  quiz: [
+    {
+      q: '¿Qué es la hematopoyesis?',
+      options: [
+        'La destrucción de los eritrocitos viejos',
+        'La formación de los elementos formes de la sangre',
+        'La coagulación de la sangre',
+        'La formación del hueso',
+      ],
+      answer: 1,
+      explain: 'Es la formación de los elementos formes de la sangre, con una etapa prenatal y una posnatal.',
+    },
+    {
+      q: '¿Desde cuándo es hematopoyética la MO en la mayoría de los mamíferos domésticos?',
+      options: ['Solo desde el nacimiento', 'Desde aproximadamente la mitad de la etapa fetal y durante el resto de la vida', 'Solo en la vida adulta', 'Desde la gastrulación'],
+      answer: 1,
+      explain: 'Según el capítulo, desde ≈ la mitad de la etapa fetal, porque es el sitio de residencia de las CMHem.',
+    },
+    {
+      q: '¿Cuál de estas células NO deriva de las células madre mieloides según el capítulo?',
+      options: ['Mastocito', 'Célula dendrítica', 'Linfocito', 'Plaqueta'],
+      answer: 2,
+      explain: 'Las mieloides originan eritrocitos, plaquetas, monocitos, células dendríticas, granulocitos y mastocitos; los linfocitos vienen de las células madre linfoides.',
+    },
+    {
+      q: '¿Por qué la MO es también un órgano linfoide primario?',
+      options: [
+        'Porque allí los linfocitos encuentran antígenos',
+        'Porque es el lugar de maduración y selección de los linfocitos B en la mayoría de los mamíferos',
+        'Porque allí maduran los linfocitos T',
+        'Porque produce anticuerpos',
+      ],
+      answer: 1,
+      explain: 'Los órganos linfoides primarios son los de maduración y selección; los T lo hacen en el timo.',
+    },
+    {
+      q: '¿Qué es la autorrenovación?',
+      options: [
+        'Que ambas células hijas se diferencien',
+        'Que, al dividirse, una de las hijas se mantenga como CMHem',
+        'Que la célula repare su ADN',
+        'Que la célula vuelva a un estado inmaduro',
+      ],
+      answer: 1,
+      explain: 'En cada mitosis una hija sigue siendo CMHem y la otra se diferencia: la reserva de células madre se mantiene.',
+    },
+    {
+      q: '¿Cuáles son las características de las CMHem en la médula ósea?',
+      options: ['Abundantes y de alta proliferación', 'Muy pocas y de índice de proliferación bajo', 'Abundantes y sin división', 'Pocas y de alta proliferación'],
+      answer: 1,
+      explain: '«Existen muy pocas CMHem en la médula ósea y su índice de proliferación es bajo.» La amplificación la hacen las UFC.',
+    },
+    {
+      q: '¿Qué genera la primera diferenciación de la CMHem?',
+      options: ['UFC-E y UFC-Meg', 'La CMP linfoide o la CMP mieloide', 'Linfocitos B y T', 'Proeritroblastos'],
+      answer: 1,
+      explain: 'Luego la CMP linfoide origina las células madre de linfocitos B y T, y la mieloide origina las UFC.',
+    },
+    {
+      q: '¿Qué afirmación sobre las UFC es correcta?',
+      options: [
+        'Se autorrenuevan y son pluripotentes',
+        'Tienen índices de proliferación elevados, forman colonias clonales y son, por lo general, uni o bipotentes',
+        'Son muy escasas y están en G0',
+        'Solo existen en la etapa prenatal',
+      ],
+      answer: 1,
+      explain: 'Ejemplos: UFC-E (linaje eritroide), UFC-Meg (linaje megacariocítico).',
+    },
+    {
+      q: 'En la Fig. 4, la sigla «CMP o UFC-ML» designa…',
+      options: [
+        'A la UFC-GEMM',
+        'Al primer descendiente de la CMHem, del que salen las ramas mieloide y linfoide',
+        'A la célula madre linfoide T',
+        'A un monocito',
+      ],
+      answer: 1,
+      explain: 'Ojo: en el texto, CMP = célula madre pluripotente (la propia CMHem); en la Fig. 4 es el progenitor mielolinfoide.',
+    },
+    {
+      q: '(Ampliación) ¿Qué experimento demuestra que una célula es una célula madre de largo plazo, capaz de autorrenovarse?',
+      options: [
+        'Que forme una colonia mixta (UFC-GEMM) en metilcelulosa',
+        'Que exprese CD34 en su superficie',
+        'Que repueble todos los linajes durante meses en un ratón irradiado y vuelva a hacerlo en un trasplante secundario',
+        'Que forme un nódulo en el bazo a los 8 días',
+      ],
+      answer: 2,
+      explain: 'Los ensayos de colonias y el CFU-S miden potencialidad de progenitores; CD34 es solo un marcador (y en ratón las HSC más primitivas son CD34 bajas/negativas). La autorrenovación se demuestra con repoblación a largo plazo y trasplante secundario.',
+    },
+    {
+      q: '(Ampliación) En la bibliografía en inglés, «CMP» (common myeloid progenitor) equivale aproximadamente a…',
+      options: ['La CMHem', 'La UFC-GEMM', 'La CML', 'La UFC-MegE'],
+      answer: 1,
+      explain: 'CMP en inglés = progenitor mieloide común ≈ UFC-GEMM. En el capítulo, en cambio, CMP significa «célula madre pluripotente».',
+    },
+  ],
+  cards: [
+    { id: 'm1-1', module: 1, front: 'Definición de hematopoyesis y sus etapas', back: 'Formación de los elementos formes de la sangre. Etapa prenatal y etapa posnatal (esta, principalmente en la MO).' },
+    { id: 'm1-2', module: 1, front: '¿Qué origina la línea mieloide?', back: 'Eritrocitos, plaquetas, monocitos, células dendríticas, granulocitos y mastocitos.' },
+    { id: 'm1-3', module: 1, front: '¿Qué origina la línea linfoide?', back: 'Los linfocitos (B, T y NK).' },
+    { id: 'm1-4', module: 1, front: 'Doble función de la médula ósea', back: 'Órgano hematopoyético (residencia de las CMHem) y órgano linfoide primario (maduración y selección de linfocitos B en la mayoría de los mamíferos).' },
+    { id: 'm1-5', module: 1, front: 'Tres propiedades de la CMHem', back: '1) Origina todas las células sanguíneas. 2) Se autorrenueva (división asimétrica). 3) Es escasa y de baja proliferación.' },
+    { id: 'm1-6', module: 1, front: 'Restricción progresiva de la potencialidad', back: 'En las divisiones sucesivas, la potencialidad se restringe hasta que la célula solo puede originar un linaje: pluri → multi → bi → unipotente.' },
+    { id: 'm1-7', module: 1, front: 'Primera diferenciación y lo que sigue', back: 'CMHem → CMP linfoide (→ células madre de linfocitos B y T) o CMP mieloide (→ UFC).' },
+    { id: 'm1-8', module: 1, front: '¿Qué es una UFC?', back: 'Unidad formadora de colonias: progenitor de alta proliferación que forma colonias clonales de una línea específica; por lo general uni o bipotente. Ej.: UFC-E, UFC-Meg.' },
+    { id: 'm1-9', module: 1, front: 'CMHem vs. UFC', back: 'CMHem: pocas, baja proliferación, se autorrenueva, pluripotente. UFC: más numerosas, proliferación elevada, no se autorrenueva, uni o bipotente.' },
+    { id: 'm1-10', module: 1, front: 'Ambigüedad de «CMP»', back: 'Texto: célula madre pluripotente (= CMHem). Fig. 4: «CMP o UFC-ML», primer descendiente mielolinfoide. En inglés: common myeloid progenitor (≈ UFC-GEMM).' },
+    { id: 'm1-11', module: 1, front: 'Sinónimos: PM, PL, CML, UFC-L', back: 'PM = progenitora mieloide = UFC-GEMM. PL = progenitora linfoide = UFC-L = CML (célula madre linfoide).' },
+    { id: 'm1-12', module: 1, front: '¿Por qué se llaman «unidades formadoras de colonias»?', back: 'Porque, sembradas en un cultivo, cada una prolifera y forma una colonia (clon) cuyos tipos celulares revelan su potencialidad.' },
+    { id: 'm1-13', module: 1, front: '(Ampliación) Till y McCulloch (1961): ¿qué observaron?', back: 'Al inyectar médula en ratones irradiados aparecían nódulos en el bazo en número proporcional a las células inyectadas: las CFU-S. En 1963 se demostró que cada nódulo es un clon.' },
+    { id: 'm1-14', module: 1, front: '(Ampliación) CD34: ¿marca a las células madre?', back: 'En humanos, CD34 marca células madre y progenitores (solo una pequeña fracción de las CD34⁺ son HSC). En el ratón adulto, las HSC más primitivas son CD34 bajas o negativas.' },
+    { id: 'm1-15', module: 1, front: '(Ampliación) Equivalencias: UFC-MegE, UFC-GM, CML', back: 'UFC-MegE ≈ MEP; UFC-GM ≈ GMP; CML ≈ CLP. Las siglas inglesas definen poblaciones por marcadores; las UFC, por el tipo de colonia.' },
+  ],
+}

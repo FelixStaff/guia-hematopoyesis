@@ -1,0 +1,106 @@
+import type { ModuleReview } from '../types'
+
+export const review: ModuleReview = {
+  module: 9,
+  quiz: [
+    {
+      q: '¿Cuál es la principal característica morfológica de la linfopoyesis según el capítulo?',
+      options: ['El núcleo se segmenta en lóbulos', 'La disminución progresiva del tamaño celular', 'La aparición de gránulos específicos', 'La expulsión del núcleo'],
+      answer: 1,
+      explain: '«La principal característica del proceso es la disminución progresiva del tamaño celular».',
+    },
+    {
+      q: '¿Por qué el citoplasma de los linfocitos inmaduros es intensamente basófilo?',
+      options: ['Por la hemoglobina', 'Por los gránulos primarios', 'Por los polirribosomas y algunas cisternas de RER', 'Por la ausencia de núcleo'],
+      answer: 2,
+      explain: 'Es escaso e intensamente basófilo por la presencia de polirribosomas y algunas cisternas del retículo endoplasmático rugoso (ARN).',
+    },
+    {
+      q: 'En rumiantes y cerdos, la linfopoyesis B continúa en…',
+      options: ['El timo', 'La bolsa de Fabricio', 'Las placas de Peyer del intestino', 'El hígado adulto'],
+      answer: 2,
+      explain: 'Comienza en el hígado fetal y sigue en la MO, y en rumiantes y cerdos continúa en las placas de Peyer. La bolsa de Fabricio es de las aves.',
+    },
+    {
+      q: '¿En qué circunstancia un linfocito B se diferencia a célula plasmática?',
+      options: ['Durante la selección negativa', 'Frente a una reacción inflamatoria, en los tejidos', 'Al salir del timo', 'Al expulsar su núcleo'],
+      answer: 1,
+      explain: 'En los tejidos, frente a una reacción inflamatoria, pueden diferenciarse a células plasmáticas, que sintetizan y secretan anticuerpos.',
+    },
+    {
+      q: 'En la selección positiva, un timocito SIN afinidad por el MHC…',
+      options: ['Recibe una señal de supervivencia', 'Recibe una señal que induce apoptosis', 'Se convierte en NK', 'Pasa directamente a la sangre'],
+      answer: 1,
+      explain: 'Sin afinidad no sería funcional en la respuesta inmune: recibe una señal de apoptosis.',
+    },
+    {
+      q: '¿Qué elimina la selección negativa?',
+      options: [
+        'Linfocitos T que no reconocen el MHC',
+        'Linfocitos T con afinidad fuerte por péptidos de superficie propios',
+        'Linfocitos B inmaduros',
+        'Células NK',
+      ],
+      answer: 1,
+      explain: 'Si tienen fuerte afinidad por los péptidos de superficie se induce su apoptosis; si no, destruirían células normales del organismo.',
+    },
+    {
+      q: '¿Qué proporción de las células que ingresan al timo se elimina en las selecciones?',
+      options: ['Alrededor del 5 %', 'Alrededor del 50 %', 'Más del 95 %', 'Ninguna'],
+      answer: 2,
+      explain: 'Las selecciones positiva y negativa eliminan a más del 95 % de las células.',
+    },
+    {
+      q: 'Sobre los linfocitos NK, es correcto que…',
+      options: [
+        'Derivan de la CMLB y maduran en el timo',
+        'Derivan de la CMLT, se diferencian en la MO y no poseen los receptores ni los marcadores del linaje T',
+        'Son linfocitos pequeños sin gránulos',
+        'Son precursores de las células plasmáticas',
+      ],
+      answer: 1,
+      explain: 'Derivan de la CMLT, se diferencian en la MO y se parecen a linfocitos grandes con gránulos citoplasmáticos.',
+    },
+    {
+      q: 'Al final de la linfopoyesis, la mayoría de los linfocitos de la MO son…',
+      options: ['Grandes, con núcleo laxo y nucléolos', 'Pequeños, con núcleo indentado y denso', 'Bilobulados', 'Anucleados'],
+      answer: 1,
+      explain: 'Hacia el final de la diferenciación la mayoría son pequeños, con núcleo indentado y denso (Fig. 11).',
+    },
+    {
+      q: '(Ampliación) ¿Por qué el timo necesita seleccionar los linfocitos T en lugar de producirlos ya «correctos»?',
+      options: ['Porque el receptor de cada célula se ensambla al azar por recombinación V(D)J', 'Porque los linfocitos T no tienen receptor', 'Porque el MHC cambia cada día', 'Porque la TPO no llega al timo'],
+      answer: 0,
+      explain: 'Las enzimas RAG empalman al azar segmentos V, D y J (y la TdT añade nucleótidos en las uniones): muchos receptores no sirven y algunos reconocen lo propio. Es un esquema «generar y filtrar».',
+    },
+    {
+      q: '(Ampliación) ¿Qué hace AIRE en la médula del timo?',
+      options: ['Produce anticuerpos', 'Hace que las células epiteliales medulares expresen proteínas de otros tejidos para la selección negativa', 'Estimula la selección positiva en la corteza', 'Convierte los timocitos DN en DP'],
+      answer: 1,
+      explain: 'AIRE permite presentar un «catálogo de lo propio» en el timo; sin él falla la selección negativa y aparece autoinmunidad (APECED en humanos).',
+    },
+    {
+      q: '(Ampliación) ¿En qué especies los linfocitos T γδ son especialmente abundantes en la sangre?',
+      options: ['Ratón y humano', 'Rumiantes y cerdos', 'Solo en las aves', 'En ninguna: siempre son < 1 %'],
+      answer: 1,
+      explain: 'En los rumiantes representan el 15–60 % de los linfocitos circulantes; en el cerdo también son prominentes. En el ratón son ~1 % de los timocitos.',
+    },
+  ],
+  cards: [
+    { id: 'm9-1', module: 9, front: 'Ramas de la linfopoyesis (Fig. 11)', back: 'PL (UFC-L) → CMLT → NK, y pro-T → pre-T → linfocito T; PL → CMLB → pro-B → pre-B → linfocito B → (en los tejidos) célula plasmática.' },
+    { id: 'm9-2', module: 9, front: 'Linfocito inmaduro: núcleo y citoplasma', back: 'Núcleo esférico y laxo. Citoplasma escaso e intensamente basófilo (polirribosomas y algunas cisternas de RER).' },
+    { id: 'm9-3', module: 9, front: 'Linfocito maduro de la MO', back: 'Pequeño, con núcleo indentado y denso.' },
+    { id: 'm9-4', module: 9, front: '¿Dónde continúa la formación de linfocitos fuera de la MO?', back: 'En los órganos linfoides secundarios, por ejemplo linfonodos y bazo.' },
+    { id: 'm9-5', module: 9, front: 'Sitios de la linfopoyesis B', back: 'Hígado fetal → MO (mayoría de las especies, antes del nacimiento). Rumiantes y cerdos: continúa en las placas de Peyer. Aves: bolsa de Fabricio.' },
+    { id: 'm9-6', module: 9, front: 'Célula plasmática: origen y función', back: 'Linfocito B que, en los tejidos y frente a una reacción inflamatoria, se diferencia; sintetiza y secreta anticuerpos.' },
+    { id: 'm9-7', module: 9, front: 'Selección positiva', back: 'Interacción débil o moderada con el MHC → supervivencia. Sin afinidad → apoptosis. Elimina linfocitos no funcionales.' },
+    { id: 'm9-8', module: 9, front: 'Selección negativa', back: 'Afinidad fuerte por péptidos de superficie propios → apoptosis. Evita que destruyan células normales del organismo.' },
+    { id: 'm9-9', module: 9, front: '¿Cuántos timocitos se eliminan?', back: 'Más del 95 % (selecciones positiva + negativa).' },
+    { id: 'm9-10', module: 9, front: 'Linfocitos NK', back: 'Derivan de la CMLT, se diferencian en la MO, no tienen los receptores ni los marcadores del linaje T; parecen linfocitos grandes con gránulos.' },
+    { id: 'm9-11', module: 9, front: '¿Se distinguen pro-T de pre-T al microscopio?', back: 'No: no se distinguen morfológicamente (igual que pro-B y pre-B).' },
+    { id: 'm9-12', module: 9, front: '¿Cuándo ingresan las CML-pre T al timo?', back: 'Durante el desarrollo embrionario; allí se distribuyen y ocurren las selecciones positiva y negativa.' },
+    { id: 'm9-13', module: 9, front: '(Ampliación) Etapas DN → DP → SP', back: 'DN (CD4⁻CD8⁻, zona subcapsular, prueba del pre-TCR) → DP (CD4⁺CD8⁺, corteza, selección positiva) → SP (CD4⁺ o CD8⁺, médula, selección negativa).' },
+    { id: 'm9-14', module: 9, front: '(Ampliación) ¿Cómo muere la mayoría de los timocitos?', back: '«Por abandono»: su receptor no reconoce el MHC propio y no recibe señal de supervivencia. En el ratón muere ~98 % y sobrevive ~2 % de los DP.' },
+    { id: 'm9-15', module: 9, front: '(Ampliación) Placa de Peyer ileal de los rumiantes', back: 'Órgano linfoide primario de los linfocitos B en ovinos y bovinos; involuciona hacia la adolescencia. Las placas yeyunales persisten como órganos secundarios.' },
+  ],
+}

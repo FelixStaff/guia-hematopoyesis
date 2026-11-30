@@ -1,0 +1,15 @@
+# Dependencias y compilados
+node_modules/
+dist/
+app/node_modules/
+app/dist/
+*.tsbuildinfo
+
+# El PDF original no se redistribuye: se enlaza a su fuente (SEDICI, UNLP)
+*.pdf
+
+# Sistema / editor
+.DS_Store
+Thumbs.db
+.vscode/
+*.log

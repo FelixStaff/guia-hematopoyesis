@@ -1,0 +1,137 @@
+import type { ModuleReview } from '../types'
+
+export const review: ModuleReview = {
+  module: 3,
+  quiz: [
+    {
+      q: '¿Cuáles son las tres fases de la hematopoyesis prenatal, en orden?',
+      options: ['Hepática, vitelina, medular', 'Vitelina, hepática (hepatoesplénica), medular', 'Medular, hepática, vitelina', 'Tímica, esplénica, medular'],
+      answer: 1,
+      explain: 'Se nombran según el órgano con el rol más importante: saco vitelino → hígado (con el bazo) → médula ósea. Se solapan en el tiempo.',
+    },
+    {
+      q: '¿Qué originan los hemangioblastos?',
+      options: [
+        'Solo eritrocitos',
+        'Células endoteliales y células hematopoyéticas (sobre todo precursores de eritrocitos embrionarios)',
+        'Hepatocitos',
+        'Osteoblastos',
+      ],
+      answer: 1,
+      explain: 'Son células pluripotenciales del mesodermo del saco vitelino que originan los primeros vasos y las primeras células sanguíneas.',
+    },
+    {
+      q: '¿Cómo son los eritrocitos embrionarios de la fase vitelina?',
+      options: ['Anucleados con Hb adulta', 'Nucleados con hemoglobina embrionaria', 'Anucleados con Hb fetal', 'Nucleados con Hb adulta'],
+      answer: 1,
+      explain: 'Texto: «Estos eritrocitos son nucleados y tienen hemoglobina embrionaria».',
+    },
+    {
+      q: '¿Por qué las hemoglobinas prenatales tienen más afinidad por el O₂?',
+      options: [
+        'Para liberar más O₂ en los tejidos fetales',
+        'Porque en la placenta la presión parcial de O₂ es menor que en el aire inspirado, y así pueden captar O₂ de la sangre materna',
+        'Porque el feto respira por los pulmones',
+        'No tienen más afinidad',
+      ],
+      answer: 1,
+      explain: 'Con mayor afinidad (P₅₀ menor, curva desplazada a la izquierda), la Hb fetal se satura más que la materna a la pO₂ placentaria.',
+    },
+    {
+      q: '¿Qué es la AGM y dónde está?',
+      options: [
+        'Un tipo de hemoglobina',
+        'La región aorta-gónada-mesonefros: una banda de mesodermo en la región dorsal del embrión con células endoteliales que forman CMHem',
+        'Una citocina',
+        'Un área del hígado fetal',
+      ],
+      answer: 1,
+      explain: 'Es el sitio principal de las células endoteliales hemogénicas; también las hay en el alantoides, la placenta y la arteria umbilical.',
+    },
+    {
+      q: '¿Hacia dónde migran las CMHem formadas en la AGM?',
+      options: [
+        'Directamente a la MO',
+        'Primero al hígado, al timo y al bazo, y después a la MO fetal',
+        'Al saco vitelino',
+        'Solo al timo',
+      ],
+      answer: 1,
+      explain: 'Texto de la pág. 192: «primero al hígado, al timo y al bazo y posteriormente a la MO fetal».',
+    },
+    {
+      q: 'En el pico de la fase hepática, ¿qué fracción del volumen del hígado es tejido hematopoyético?',
+      options: ['Alrededor del 10 %', 'Alrededor del 30 %', 'Más del 70 %', 'El 100 %'],
+      answer: 2,
+      explain: 'Más del 70 % del volumen del hígado está formado por tejido hematopoyético en el momento de máxima actividad.',
+    },
+    {
+      q: '¿Por qué la hematopoyesis hepática y esplénica se llama «extravascular»?',
+      options: ['Porque ocurre en la sangre', 'Porque no intervienen células endoteliales', 'Porque ocurre en los vasos linfáticos', 'Porque solo produce linfocitos'],
+      answer: 1,
+      explain: 'Es la definición que da el texto: son extravasculares porque no intervienen células endoteliales.',
+    },
+    {
+      q: '¿Qué diferencia hay entre el ratón y los rumiantes respecto de la hematopoyesis hepática?',
+      options: [
+        'El ratón nunca la tiene',
+        'En el ratón el hígado sigue activo al inicio del período posnatal; en los rumiantes se pierde en la última parte de la etapa fetal',
+        'Los rumiantes la mantienen toda la vida',
+        'No hay diferencias',
+      ],
+      answer: 1,
+      explain: 'Las crías menos desarrolladas al nacer (ratón) mantienen la hematopoyesis hepática al inicio de la vida posnatal; las más desarrolladas (rumiantes) la pierden antes de nacer.',
+    },
+    {
+      q: 'Respecto de los primeros linfocitos, ¿cuál es la afirmación correcta?',
+      options: [
+        'Las CMLB van al timo',
+        'Las CMLT forman el linaje NK, que permanece en la MO, y el linaje T, que va al timo; las CMLB se dirigen a la MO',
+        'Los linfocitos NK se diferencian en el timo',
+        'Los precursores linfoides se forman solo en la MO',
+      ],
+      answer: 1,
+      explain: 'Los precursores linfoides se forman en el hígado y el bazo; las CMLT forman colonias NK (MO) y T (timo); las CMLB van a la MO en la mayoría de los mamíferos.',
+    },
+    {
+      q: '(Ampliación) ¿Qué son los progenitores eritromieloides (EMP) según la investigación actual en el ratón?',
+      options: [
+        'CMHem adultas que salieron de la MO',
+        'Progenitores del saco vitelino, independientes de las CMHem, que abastecen el hígado fetal y originan la mayoría de los macrófagos residentes',
+        'Los primeros linfocitos T',
+        'Células endoteliales de la placenta',
+      ],
+      answer: 1,
+      explain: 'Los EMP surgen hacia E8,25 del endotelio hemogénico del saco vitelino, antes de las CMHem y sin depender de ellas. Producen los primeros eritrocitos anucleados del hígado fetal y la mayoría de los macrófagos residentes (microglía, Kupffer, Langerhans, alveolares).',
+    },
+    {
+      q: '(Ampliación) En la vaca, ¿por qué la sangre fetal tiene más afinidad por el O₂ que la materna?',
+      options: [
+        'Porque los eritrocitos fetales tienen mucho más 2,3-DPG',
+        'Porque existe una hemoglobina fetal propia (P₅₀ fetal ≈ 25 frente a ≈ 35 mmHg materna); en los rumiantes el 2,3-DPG casi no afecta la afinidad',
+        'Porque la placenta bovina tiene una pO₂ mayor que el pulmón',
+        'No hay diferencia de afinidad en la vaca',
+      ],
+      answer: 1,
+      explain: 'Comline y Silver (1974): en la vaca la diferencia se debe a una HbF propia. En la yegua y la cerda, en cambio, se asocia a menos 2,3-DPG en los eritrocitos fetales.',
+    },
+  ],
+  cards: [
+    { id: 'm3-1', module: 3, front: 'Las tres fases de la hematopoyesis prenatal', back: 'Vitelina → hepática (hepatoesplénica) → medular, según el órgano que cumple el rol más importante. Se solapan.' },
+    { id: 'm3-2', module: 3, front: 'Hemangioblasto', back: 'Célula pluripotencial del mesodermo del saco vitelino (al final de la gastrulación) que origina células endoteliales y hematopoyéticas, sobre todo precursores de eritrocitos embrionarios.' },
+    { id: 'm3-3', module: 3, front: 'Eritrocitos embrionarios', back: 'Nucleados y con hemoglobina embrionaria.' },
+    { id: 'm3-4', module: 3, front: 'Secuencia de hemoglobinas', back: 'Embrionaria → fetal (predomina en la etapa prenatal) → adulta (posnatal). Las prenatales tienen más afinidad por el O₂ (la placenta tiene menor pO₂ que el aire inspirado).' },
+    { id: 'm3-5', module: 3, front: 'Endotelio hemogénico: ¿dónde?', back: 'Principalmente en la AGM (aorta-gónada-mesonefros, región dorsal del embrión); también en el alantoides, la placenta y la arteria umbilical.' },
+    { id: 'm3-6', module: 3, front: 'Extraembrionaria → intraembrionaria', back: 'La producción en el saco vitelino es extraembrionaria; a partir de la AGM pasa a ser principalmente intraembrionaria.' },
+    { id: 'm3-7', module: 3, front: 'Ruta de migración de las CMHem', back: 'AGM → hígado, timo y bazo → MO fetal.' },
+    { id: 'm3-8', module: 3, front: 'Fase hepática: dato numérico clave', back: 'En el pico, más del 70 % del volumen del hígado es tejido hematopoyético. Luego disminuye cuando se activa la MO (se superponen).' },
+    { id: 'm3-9', module: 3, front: 'Ratón vs. rumiantes (hígado)', back: 'Ratón (cría menos desarrollada): el hígado sigue activo al inicio del período posnatal. Rumiantes (cría más desarrollada): pierden la hematopoyesis hepática al final de la etapa fetal.' },
+    { id: 'm3-10', module: 3, front: 'El bazo en la fase hepatoesplénica', back: 'Produce mucho menos que el hígado. Algunas CMHem se diferencian a macrófagos maduros, que regulan la eritropoyesis intraesplénica. En algunos roedores el bazo es hematopoyético toda la vida.' },
+    { id: 'm3-11', module: 3, front: '¿Por qué la hematopoyesis hepática y esplénica es «extravascular»?', back: 'Porque no intervienen células endoteliales. Además es transitoria y puede reactivarse en condiciones patológicas.' },
+    { id: 'm3-12', module: 3, front: 'Progenitores eritromieloides y mielolinfoides', back: 'Primer paso de la diferenciación en el hígado y el bazo. Eritromieloides → eritrocitos + mieloides. Mielolinfoides → mieloides + linfoides. Primeras células en diferenciarse: eritroblastos → eritrocitos anucleados.' },
+    { id: 'm3-13', module: 3, front: 'Destino de CMLT y CMLB en el feto', back: 'CMLT → linaje NK (permanece en la MO) y linaje T (al timo). CMLB → MO (en la mayoría de los mamíferos).' },
+    { id: 'm3-14', module: 3, front: 'Fase medular: claves', back: 'Las células reticulares secretan el microambiente; las CMHem forman nichos cerca de los vasos o del endostio, con mensajes inductores distintos; hay islotes eritroides cerca del sinusoide; en los euterios, la MO es el órgano principal en los últimos meses fetales y en la vida posnatal.' },
+    { id: 'm3-15', module: 3, front: '(Ampliación) Las tres oleadas embrionarias (ratón)', back: '1) Primitiva: saco vitelino, ~E7,25; eritrocitos nucleados con Hb embrionaria. 2) EMP: ~E8,25, del endotelio hemogénico del saco vitelino; independientes de las CMHem; colonizan el hígado y originan macrófagos residentes. 3) CMHem definitivas: AGM, ~E10,5, por transición endotelio-hematopoyética.' },
+    { id: 'm3-16', module: 3, front: '(Ampliación) Transición endotelio-hematopoyética (EHT)', back: 'Una célula endotelial de la pared ventral de la aorta dorsal (AGM) se redondea y se separa de la pared para convertirse en una célula hematopoyética. Se ha filmado en tiempo real en el ratón.' },
+  ],
+}

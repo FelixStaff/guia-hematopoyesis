@@ -1,0 +1,115 @@
+import type { ModuleReview } from '../types'
+
+export const review: ModuleReview = {
+  module: 10,
+  quiz: [
+    {
+      q: '¿Cuál es el orden correcto de la trombopoyesis?',
+      options: [
+        'UFC-Meg → UFC-MegE → promegacariocito → megacarioblasto → megacariocito',
+        'UFC-MegE → UFC-Meg → megacarioblasto → promegacariocito → megacariocito → plaquetas',
+        'Megacariocito → promegacariocito → megacarioblasto → plaquetas',
+        'UFC-GM → megacarioblasto → megacariocito → plaquetas',
+      ],
+      answer: 1,
+      explain: 'Las células bipotentes UFC-MegE originan las UFC-Meg, de las que derivan megacarioblastos → promegacariocitos → megacariocitos.',
+    },
+    {
+      q: '¿Qué es la endomitosis?',
+      options: [
+        'La división del citoplasma sin división del núcleo',
+        'La replicación del ADN sin división nuclear ni celular',
+        'La expulsión del núcleo',
+        'Una forma de apoptosis',
+      ],
+      answer: 1,
+      explain: 'Definición del capítulo: replicación del ADN, sin división nuclear ni celular.',
+    },
+    {
+      q: 'Partiendo de una célula 2n, ¿qué ploidía tiene tras 4 rondas de endomitosis?',
+      options: ['8n', '16n', '32n', '64n'],
+      answer: 2,
+      explain: 'P = 2n · 2^k = 2n · 16 = 32n.',
+    },
+    {
+      q: '¿Qué tamaño tiene el megacariocito maduro?',
+      options: ['15–25 µm', '≈ 45 µm', '100–200 µm', '2–4 µm'],
+      answer: 2,
+      explain: 'Megacarioblasto 15–25 µm; promegacariocito ≈ 45 µm; megacariocito 100–200 µm.',
+    },
+    {
+      q: 'El núcleo del promegacariocito…',
+      options: [
+        'Es único, arriñonado y no lobulado',
+        'Tiene 2–4 lóbulos que parecen núcleos separados pero están unidos por puentes de cromatina',
+        'Es picnótico y excéntrico',
+        'No existe',
+      ],
+      answer: 1,
+      explain: 'Los lóbulos pueden parecer núcleos separados, pero se mantienen unidos por puentes de cromatina: es un solo núcleo.',
+    },
+    {
+      q: '¿Por qué el citoplasma del promegacariocito pierde basofilia?',
+      options: ['Por la acumulación de hemoglobina', 'Por la producción de gránulos eosinofílicos', 'Porque pierde el núcleo', 'Por la fagocitosis'],
+      answer: 1,
+      explain: 'El citoplasma pierde progresivamente su basofilia debido a la producción de gránulos eosinofílicos.',
+    },
+    {
+      q: '¿Dónde se ubica el megacariocito maduro?',
+      options: ['En el centro de un islote eritroide', 'Adyacente al endotelio sinusoidal', 'Dentro de la luz del sinusoide', 'Junto al endostio, lejos de los vasos'],
+      answer: 1,
+      explain: 'La diferenciación continúa a medida que se acercan a los sinusoides; el megacariocito se encuentra adyacente al endotelio sinusoidal.',
+    },
+    {
+      q: '¿En qué orden se forman las plaquetas a partir del megacariocito?',
+      options: [
+        'Preplaquetas → proplaquetas → plaquetas',
+        'Evaginaciones → proplaquetas (estrangulación en la base) → preplaquetas (en el sinusoide) → plaquetas',
+        'Mitosis del megacariocito → plaquetas',
+        'Plaquetas → proplaquetas → preplaquetas',
+      ],
+      answer: 1,
+      explain: 'Las evaginaciones se proyectan entre las células endoteliales, se estrangulan (proplaquetas) y se fragmentan dentro del sinusoide (preplaquetas → plaquetas).',
+    },
+    {
+      q: '¿Qué factores aparecen en la Fig. 12 actuando sobre la UFC-MegE?',
+      options: ['G-CSF y M-CSF', 'EPO y TPO', 'IL-3 y TNF-α', 'Solo TGF-β'],
+      answer: 1,
+      explain: 'EPO y TPO sobre la UFC-MegE; la TPO aparece de nuevo antes del megacariocito.',
+    },
+    {
+      q: '¿Qué característica tiene el núcleo del megacariocito maduro?',
+      options: ['Redondo con 3–5 nucléolos', 'Multilobulado irregular, sin nucléolos', 'En herradura', 'Bilobulado con nucléolos evidentes'],
+      answer: 1,
+      explain: 'Núcleo multilobulado irregular, sin nucléolos; citoplasma eosinofílico con abundantes gránulos.',
+    },
+    {
+      q: '(Ampliación) Si la masa de plaquetas cae a la mitad, ¿qué pasa con la TPO libre en sangre?',
+      options: ['Baja, porque se produce menos', 'Sube, porque hay menos receptores c-Mpl que la capten y destruyan', 'No cambia', 'Desaparece'],
+      answer: 1,
+      explain: 'La TPO se produce sobre todo en el hígado y las plaquetas y megacariocitos la retiran mediante c-Mpl: su nivel es inverso a esa masa (control por sumidero).',
+    },
+    {
+      q: '(Ampliación) Un gato tiene un recuento automático de plaquetas muy bajo y no sangra. ¿Qué conviene revisar primero?',
+      options: ['El frotis, en busca de agregados plaquetarios (pseudotrombocitopenia)', 'La EPO', 'El número de reticulocitos', 'La bolsa de Fabricio'],
+      answer: 0,
+      explain: 'Las plaquetas felinas se agregan con facilidad durante la extracción y el contador da valores falsamente bajos.',
+    },
+  ],
+  cards: [
+    { id: 'm10-1', module: 10, front: 'Camino de la trombopoyesis', back: 'UFC-MegE (bipotente) → UFC-Meg → megacarioblasto → promegacariocito → megacariocito → proplaquetas → preplaquetas → plaquetas.' },
+    { id: 'm10-2', module: 10, front: 'Endomitosis', back: 'Replicación del ADN sin división nuclear ni celular. Cada ronda duplica la ploidía: P = 2n·2^k.' },
+    { id: 'm10-3', module: 10, front: 'Megacarioblasto', back: '15–25 µm. Núcleo único, arriñonado, no lobulado. Citoplasma basófilo. Crece y realiza endomitosis; al final el núcleo empieza a lobularse.' },
+    { id: 'm10-4', module: 10, front: 'Promegacariocito', back: '≈ 45 µm; mayor ploidía. Núcleo con 2–4 lóbulos unidos por puentes de cromatina. Citoplasma que pierde basofilia (gránulos eosinofílicos). Se acerca a los sinusoides.' },
+    { id: 'm10-5', module: 10, front: 'Megacariocito', back: '100–200 µm. Núcleo multilobulado irregular, sin nucléolos. Citoplasma eosinofílico con abundantes gránulos. Adyacente al endotelio sinusoidal.' },
+    { id: 'm10-6', module: 10, front: '¿Qué es una proplaqueta?', back: 'Evaginación del citoplasma del megacariocito, proyectada entre las células endoteliales, que se estrangula en su base y se separa de la célula.' },
+    { id: 'm10-7', module: 10, front: '¿Qué es una preplaqueta?', back: 'Fragmento de una proplaqueta, formado dentro del sinusoide; da origen a las plaquetas.' },
+    { id: 'm10-8', module: 10, front: 'EPO y TPO en la trombopoyesis', back: 'Ambas actúan sobre la UFC-MegE (Fig. 12). La TPO es el regulador principal de los megacariocitos y actúa también en su maduración.' },
+    { id: 'm10-9', module: 10, front: '¿Por qué la UFC-MegE es «bipotente»?', back: 'Porque origina dos linajes: el megacariocítico (plaquetas) y el eritroide (eritrocitos).' },
+    { id: 'm10-10', module: 10, front: 'Diferencia de tendencia frente a los otros linajes', back: 'En la trombopoyesis la célula crece (de 15–25 a 100–200 µm) en lugar de achicarse; sí pierde basofilia, como los demás.' },
+    { id: 'm10-11', module: 10, front: '¿Promegacariocito con varios núcleos?', back: 'No: los lóbulos parecen núcleos separados, pero es un único núcleo unido por puentes de cromatina.' },
+    { id: 'm10-12', module: 10, front: '(Ampliación) Ploidía del megacariocito', back: 'Media de 16n; se han observado hasta 64n–128n. La endomitosis se debe a un fallo tardío de la citocinesis.' },
+    { id: 'm10-13', module: 10, front: '(Ampliación) Cavalier King Charles Spaniel', back: 'Macrotrombocitopenia hereditaria (β1-tubulina, 30–50 % de la raza): menos plaquetas pero más grandes; la masa se conserva y no sangran.' },
+    { id: 'm10-14', module: 10, front: '(Ampliación) Plaquetas en el pulmón', back: 'En ratones, megacariocitos de la MO liberan plaquetas en los capilares pulmonares: ~50 % de la producción (Lefrançais et al., 2017).' },
+  ],
+}

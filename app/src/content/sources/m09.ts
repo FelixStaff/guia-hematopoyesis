@@ -1,0 +1,31 @@
+import type { Source } from '../types'
+
+// Fuentes externas del módulo 9 (linfopoyesis). Datos humanos/murinos señalados como tales en el texto.
+export const sources: Source[] = [
+  { id: 'janeway-timo', cite: 'Janeway et al. (2001)', title: 'Immunobiology, 5.ª ed. — Generation of lymphocytes in bone marrow and thymus', url: 'https://www.ncbi.nlm.nih.gov/sites/books/NBK27123/', kind: 'libro abierto',
+    note: 'Etapas DN → DP → SP y su ubicación en el timo; ~98 % de los timocitos muere y ~2 % de los DP supera la doble selección (ratón); T γδ; involución tras la pubertad.' },
+  { id: 'janeway-seleccion', cite: 'Janeway et al. (2001)', title: 'Immunobiology, 5.ª ed. — Interaction with self antigens selects some lymphocytes for survival but eliminates others', url: 'https://www.ncbi.nlm.nih.gov/sites/books/NBK27089/', kind: 'libro abierto',
+    note: 'Selección positiva sobre el epitelio cortical; CD8 ↔ MHC I y CD4 ↔ MHC II; selección negativa por células dendríticas y macrófagos (unión corticomedular y médula); «muerte por abandono».' },
+  { id: 'janeway-diversidad', cite: 'Janeway et al. (2001)', title: 'Immunobiology, 5.ª ed. — The generation of diversity in immunoglobulins', url: 'https://www.ncbi.nlm.nih.gov/sites/books/NBK27140/', kind: 'libro abierto',
+    note: 'Recombinación V(D)J aleatoria, RAG-1/RAG-2, TdT y estimación de hasta ~10¹¹ receptores distintos en el repertorio B.' },
+  { id: 'laan-aire', cite: 'Laan y Peterson (2013)', title: 'The Many Faces of Aire in Central Tolerance (Frontiers in Immunology 4:326)', url: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC3795325/', kind: 'artículo de revisión',
+    note: 'AIRE en las células epiteliales medulares: expresión de antígenos de tejidos, selección negativa, APECED en humanos.' },
+  { id: 'guzman-gd', cite: 'Guzman et al. (2014)', title: 'Bovine γδ T cells are a major regulatory T cell subset (J Immunol 193:208–222)', url: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC4065783/', kind: 'artículo original',
+    note: 'En rumiantes, los T γδ son el 15–60 % de los linfocitos circulantes (hasta el 60 % de los T en terneros).' },
+  { id: 'rodriguez-gd', cite: 'Rodríguez-Gómez et al. (2019)', title: 'Expression of T-bet, Eomesodermin, and GATA-3 correlates with distinct phenotypes and functional properties in porcine γδ T cells (Front Immunol 10:396)', url: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC6421308/', kind: 'artículo original',
+    note: 'En el cerdo, a diferencia de ratón y humano, los T γδ son una subpoblación prominente en sangre y órganos linfoides secundarios.' },
+  { id: 'yasuda-peyer', cite: 'Yasuda et al. (2006)', title: "The sheep and cattle Peyer's patch as a site of B-cell development (Veterinary Research 37:401–415)", url: 'https://www.vetres.org/10.1051/vetres:2006008', kind: 'artículo de revisión',
+    note: 'La placa de Peyer ileal es el principal sitio de desarrollo B en ovinos y bovinos e involuciona hacia la adolescencia; las yeyunales persisten como órganos secundarios.' },
+  { id: 'ribatti-bursa', cite: 'Ribatti, Crivellato y Vacca (2006)', title: 'The contribution of Bruce Glick to the definition of the role played by the bursa of Fabricius in the development of the B cell lineage (Clin Exp Immunol 145:1–4)', url: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC1942006/', kind: 'artículo de revisión',
+    note: 'Glick y Chang (1956): los pollos bursectomizados no producían anticuerpos.' },
+  { id: 'statpearls-plasma', cite: 'Allen y Sharma (2022)', title: 'Histology, Plasma Cells — StatPearls', url: 'https://www.ncbi.nlm.nih.gov/sites/books/NBK556082/', kind: 'libro abierto',
+    note: 'Morfología de la célula plasmática (núcleo excéntrico «en esfera de reloj», halo de Golgi; 14–20 µm en humanos).' },
+  { id: 'statpearls-b', cite: 'Althwaiqeb, Fakoya y Bordoni (2024)', title: 'Histology, B-Cell Lymphocyte — StatPearls', url: 'https://www.ncbi.nlm.nih.gov/sites/books/NBK560905/', kind: 'libro abierto',
+    note: 'Diámetros orientativos: linfocitos pequeños 6–9 µm y grandes 9–15 µm (humanos).' },
+  { id: 'statpearls-nk', cite: 'StatPearls (NCBI Bookshelf)', title: 'Histology, Natural Killer Cells', url: 'https://www.ncbi.nlm.nih.gov/sites/books/NBK565844/', kind: 'libro abierto',
+    note: 'Las NK son linfocitos granulares grandes de la inmunidad innata.' },
+  { id: 'statpearls-immune', cite: 'StatPearls (NCBI Bookshelf)', title: 'Physiology, Immune Response', url: 'https://www.ncbi.nlm.nih.gov/books/NBK539801/', kind: 'libro abierto',
+    note: 'Las NK matan con perforina y granzimas, sin sensibilización previa, a células infectadas o tumorales con poco MHC I.' },
+  { id: 'eclinpath-leuc', cite: 'eClinPath, Cornell University', title: 'Normal leukocytes', url: 'https://eclinpath.com/hematology/morphologic-features/white-blood-cells/normal-leukocytes/', kind: 'libro abierto',
+    note: 'Linfocitos granulares (1–10 % de los linfocitos en animales sanos): T citotóxicos o NK.' },
+]

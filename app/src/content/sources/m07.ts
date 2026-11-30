@@ -1,0 +1,33 @@
+import type { Source } from '../types'
+
+// Fuentes externas del módulo 7 (granulopoyesis). Todas las URL salieron de búsquedas o se leyeron directamente.
+export const sources: Source[] = [
+  { id: 'eclinpath-neutro', cite: 'Cornell University — eClinPath', title: 'Neutrophils (Hematology › Physiology)', url: 'https://eclinpath.com/hematology/physiology/neutrophils/', kind: 'libro abierto',
+    note: 'Pools mitótico y posmitótico, tiempos de producción (≈ 6 días; 3–4 días de maduración en el perro), vida en sangre por especie (perro 4,1–6,7 h; caballo 10–11 h; humanos < 24 h), relación marginal:circulante (perro ≈ 1:1, 0,7–1,3; gato 2–3:1)' },
+  { id: 'eclinpath-patrones', cite: 'Cornell University — eClinPath', title: 'Leukogram patterns', url: 'https://eclinpath.com/hematology/leukogram-changes/leukogram-patterns/', kind: 'libro abierto',
+    note: 'Leucograma fisiológico (adrenalina), de estrés (corticoides) e inflamatorio; desviación regenerativa y degenerativa; reserva pequeña en rumiantes' },
+  { id: 'eclinpath-izq', cite: 'Cornell University — eClinPath', title: 'Left shift', url: 'https://eclinpath.com/hematology/morphologic-features/white-blood-cells/left-shift/', kind: 'libro abierto',
+    note: 'Definición de desviación a la izquierda; relación con el agotamiento de la reserva; ≈ 3–4 días para la hiperplasia medular' },
+  { id: 'eclinpath-wbc', cite: 'Cornell University — eClinPath', title: 'Individual WBC', url: 'https://eclinpath.com/?p=2312', kind: 'libro abierto',
+    note: 'Neutrófilos circulan < 1 día (5–15 h); reserva menor en rumiantes; relación marginal:circulante' },
+  { id: 'usask-cinetica', cite: 'Univ. of Saskatchewan (s. f.)', title: 'Veterinary Clinical Pathology: An Introduction — Neutrophils and Neutrophil Kinetics', url: 'https://openpress.usask.ca/vet-clinical-pathology-intro/?p=3179', kind: 'libro abierto',
+    note: 'Pool mitótico (mieloblasto–mielocito, ≈ 3 días) y posmitótico de maduración y almacenamiento (metamielocito–segmentado, ≈ 3 días); efecto de los corticoides. Consultado a través de los fragmentos de búsqueda (la página no se pudo abrir directamente)' },
+  { id: 'usask-toxico', cite: 'Univ. of Saskatchewan (s. f.)', title: 'Veterinary Clinical Pathology: An Introduction — Left Shift and Toxic Change', url: 'https://openpress.usask.ca/vet-clinical-pathology-intro/?p=4482', kind: 'libro abierto',
+    note: 'Cambios tóxicos (basofilia, cuerpos de Döhle, vacuolización, gránulos primarios retenidos) y acortamiento del tránsito medular. Consultado a través de los fragmentos de búsqueda' },
+  { id: 'msd-fisio', cite: 'Wood, R. D. — MSD Veterinary Manual', title: 'Physiology of Leukocytes in Animals', url: 'https://www.msdvetmanual.com/circulatory-system/leukocyte-disorders/physiology-of-leukocytes-in-animals', kind: 'manual',
+    note: 'Neutrófilos ≈ 8 h en sangre; el gato tiene más leucocitos marginados; efecto de adrenalina y corticoides; funciones de eosinófilos y basófilos' },
+  { id: 'msd-leucograma', cite: 'Wood, R. D. — MSD Veterinary Manual', title: 'Leukogram Abnormalities in Animals', url: 'https://www.msdvetmanual.com/circulatory-system/leukocyte-disorders/leukogram-abnormalities-in-animals', kind: 'manual',
+    note: 'Leucograma de estrés (monocitosis y eosinopenia esperables en el perro), leucocitosis fisiológica (puede duplicar el recuento en minutos), desviación a la izquierda, cambio tóxico, neutropenia en bovinos' },
+  { id: 'msd-wbc', cite: 'McQuinn, E. — MSD Veterinary Manual (2025)', title: 'White Blood Cells in Animals', url: 'https://www.msdvetmanual.com/circulatory-system/hematopoietic-system-introduction/white-blood-cells-in-animals', kind: 'manual',
+    note: 'Funciones de neutrófilos, eosinófilos y basófilos; heterófilos en conejos, cobayos, aves y reptiles' },
+  { id: 'msd-eos', cite: 'Liesveld, J. y Emadi, A. — MSD Manual Professional (humanos)', title: 'Eosinophil Production and Function', url: 'https://www.msdmanuals.com/professional/hematology/eosinophilic-disorders/eosinophil-production-and-function', kind: 'manual',
+    note: 'Proteína básica mayor y proteína catiónica en los gránulos; toxicidad para helmintos in vitro; modulación de mediadores del mastocito (datos humanos)' },
+  { id: 'deubelbeiss1975', cite: 'Deubelbeiss et al. (1975)', title: 'Neutrophil kinetics in the dog. J Clin Invest 55(4):833–839. doi:10.1172/JCI107994', url: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC301820', kind: 'artículo original',
+    note: 'Perro: vida media en sangre 6,7 h (5,4 h con otro marcador), pool posmitótico medular 5,61 × 10⁹ células/kg, producción 1,65 × 10⁹/kg/día, tránsito posmitótico 82 h' },
+  { id: 'cowland2016', cite: 'Cowland y Borregaard (2016)', title: 'Granulopoiesis and granules of human neutrophils. Immunol Rev 273(1):11–28. doi:10.1111/imr.12440', url: 'https://research.regionh.dk/en/publications/granulopoiesis-and-granules-of-human-neutrophils/', kind: 'artículo de revisión',
+    note: 'Gránulos azurófilos, específicos y de gelatinasa más vesículas secretoras; formación según la etapa de maduración (datos humanos)' },
+  { id: 'atlas-libretexts', cite: 'Taylor y Doty — LibreTexts', title: 'Clinical Hematology Atlas: A Pictorial Guide for the Hematology Laboratory — Cells Series / Normal Blood Cells', url: 'https://med.libretexts.org/Courses/Oregon_Institute_of_Technology/Clinical_Hematology_Atlas%3A_A_Pictorial_Guide_for_the_Hematology_Laboratory_(Taylor_and_Doty)/Cells_Series', kind: 'libro abierto',
+    note: 'Tamaños de referencia de los precursores granulocíticos y de los granulocitos maduros (hematología humana)' },
+  { id: 'metcalf2025', cite: 'Metcalf, K. — Today’s Veterinary Practice (2025)', title: 'Blood Smear Review: How to Identify and Interpret Neutrophil Abnormalities', url: 'https://todaysveterinarypractice.com/cytology/blood-smear-review-how-to-identify-and-interpret-neutrophil-abnormalities/', kind: 'artículo de revisión',
+    note: 'Neutrófilos y bandas de perro y gato ≈ 10–14 µm; desviación a la izquierda; cuerpos de Döhle (pueden verse en gatos sanos)' },
+]
