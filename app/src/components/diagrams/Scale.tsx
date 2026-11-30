@@ -25,7 +25,7 @@ const SHORT: Record<string, string> = {
 export function AllCellsToScale() {
   const [mega, setMega] = useState(false)
   const [hover, setHover] = useState<string | null>(null)
-  const pxPerUm = mega ? 1.9 : 4.2
+  const pxPerUm = mega ? 2.8 : 4.2
   const W = 840
   const rowGap = 14
   let y = 20
@@ -51,7 +51,7 @@ export function AllCellsToScale() {
   return (
     <div>
       <div className="btn-row" style={{ marginBottom: 8 }}>
-        <label className="check"><input type="checkbox" checked={mega} onChange={(e) => setMega(e.target.checked)} /> Incluir el megacariocito (100–200 µm)</label>
+        <label className="check"><input type="checkbox" checked={mega} onChange={(e) => setMega(e.target.checked)} /> Incluir el megacariocito ({CELLS.megacariocito.um[0]}–{CELLS.megacariocito.um[1]} µm en humanos)</label>
         <span className="muted small">Pasa el cursor sobre una célula para ver su tamaño.</span>
       </div>
       <svg viewBox={`0 0 ${W} ${H}`} style={{ width: '100%' }}>
@@ -80,7 +80,7 @@ export function AllCellsToScale() {
         </g>
       </svg>
       <div style={{ minHeight: 26 }} className="small">
-        {hv ? <><b>{hv.name}</b>: {hv.um[0]}–{hv.um[1]} µm {hv.pdfSize ? '(dato del PDF)' : '(valor orientativo)'}</> : <span className="muted">—</span>}
+        {hv ? <><b>{hv.name}</b>: {hv.um[0]}–{hv.um[1]} µm {hv.human ? '(humano)' : hv.pdfSize ? '(dato del PDF)' : '(valor orientativo)'}{hv.sizeNote && <span className="muted"> · {hv.sizeNote}</span>}</> : <span className="muted">—</span>}
       </div>
     </div>
   )

@@ -95,6 +95,24 @@ export const review: ModuleReview = {
       answer: 0,
       explain: 'Las plaquetas felinas se agregan con facilidad durante la extracción y el contador da valores falsamente bajos.',
     },
+    {
+      q: '¿Por qué falla la división del megacariocito humano durante la endomitosis?',
+      options: ['Porque no replica el ADN', 'Porque el surco de citocinesis se forma pero regresa, por una activación insuficiente de RhoA/ROCK', 'Porque le falta el huso mitótico', 'Porque entra en apoptosis'],
+      answer: 1,
+      explain: 'Es un fallo tardío de la citocinesis: al anillo contráctil le llegan poca RhoA y poca actina; si se bloquea Rho/ROCK, la ploidía aumenta aún más (Lordier et al. 2008).',
+    },
+    {
+      q: '¿Qué estructura de la plaqueta comunica con el exterior y sirve de salida a los gránulos?',
+      options: ['El sistema tubular denso', 'El sistema canalicular abierto', 'La banda marginal', 'Los gránulos densos'],
+      answer: 1,
+      explain: 'El SCA son invaginaciones de la membrana abiertas al exterior. El sistema tubular denso es retículo endoplasmático liso cerrado (Ca²⁺ y tromboxano).',
+    },
+    {
+      q: '¿Qué receptor plaquetario media la agregación al unir fibrinógeno?',
+      options: ['GPIb-IX-V', 'GPVI', 'GPIIb/IIIa (integrina αIIbβ3)', 'P2Y12'],
+      answer: 2,
+      explain: 'La GPIb-IX-V une el vWF (adhesión); la GPVI une colágeno (activación); P2Y12 es un receptor de ADP; la GPIIb/IIIa activada une fibrinógeno, que puentea plaquetas (agregación).',
+    },
   ],
   cards: [
     { id: 'm10-1', module: 10, front: 'Camino de la trombopoyesis', back: 'UFC-MegE (bipotente) → UFC-Meg → megacarioblasto → promegacariocito → megacariocito → proplaquetas → preplaquetas → plaquetas.' },
@@ -111,5 +129,10 @@ export const review: ModuleReview = {
     { id: 'm10-12', module: 10, front: '(Ampliación) Ploidía del megacariocito', back: 'Media de 16n; se han observado hasta 64n–128n. La endomitosis se debe a un fallo tardío de la citocinesis.' },
     { id: 'm10-13', module: 10, front: '(Ampliación) Cavalier King Charles Spaniel', back: 'Macrotrombocitopenia hereditaria (β1-tubulina, 30–50 % de la raza): menos plaquetas pero más grandes; la masa se conserva y no sangran.' },
     { id: 'm10-14', module: 10, front: '(Ampliación) Plaquetas en el pulmón', back: 'En ratones, megacariocitos de la MO liberan plaquetas en los capilares pulmonares: ~50 % de la producción (Lefrançais et al., 2017).' },
+    { id: 'm10-15', module: 10, front: 'Cifras de la plaqueta humana', back: 'Disco de 2–3 µm; 150–400 × 10⁹/L; vive 7–10 días; ~1/3 en el bazo; ~10¹¹/día; VPM 6–10 fL (curso). ~10⁸ megacariocitos/día × 1000–3000 plaquetas cada uno.' },
+    { id: 'm10-16', module: 10, front: 'Gránulos α frente a gránulos densos', back: 'α: 50–80 (curso 40–80), proteínas grandes: fibrinógeno, vWF, fibronectina, PF4, factores de crecimiento; P-selectina. Densos (δ): 3–8 (curso 4–6), moléculas pequeñas: ADP, ATP, serotonina, Ca²⁺.' },
+    { id: 'm10-17', module: 10, front: 'SCA frente a STD', back: 'Sistema canalicular abierto: invaginaciones abiertas al exterior (reserva de membrana, salida de gránulos). Sistema tubular denso: REL cerrado (depósito de Ca²⁺, síntesis de tromboxano A2).' },
+    { id: 'm10-18', module: 10, front: 'Adhesión → activación → agregación', back: 'Adhesión: vWF–GPIb-IX-V y colágeno–GPVI/α2β1. Activación: Ca²⁺, cambio de forma (filopodios), secreción de gránulos, TXA2, ADP (P2Y12). Agregación: GPIIb/IIIa activa + fibrinógeno.' },
+    { id: 'm10-19', module: 10, front: 'Endomitosis: el mecanismo en humanos', back: 'Fallo tardío de la citocinesis: el surco regresa por activación insuficiente de RhoA/ROCK (poca RhoA y actina en el anillo contráctil).' },
   ],
 }

@@ -2,7 +2,7 @@ import { useMemo, useState } from 'react'
 import { Shuffle } from 'lucide-react'
 import { ALL_REVIEWS } from '../components/ui/Lesson'
 import { Quiz } from '../components/ui/Quiz'
-import { MODULES } from '../content/modules'
+import { MODULES, displayNum, displayNumOf } from '../content/modules'
 import { rng } from '../components/diagrams/CellGlyph'
 import type { QuizQuestion } from '../content/types'
 
@@ -22,7 +22,7 @@ export default function Exam() {
     return shuffled.map(({ q, m }) => {
       const order = q.options.map((_, i) => ({ i, k: r() })).sort((a, b) => a.k - b.k).map((o) => o.i)
       return {
-        q: <><span className="chip" style={{ marginRight: 8 }}>M{m}</span>{q.q}</>,
+        q: <><span className="chip" style={{ marginRight: 8 }}>M{displayNumOf(m)}</span>{q.q}</>,
         options: order.map((i) => q.options[i]),
         answer: order.indexOf(q.answer),
         explain: q.explain,
@@ -41,7 +41,7 @@ export default function Exam() {
           <button className={`btn sm ${mods.length === 0 ? 'on' : ''}`} onClick={() => setMods([])}>Todos</button>
           {MODULES.filter((m) => ALL_REVIEWS.some((r) => r.module === m.num)).map((m) => (
             <button key={m.num} className={`btn sm ${mods.includes(m.num) ? 'on' : ''}`} title={m.title}
-              onClick={() => setMods((p) => (p.includes(m.num) ? p.filter((x) => x !== m.num) : [...p, m.num]))}>{m.num}</button>
+              onClick={() => setMods((p) => (p.includes(m.num) ? p.filter((x) => x !== m.num) : [...p, m.num]))}>{displayNum(m)}</button>
           ))}
         </div>
         <div className="btn-row" style={{ marginTop: 10 }}>

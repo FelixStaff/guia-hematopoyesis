@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom'
 import { ArrowRight, BookA, Brain, Layers, Search, Target } from 'lucide-react'
-import { MODULES } from '../content/modules'
+import { MODULES, displayNum } from '../content/modules'
 import { CELLS } from '../content/cells'
 import { useStore } from '../lib/store'
 import { CellGlyph } from '../components/diagrams/CellGlyph'
@@ -31,17 +31,19 @@ export default function Home() {
 
   return (
     <div className="hero-home">
-      <div className="lesson-kicker">GUÍA DE ESTUDIO INTERACTIVA · CAPÍTULO 9 · INTRODUCCIÓN A LA HISTOLOGÍA VETERINARIA (UNLP)</div>
+      <div className="lesson-kicker">GUÍA DE ESTUDIO INTERACTIVA · HEMATOPOYESIS PARA MEDICINA · CIENCIAS BÁSICAS</div>
       <h1>Médula ósea y hematopoyesis</h1>
       <p className="lead" style={{ maxWidth: 820 }}>
         Cómo una única célula madre, escondida dentro de los huesos, fabrica sin parar todas las células de la sangre: glóbulos rojos,
-        glóbulos blancos y plaquetas. Todo el capítulo, reorganizado en un recorrido progresivo, con diagramas interactivos,
-        simuladores, las figuras originales anotadas y analogías pensadas para una cabeza de programador, matemático y científico de datos.
+        glóbulos blancos y plaquetas. Pensada para un curso de hematopoyesis de <b>Medicina humana</b> (histología, fisiología, bioquímica y
+        biología molecular): parte del Capítulo 9 de <i>Introducción a la histología veterinaria</i> (UNLP), lo amplía con módulos y datos
+        humanos verificados con fuentes, y lo organiza en un recorrido progresivo con diagramas interactivos, simuladores, las figuras
+        originales anotadas y analogías pensadas para una cabeza de programador, matemático y científico de datos.
       </p>
       <HeroStrip />
       <div className="btn-row" style={{ margin: '8px 0 28px' }}>
         <Link className="btn primary" to={`/m/${next.slug}`}>
-          {done.length === 0 ? 'Empezar por el módulo 0' : `Continuar: módulo ${next.num}`} <ArrowRight size={16} />
+          {done.length === 0 ? 'Empezar por el módulo 0' : `Continuar: módulo ${displayNum(next)}`} <ArrowRight size={16} />
         </Link>
         <Link className="btn" to="/mapa"><Layers size={16} /> Ver el mapa general</Link>
         <span className="muted small">{MODULES.length} módulos · ~{Math.round(totalMin / 60 * 10) / 10} h · {done.length} completados · {quizDone} cuestionarios hechos</span>
@@ -66,10 +68,10 @@ export default function Home() {
         {MODULES.map((m) => (
           <Link key={m.slug} to={`/m/${m.slug}`} className={`path-card ${done.includes(m.num) ? 'done' : ''}`}>
             <div>
-              <div className="pc-num">{String(m.num).padStart(2, '0')} · {m.group}</div>
+              <div className="pc-num">{String(displayNum(m)).padStart(2, '0')} · {m.group}</div>
               <h3>{m.title}</h3>
               <p>{m.subtitle}</p>
-              <p style={{ marginTop: 6 }}><span className="chip">{m.minutes} min</span> <span className="chip">{m.pdfPages.startsWith('—') ? 'material extra' : `PDF pág. ${m.pdfPages}`}</span></p>
+              <p style={{ marginTop: 6 }}><span className="chip">{m.minutes} min</span> <span className="chip">{m.pdfPages.includes('Medicina') ? 'Medicina humana' : m.pdfPages.startsWith('—') ? 'material extra' : `PDF pág. ${m.pdfPages}`}</span></p>
             </div>
           </Link>
         ))}

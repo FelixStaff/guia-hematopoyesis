@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom'
 import { Figure } from '../components/ui/Figure'
-import { moduleByNum } from '../content/modules'
+import { displayNum, moduleByNum } from '../content/modules'
 
 // Las 13 figuras y la tabla del capítulo, con sus epígrafes originales.
 const FIGS: { src: string; label: string; caption: string; credit: string; module: number; light?: boolean; page: number }[] = [
@@ -34,7 +34,7 @@ export default function Figures() {
               <Figure src={f.src} label={f.label} caption={f.caption} credit={f.credit} light={f.light} maxH={300} />
               <div className="small" style={{ marginTop: -14 }}>
                 <span className="muted">Pág. {f.page} · </span>
-                <Link to={`/m/${m.slug}`}>Ver en el módulo {m.num}: {m.short} →</Link>
+                <Link to={`/m/${m.slug}`}>Ver en el módulo {displayNum(m)}: {m.short} →</Link>
               </div>
             </div>
           )

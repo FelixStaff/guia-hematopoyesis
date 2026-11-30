@@ -83,6 +83,24 @@ export const review: ModuleReview = {
       answer: 1,
       explain: 'Los neutrófilos maduros se almacenan en el pool posmitótico; los monocitos salen a la sangre en cuanto se forman y circulan ≈ 24–36 h.',
     },
+    {
+      q: '¿Cuál es el fenotipo de los monocitos clásicos humanos, la subpoblación mayoritaria (≈ 85 %)?',
+      options: ['CD14⁺ CD16⁺⁺', 'CD14⁺⁺ CD16⁻', 'CD3⁺ CD4⁺', 'CD56⁺ CD16⁺'],
+      answer: 1,
+      explain: 'Clásicos: CD14⁺⁺CD16⁻ (≈ 1 día en sangre). Intermedios: CD14⁺⁺CD16⁺ (≈ 4 días). No clásicos: CD14⁺CD16⁺⁺ (≈ 7 días; patrullan el endotelio).',
+    },
+    {
+      q: 'Cultivados con GM-CSF + IL-4, los monocitos humanos se convierten en…',
+      options: ['Neutrófilos', 'Células dendríticas derivadas de monocitos', 'Linfocitos B', 'Osteoblastos'],
+      answer: 1,
+      explain: 'Pierden CD14, expresan mucho MHC I y II y presentan antígenos con eficiencia (Sallusto y Lanzavecchia, 1994). Con M-CSF se obtienen macrófagos.',
+    },
+    {
+      q: '¿Qué afirmación sobre M1 y M2 refleja el consenso actual?',
+      options: ['Son dos linajes celulares distintos', 'Son los extremos de un espectro de activación que depende de las señales del entorno', 'M2 solo existe en el ratón', 'Se distinguen por un único marcador'],
+      answer: 1,
+      explain: 'M(IFN-γ) («M1», vía STAT1) y M(IL-4) («M2», vía STAT6) son polos de un continuo; ningún marcador aislado define un estado (Murray et al., 2014).',
+    },
   ],
   cards: [
     { id: 'm8-1', module: 8, front: 'Secuencia de la monocitopoyesis', back: 'UFC-GEMM → UFC-GM → UFC-M (M-CSF) → monoblasto → promonocito → monocito → (tejido) macrófago.' },
@@ -97,5 +115,9 @@ export const review: ModuleReview = {
     { id: 'm8-10', module: 8, front: 'Tres ambientes del linaje monocítico', back: 'Médula ósea (de UFC-M a monocito) → sangre (monocito) → tejido conectivo (macrófago).' },
     { id: 'm8-11', module: 8, front: '(Ampliación) Monocitos clásicos vs. no clásicos', back: 'Clásicos: mayoría (humanos CD14++CD16−; ratón Ly6C alto), se reclutan a la inflamación, circulan ≈ 1 día en humanos. No clásicos: minoritarios (CD16++; Ly6C bajo), circulan ≈ 7 días y derivarían de los clásicos.' },
     { id: 'm8-12', module: 8, front: '(Ampliación) Origen de los macrófagos residentes', back: 'Saco vitelino → microglía; monocitos fetales → muchos residentes (hígado, pulmón), que se autorrenuevan; monocitos de la MO adulta → intestino, focos de inflamación (vía del capítulo); osteoclastos: ambos orígenes.' },
+    { id: 'm8-13', module: 8, front: 'Subpoblaciones de monocitos humanos', back: 'Clásicos CD14⁺⁺CD16⁻ (≈ 85–87 %, ≈ 1 día en sangre; reclutamiento a la inflamación) → intermedios CD14⁺⁺CD16⁺ (≈ 5 %, ≈ 4 días) → no clásicos CD14⁺CD16⁺⁺ (≈ 8 %, ≈ 7 días; patrullan el endotelio).' },
+    { id: 'm8-14', module: 8, front: 'Destinos del monocito en el tejido', back: 'Macrófago derivado de monocitos (M-CSF) o célula dendrítica derivada de monocitos (GM-CSF + IL-4: pierde CD14, mucho MHC II, presenta antígenos).' },
+    { id: 'm8-15', module: 8, front: 'Espectro M1/M2', back: 'M(IFN-γ) «M1»: IFN-γ/LPS, STAT1, proinflamatorio y microbicida. M(IL-4) «M2»: IL-4/IL-13, STAT6, reparación y resolución. Son polos de un continuo, no linajes.' },
+    { id: 'm8-16', module: 8, front: 'Sistema fagocítico mononuclear humano', back: 'Kupffer (hígado), alveolares (pulmón), microglía (SNC), osteoclastos (hueso), células de Langerhans (epidermis), macrófagos derivados de monocitos (intestino, inflamación). Muchos residentes son embrionarios y se autorrenuevan; en humanos lo sugieren los trasplantes.' },
   ],
 }

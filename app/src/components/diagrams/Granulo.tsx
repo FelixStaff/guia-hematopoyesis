@@ -200,33 +200,33 @@ export function VesselPools() {
 
 // ─────────────────────────────────────────────────────────────────────────────
 // 3. Simulador de compartimentos (ODE, Euler)
-//    Parámetros basales del perro (Deubelbeiss et al. 1975, J Clin Invest; eClinPath):
-//    vida media en sangre t½ = 6,7 h → k_out = ln2 / 6,7 h; tránsito posmitótico medular 82 h → r = 1/82 h;
-//    marginal:circulante ≈ 1:1 en el perro y 2–3:1 en el gato (eClinPath). Bovino: reserva medular pequeña
-//    (eClinPath, MSD); su tamaño exacto no está en las fuentes consultadas → valor ilustrativo (×0,2).
+//    Humano (por defecto): t½ en sangre ≈ 7 h (Summers et al. 2010: 6–8 h, marcaje con DFP); marginal:circulante ≈ 51:49
+//    (Summers 2010) → ratio ≈ 1; tránsito posmitótico ≈ 5,5 días (Summers: 4–6 d; Overbeeke 2022: 5–6 d; Dancey 1976: 6,6 d).
+//    Perro: t½ = 6,7 h y tránsito posmitótico 82 h (Deubelbeiss et al. 1975); marginal:circulante ≈ 1:1 en el perro y 2–3:1
+//    en el gato (eClinPath). Bovino: reserva medular pequeña (eClinPath, MSD); su tamaño exacto no está en las fuentes → ×0,2.
 //    Las intensidades de los estímulos (×2, ×3…) son ilustrativas.
 // ─────────────────────────────────────────────────────────────────────────────
 
-export type Species = 'perro' | 'gato' | 'bovino'
+export type Species = 'humano' | 'perro' | 'gato' | 'bovino'
 
-export const SPECIES: Record<Species, { label: string; ratio: number; storeH: number; note: string }> = {
-  perro: { label: 'Perro', ratio: 1, storeH: 82, note: 'marginal:circulante ≈ 1:1; gran reserva medular (≈ 3,4 días de producción)' },
-  gato: { label: 'Gato', ratio: 3, storeH: 82, note: 'marginal:circulante hasta ≈ 3:1 (2–3:1); reserva como la del perro (supuesto)' },
-  bovino: { label: 'Bovino', ratio: 1, storeH: 16, note: 'reserva medular pequeña (tamaño ilustrativo: ×0,2 la del perro)' },
+export const SPECIES: Record<Species, { label: string; ratio: number; storeH: number; tHalf: number; note: string }> = {
+  humano: { label: 'Humano', ratio: 1, storeH: 132, tHalf: 7, note: 'marginal:circulante ≈ 51:49; t½ en sangre ≈ 7 h; tránsito posmitótico ≈ 5,5 días' },
+  perro: { label: 'Perro', ratio: 1, storeH: 82, tHalf: 6.7, note: 'marginal:circulante ≈ 1:1; gran reserva medular (≈ 3,4 días de producción)' },
+  gato: { label: 'Gato', ratio: 3, storeH: 82, tHalf: 6.7, note: 'marginal:circulante hasta ≈ 3:1 (2–3:1); reserva como la del perro (supuesto)' },
+  bovino: { label: 'Bovino', ratio: 1, storeH: 16, tHalf: 6.7, note: 'reserva medular pequeña (tamaño ilustrativo: ×0,2 la del perro)' },
 }
 
 interface Params { P: number; rRel: number; kCM: number; kMC: number; kOut: number; kDeath: number }
 
-const T_HALF = 6.7               // h, vida media en sangre del perro (marcaje con ³H-timidina)
-const K_OUT = Math.LN2 / T_HALF  // 1/h → tiempo medio de permanencia 1/k_out ≈ 9,7 h
 const BLOOD = 100                // C + M en unidades arbitrarias
 
 export function baseline(sp: Species) {
   const s = SPECIES[sp]
+  const kOut = Math.LN2 / s.tHalf              // 1/h → tiempo medio de permanencia 1/k_out
   const kMC = 1.0                              // marginal → circulante (1/h): intercambio rápido
-  const kCM = s.ratio * (kMC + K_OUT)          // elegido para que M*/C* = ratio
-  const P = K_OUT * BLOOD                      // en equilibrio, producción = salida de la sangre
-  const p: Params = { P, rRel: 1 / s.storeH, kCM, kMC, kOut: K_OUT, kDeath: 1 / 24 }
+  const kCM = s.ratio * (kMC + kOut)           // elegido para que M*/C* = ratio
+  const P = kOut * BLOOD                       // en equilibrio, producción = salida de la sangre
+  const p: Params = { P, rRel: 1 / s.storeH, kCM, kMC, kOut, kDeath: 1 / 24 }
   const C = BLOOD / (1 + s.ratio)
   const x0 = { B: P * s.storeH, C, M: BLOOD - C, T: P * 24 }
   return { p, x0 }
@@ -271,7 +271,7 @@ function simulate(sp: Species, sc: Scenario, hours = T_MAX, dt = 0.02) {
 }
 
 export function PoolSimulator() {
-  const [sp, setSp] = useState<Species>('perro')
+  const [sp, setSp] = useState<Species>('humano')
   const [sc, setSc] = useState<Scenario>({ demarg: false, cort: false, infect: false, t0: 12 })
   const [cursor, setCursor] = useState(24)
   const { out: data, x0: X0 } = useMemo(() => simulate(sp, sc), [sp, sc])
@@ -349,16 +349,17 @@ export function PoolSimulator() {
 
 // ─────────────────────────────────────────────────────────────────────────────
 // 3b. La granulopoyesis como sistema de compartimentos (cinta transportadora)
-//     Días: USask y eClinPath. Tamaños en el perro: Deubelbeiss et al. (1975).
+//     Humano: Dancey et al. 1976 (pools medulares y tránsito posmitótico 6,6 d), Summers et al. 2010 (sangre 0,65 × 10⁹/kg,
+//     t½ ≈ 7 h, posmitótico 4–6 d), Lahoz-Beneytez et al. 2016 (t½ ≈ 19 h con glucosa deuterada). Perro: Deubelbeiss et al. 1975.
 // ─────────────────────────────────────────────────────────────────────────────
 
 const KIN_BOXES = [
-  { cells: ['mieloblasto', 'promielocito', 'mielocito'], title: 'Pool mitótico (proliferación)', sub: 'mieloblasto → promielocito → mielocito', days: '≈ 3 días', fill: 'var(--baso-soft)', stroke: 'var(--baso)' },
-  { cells: ['metamielocito', 'banda', 'neutrofilo'], title: 'Pool posmitótico (maduración y reserva)', sub: 'metamielocito → banda → segmentado', days: '≈ 3–3,5 días (perro: 82 h)', fill: 'var(--acido-soft)', stroke: 'var(--acido)' },
+  { cells: ['mieloblasto', 'promielocito', 'mielocito'], title: 'Pool mitótico (proliferación)', sub: 'mieloblasto → promielocito → mielocito', days: 'humano: 2,1 × 10⁹ células/kg', fill: 'var(--baso-soft)', stroke: 'var(--baso)' },
+  { cells: ['metamielocito', 'banda', 'neutrofilo'], title: 'Pool posmitótico (maduración y reserva)', sub: 'metamielocito → banda → segmentado', days: 'humano: ≈ 5–7 días (6,6 d)', fill: 'var(--acido-soft)', stroke: 'var(--acido)' },
 ]
 
 export function GranuloKinetics() {
-  const W = 920, H = 336
+  const W = 920, H = 350
   const boxX = [16, 326]
   const boxW = 294
   return (
@@ -368,8 +369,8 @@ export function GranuloKinetics() {
           <path d="M0 0L10 5L0 10z" fill="var(--text-3)" />
         </marker>
       </defs>
-      <text x={320} y={20} textAnchor="middle" fontSize={15} fontWeight={700} className="svg-text">Médula ósea</text>
-      <text x={745} y={20} textAnchor="middle" fontSize={15} fontWeight={700} className="svg-text">Sangre y tejidos</text>
+      <text x={320} y={20} textAnchor="middle" fontSize={15} fontWeight={700} className="svg-text">Médula ósea (en total, ≈ 10–14 días)</text>
+      <text x={750} y={20} textAnchor="middle" fontSize={15} fontWeight={700} className="svg-text">Sangre y tejidos</text>
       {KIN_BOXES.map((b, i) => (
         <g key={i}>
           <rect x={boxX[i]} y={32} width={boxW} height={174} rx={12} fill={b.fill} stroke={b.stroke} strokeWidth={1.5} />
@@ -384,23 +385,24 @@ export function GranuloKinetics() {
           <text x={boxX[i] + boxW / 2} y={192} textAnchor="middle" fontSize={13.5} fontWeight={700} className="svg-text">{b.days}</text>
         </g>
       ))}
-      <rect x={660} y={32} width={170} height={112} rx={12} fill="var(--accent-soft)" stroke="var(--accent)" strokeWidth={1.5} />
-      <text x={745} y={54} textAnchor="middle" fontSize={14} fontWeight={700} className="svg-text">Sangre: C ⇄ M</text>
-      <text x={745} y={80} textAnchor="middle" fontSize={12} className="svg-muted">t½ ≈ 5–7 h (perro)</text>
-      <text x={745} y={98} textAnchor="middle" fontSize={12} className="svg-muted">≈ 10–11 h (caballo)</text>
-      <text x={745} y={116} textAnchor="middle" fontSize={12} className="svg-muted">&lt; 24 h (humanos)</text>
-      <text x={745} y={134} textAnchor="middle" fontSize={12} className="svg-muted">PDF: 12–24 h</text>
-      <rect x={660} y={162} width={170} height={44} rx={12} fill="var(--ok-soft)" stroke="var(--ok)" strokeWidth={1.5} />
-      <text x={745} y={189} textAnchor="middle" fontSize={13.5} fontWeight={600} className="svg-text">Tejidos</text>
+      <rect x={660} y={32} width={180} height={112} rx={12} fill="var(--accent-soft)" stroke="var(--accent)" strokeWidth={1.5} />
+      <text x={750} y={54} textAnchor="middle" fontSize={14} fontWeight={700} className="svg-text">Sangre: C ⇄ M (≈ 1:1)</text>
+      <text x={750} y={78} textAnchor="middle" fontSize={12} className="svg-text">t½ ≈ 7 h (humano, DFP)</text>
+      <text x={750} y={96} textAnchor="middle" fontSize={12} className="svg-muted">≈ 19 h (glucosa deuterada)</text>
+      <text x={750} y={114} textAnchor="middle" fontSize={12} className="svg-muted">perro ≈ 5–7 h</text>
+      <text x={750} y={132} textAnchor="middle" fontSize={12} className="svg-muted">PDF: 12–24 h</text>
+      <rect x={660} y={162} width={180} height={44} rx={12} fill="var(--ok-soft)" stroke="var(--ok)" strokeWidth={1.5} />
+      <text x={750} y={189} textAnchor="middle" fontSize={13.5} fontWeight={600} className="svg-text">Tejidos</text>
       <line x1={311} y1={126} x2={324} y2={126} stroke="var(--text-3)" strokeWidth={2} markerEnd="url(#arr-k)" />
       <line x1={622} y1={126} x2={656} y2={96} stroke="var(--text-3)" strokeWidth={2} markerEnd="url(#arr-k)" />
-      <line x1={745} y1={145} x2={745} y2={160} stroke="var(--text-3)" strokeWidth={2} markerEnd="url(#arr-k)" />
-      <text x={16} y={240} fontSize={13.5} fontWeight={700} className="svg-text">Tamaño relativo de los compartimentos en el perro (células/kg):</text>
-      <rect x={16} y={252} width={8.4 * 66} height={24} rx={5} fill="var(--acido)" opacity={0.85} />
-      <text x={26} y={269} fontSize={12.5} fill="#fff" fontWeight={700} stroke="rgba(0,0,0,.4)" strokeWidth={3} paintOrder="stroke">Pool posmitótico medular ≈ 5,6 × 10⁹/kg (≈ 3,4 días de producción)</text>
+      <line x1={750} y1={145} x2={750} y2={160} stroke="var(--text-3)" strokeWidth={2} markerEnd="url(#arr-k)" />
+      <text x={16} y={240} fontSize={13.5} fontWeight={700} className="svg-text">Tamaño relativo de los compartimentos en el humano (células/kg):</text>
+      <rect x={16} y={252} width={8.6 * 66} height={24} rx={5} fill="var(--acido)" opacity={0.85} />
+      <text x={26} y={269} fontSize={12.5} fill="#fff" fontWeight={700} stroke="rgba(0,0,0,.4)" strokeWidth={3} paintOrder="stroke">Pool posmitótico medular ≈ 5,6 × 10⁹/kg (la reserva)</text>
       <rect x={16} y={284} width={66} height={24} rx={5} fill="var(--accent)" opacity={0.9} />
-      <text x={92} y={301} fontSize={12.5} className="svg-text">Sangre (C + M) ≈ 0,67 × 10⁹/kg → la reserva medular es ≈ 8 veces mayor</text>
-      <text x={16} y={328} fontSize={11.5} className="svg-muted">Deubelbeiss et al. (1975); el valor de la sangre es un cálculo propio (producción diaria × tiempo medio en sangre). Días: USask y eClinPath.</text>
+      <text x={92} y={301} fontSize={12.5} className="svg-text">Sangre (C + M) ≈ 0,65 × 10⁹/kg → la reserva medular es ≈ 8–9 veces mayor</text>
+      <text x={16} y={326} fontSize={11.5} className="svg-muted">Humano: Dancey et al. (1976) y Summers et al. (2010). En el perro las cifras son casi idénticas: 5,61 y 0,67 × 10⁹/kg (Deubelbeiss et al. 1975).</text>
+      <text x={16} y={343} fontSize={11.5} className="svg-muted">El total de 10–14 días suma la fase mitótica y la posmitótica (los apuntes del curso: 12–14 días).</text>
     </svg>
   )
 }

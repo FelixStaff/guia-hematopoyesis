@@ -73,6 +73,24 @@ export const review: ModuleReview = {
       answer: 1,
       explain: 'Las citocinas actúan sobre receptores; las células sin el receptor no «escuchan» la señal (como en un sistema publish/subscribe).',
     },
+    {
+      q: '¿En qué se diferencia el suero del plasma?',
+      options: ['El suero no tiene ninguna proteína', 'El suero no tiene fibrinógeno ni los factores de coagulación consumidos, pero sí albúmina y globulinas', 'El suero tiene más células', 'Son exactamente lo mismo'],
+      answer: 1,
+      explain: 'El suero es lo que queda tras la coagulación: se consumen el fibrinógeno (convertido en fibrina) y otros factores. La albúmina y las globulinas (incluidos los anticuerpos) siguen ahí.',
+    },
+    {
+      q: '¿Por qué el hematocrito es más alto en el hombre adulto?',
+      options: ['Porque tiene más plasma', 'Porque la testosterona estimula la EPO (y baja la hepcidina)', 'Porque sus eritrocitos viven más', 'Porque bebe menos agua'],
+      answer: 1,
+      explain: 'Los andrógenos aumentan la EPO y reducen la hepcidina; además, la menstruación contribuye a valores menores en la mujer.',
+    },
+    {
+      q: '¿Qué proteína plasmática aporta la mayor parte de la presión oncótica?',
+      options: ['Fibrinógeno', 'Inmunoglobulinas', 'Albúmina', 'Hemoglobina'],
+      answer: 2,
+      explain: 'La albúmina, sintetizada en el hígado, es ~54–60 % de las proteínas del plasma y la principal responsable de la presión oncótica.',
+    },
   ],
   cards: [
     { id: 'm0-1', module: 0, front: 'Componentes de la sangre', back: 'Plasma (~55 %, líquido) + elementos formes: eritrocitos, leucocitos (granulocitos y agranulocitos) y plaquetas.' },
@@ -87,5 +105,9 @@ export const review: ModuleReview = {
     { id: 'm0-10', module: 0, front: '¿Qué es una citocina?', back: 'Proteína señalizadora secretada por una célula que actúa sobre los receptores de otras células; puede estimular o inhibir la proliferación y la diferenciación.' },
     { id: 'm0-11', module: 0, front: '-blasto, -cito, -poyesis, -filo', back: '-blasto: célula inmadura. -cito: célula. -poyesis: formación. -filo: afín a.' },
     { id: 'm0-12', module: 0, front: 'Tamaños de referencia', back: 'Plaqueta 2–4 µm · eritrocito ≈ 7 µm · linfocito pequeño 7–9 µm · neutrófilo 12–15 µm · monocito 15–20 µm · megacariocito 100–200 µm.' },
+    { id: 'm00-h1', module: 0, front: 'La sangre humana en cifras', back: '~5 L (≈ 8 % del peso; H 5–6 L, M 4–5 L); 55 % plasma / 45 % elementos formes; pH 7,35–7,45; ~290 mOsm/kg; ~38 °C; ~5 veces más viscosa que el agua.' },
+    { id: 'm00-h2', module: 0, front: 'Composición del plasma', back: 'Agua ~92 %; proteínas ~7 % (albúmina ~54–60 %, globulinas ~38 %, fibrinógeno ~7 %); otros solutos ~1 %. Casi todas las proteínas, del hígado (salvo las inmunoglobulinas).' },
+    { id: 'm00-h3', module: 0, front: 'Plasma frente a suero', back: 'Plasma: sangre anticoagulada sin células (con fibrinógeno). Suero: líquido tras la coagulación, sin fibrinógeno ni factores consumidos; SÍ tiene albúmina y globulinas.' },
+    { id: 'm00-h4', module: 0, front: 'Hematocrito por sexo y por qué', back: 'H 42–52 %, M 37–47 % (OpenStax y apuntes). Más alto en el hombre porque la testosterona estimula la EPO; baja con la menstruación.' },
   ],
 }

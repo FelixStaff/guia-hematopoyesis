@@ -1,3 +1,4 @@
+import { Link } from 'react-router-dom'
 import { Lesson, Sec, Diagram, Cite } from '../../components/ui/Lesson'
 import { T } from '../../components/ui/Term'
 import { Callout, PdfQuote } from '../../components/ui/Callout'
@@ -6,6 +7,7 @@ import { Tex } from '../../components/ui/Tex'
 import { StageExplorer } from '../../components/diagrams/StageExplorer'
 import { BToPlasma, LymphoidOrgansMap, LymphoidTree, NkVsT, ThymusSchematic, ThymusSimulator } from '../../components/diagrams/Lympho'
 import { ThymusStages, VdjGenerator } from '../../components/diagrams/ThymusDetail'
+import { BCellPipeline, ThymusInvolution } from '../../components/diagrams/LymphoHuman'
 import { LYMPH } from '../../content/stages'
 
 export default function M09() {
@@ -17,7 +19,9 @@ export default function M09() {
         'Describir los cambios morfológicos comunes de la linfopoyesis: el tamaño baja, el núcleo pasa de esférico y laxo a indentado y denso, y el citoplasma es escaso y basófilo.',
         'Explicar dónde ocurre la linfopoyesis B según la especie (MO, placas de Peyer, bolsa de Fabricio) y cuándo un linfocito B se convierte en célula plasmática.',
         'Explicar la selección positiva y la negativa en el timo, qué elimina cada una y por qué muere más del 95 % de las células.',
-        'Distinguir los linfocitos NK de los linfocitos T por su origen, su lugar de diferenciación y sus marcadores.',
+        'Distinguir los linfocitos NK de los linfocitos T por su origen, su lugar de diferenciación y sus marcadores, y las NK humanas CD56bright y CD56dim.',
+        'Recorrer la linfopoyesis B humana en la MO (pro-B → pre-B → B inmadura → B transicional → B madura naive) con sus marcadores (CD34, CD10, CD19, TdT, CD20, IgM, IgD) y sus puntos de control (pre-BCR, exclusión alélica, edición del receptor, deleción, anergia).',
+        'Describir el timo humano: cuándo se coloniza, cómo involuciona con la edad, qué miden los TREC y dónde se forman los linfocitos T reguladores (FOXP3).',
       ]}
       summary={[
         <>La <T id="pl">PL</T> (CML o UFC-L) origina la <T id="cmlt">CMLT</T> (→ <b>NK</b> en la MO y <b>pro-T → pre-T → linfocito T</b> en el timo) y la <T id="cmlb">CMLB</T> (→ <b>pro-B → pre-B → linfocito B</b>, que en los tejidos puede pasar a <b>célula plasmática</b>).</>,
@@ -25,6 +29,8 @@ export default function M09() {
         <><b>Linfopoyesis B</b>: empieza en el hígado fetal y sigue en la MO (mayoría de los mamíferos); en <b>rumiantes y cerdos</b> continúa en las <b>placas de Peyer</b>; en las <b>aves</b>, en la <b>bolsa de Fabricio</b>. Ante una reacción inflamatoria, B → célula plasmática, que sintetiza y secreta anticuerpos.</>,
         <><b>Linfopoyesis T</b>: las CML-pre T entran en el timo durante el desarrollo embrionario. La <b>selección positiva</b> conserva a las que reconocen el MHC con afinidad débil o moderada; la <b>negativa</b> elimina a las que reconocen con fuerza péptidos propios. Se elimina <b>más del 95 %</b>.</>,
         <><b>NK</b>: derivan de la CMLT, se diferencian en la MO, no tienen los receptores ni los marcadores del linaje T y se parecen a linfocitos grandes con gránulos. La formación de linfocitos continúa en los <b>órganos linfoides secundarios</b> (linfonodos, bazo).</>,
+        <><b>B humana</b>: CLP → <b>pro-B</b> (CD34⁺ CD10⁺ CD19⁺ TdT⁺; reordena la cadena pesada D-J y luego V-DJ) → <b>pre-B</b> (pre-BCR = μ + VpreB/λ5 → expansión y exclusión alélica; luego cadena ligera) → <b>B inmadura</b> (IgM; tolerancia central: edición, deleción, anergia) → <b>B transicional</b> (bazo) → <b>B madura naive</b> (IgM + IgD).</>,
+        <><b>Timo humano</b>: colonizado desde la semana 7 posfecundación; involuciona desde antes de la pubertad (≈ 3 %/año hasta la mediana edad y ≈ 1 %/año después) pero sigue produciendo en el adulto; los <b>TREC</b> miden su producción; allí se forman los <b>Treg FOXP3⁺</b>. <b>NK</b> humanas ≈ 15 % de los linfocitos: CD56dim CD16⁺ (citotóxicas, mayoría en sangre) y CD56bright (citocinas, ganglios).</>,
       ]}
     >
       <p>
@@ -47,7 +53,7 @@ export default function M09() {
         <li><b>Al final</b>: la mayoría de los linfocitos de la MO son <b>pequeños, con núcleo indentado y denso</b> (Fig. 11).</li>
         <li>La formación de nuevos linfocitos <b>prosigue en los <T id="organo-linfoide-secundario">órganos linfoides secundarios</T></b> (por ejemplo, <T id="linfonodo">linfonodos</T> y bazo).</li>
       </ul>
-      <Diagram title="Morfómetro linfoide" sub="Dos estadios morfológicos: el inmaduro (pro/pre) y el linfocito pequeño maduro. Tamaños orientativos (no figuran en el PDF).">
+      <Diagram title="Morfómetro linfoide" sub="Dos estadios morfológicos: el inmaduro (pro/pre) y el linfocito pequeño maduro. Tamaños humanos de referencia (no figuran en el PDF).">
         <StageExplorer stages={LYMPH} color="var(--l-lymph)" />
       </Diagram>
       <Callout kind="concept" title="Pro-T, pre-T, pro-B, pre-B: estados que no se ven">
@@ -102,11 +108,11 @@ export default function M09() {
         diferenciarse a células plasmáticas. Estas tienen capacidad de sintetizar y secretar anticuerpos.
       </PdfQuote>
       <div className="grid-3">
-        <div className="card"><h4>1 · Dónde empieza</h4><p><b>Hígado fetal</b> (fase hepática, módulo 3), luego <b>MO</b>, en la mayoría de las especies, antes del nacimiento.</p></div>
+        <div className="card"><h4>1 · Dónde empieza</h4><p><b>Hígado fetal</b> (fase hepática, módulo 3), luego <b>MO</b>, en la mayoría de las especies, antes del nacimiento. En el <b>humano</b> la MO sigue fabricando linfocitos B durante toda la vida, y la maduración final ocurre en el <b>bazo</b>.</p></div>
         <div className="card"><h4>2 · Excepción</h4><p>En <b>rumiantes y cerdos</b> continúa en las <b>placas de Peyer</b> del intestino. En <b>aves</b>, en la <b>bolsa de Fabricio</b>.</p></div>
         <div className="card"><h4>3 · Destino</h4><p>Los B circulan desde la MO o las placas de Peyer a los <b>tejidos</b> y <b>órganos linfoides secundarios</b>. Ante una <b>inflamación</b> → <b>célula plasmática</b>.</p></div>
       </div>
-      <Callout kind="ampliacion" title="La placa de Peyer ileal de los rumiantes: un «órgano linfoide primario» que caduca">
+      <Callout kind="veterinaria" title="En veterinaria: la placa de Peyer ileal de los rumiantes, un «órgano linfoide primario» que caduca">
         <p>
           En ovinos y bovinos, el principal sitio de desarrollo de los linfocitos B y de diversificación de su repertorio no es la MO (como en los
           roedores) sino la <b>placa de Peyer ileal</b>. Funciona como un órgano linfoide <b>primario</b> durante la vida fetal y los primeros
@@ -131,6 +137,55 @@ export default function M09() {
         Núcleo redondo y <b>excéntrico</b>, con la cromatina en grumos dispuestos como los rayos de una rueda («en rueda de carro»), y un halo
         claro junto al núcleo, el <b>Golgi</b>, donde se empaquetan los anticuerpos. Todo cuadra con su función de célula secretora. En
         humanos mide unos 14–20 µm, bastante más que un linfocito pequeño (6–9 µm). <Cite id="statpearls-plasma" also={['statpearls-b']} />
+      </Callout>
+
+      <Sec id="b-humana" />
+      <p>
+        El capítulo dice «pro-B → pre-B → linfocito B» y aclara que esos estadios no se distinguen al microscopio. En el humano se distinguen por
+        dos cosas: <b>qué gen del receptor está reordenando</b> la célula y <b>qué marcadores</b> expresa (citometría de flujo)
+        <Cite id="melchers2015" also={['korzhenevich2023', 'janeway-timo']} />. La lógica es la de un <b>pipeline con puntos de control</b>: cada
+        etapa construye una pieza del receptor de la célula B (BCR) y, antes de seguir, comprueba que la pieza funciona y que no es peligrosa.
+      </p>
+      <Diagram title="Linfopoyesis B humana: etapas, marcadores y checkpoints" sub="Esquema propio. Haz clic en cada etapa; debajo, un embudo con los deslizadores muestra cuántas células sobreviven a cada punto de control." tag="Pipeline">
+        <BCellPipeline />
+      </Diagram>
+      <div className="table-wrap">
+        <table className="data">
+          <thead><tr><th>Etapa</th><th>Dónde</th><th>Marcadores típicos (humano)</th><th>Qué reordena o construye</th><th>Punto de control</th></tr></thead>
+          <tbody>
+            <tr><td>Progenitor linfoide común (CLP)</td><td>MO</td><td>CD34⁺, CD10⁺, CD19⁻</td><td>Activa el programa B (E2A, EBF1, PAX5)</td><td>—</td></tr>
+            <tr><td><b>Pro-B</b></td><td>MO</td><td>CD34⁺ CD10⁺ CD19⁺ <b>TdT⁺</b>; CD20⁻</td><td>Cadena <b>pesada</b>: D→J, luego V→DJ (RAG-1/2, TdT)</td><td>¿Reordenamiento en marco de lectura?</td></tr>
+            <tr><td><b>Pre-B</b></td><td>MO</td><td>CD34⁻ TdT⁻; CD10⁺ CD19⁺; cadena μ citoplasmática; CD20 bajo</td><td><b><T id="pre-bcr">Pre-BCR</T></b> = μ + cadena ligera sustituta (<b>VpreB + λ5</b>); después, cadena ligera κ o λ</td><td>¿La μ se acopla? → expansión clonal y <b><T id="exclusion-alelica">exclusión alélica</T></b></td></tr>
+            <tr><td><b>B inmadura</b></td><td>MO</td><td><b>IgM</b> de superficie; CD20⁺; CD10⁺</td><td>BCR completo</td><td><b>Tolerancia central</b>: <T id="edicion-receptor">edición del receptor</T>, deleción o anergia</td></tr>
+            <tr><td><b><T id="linfocito-b-transicional">B transicional</T></b></td><td>Sangre → bazo</td><td>IgM alta; CD24 y CD38 altos; CD10⁺</td><td>Termina de madurar</td><td>Selección periférica (autorreactivas ≈ 40 % → 20 %)</td></tr>
+            <tr><td><b>B madura naive</b></td><td>Folículos de bazo y ganglios</td><td><b>IgM⁺ IgD⁺</b>; CD19⁺ CD20⁺; CD10⁻</td><td>—</td><td>Espera su antígeno</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p className="small muted">
+        Marcadores habituales en la citometría de la MO humana; los límites entre etapas son graduales y varían algo según el panel
+        <Cite id="korzhenevich2023" />. Cifras de supervivencia: <Cite id="melchers2015" />.
+      </p>
+      <Callout kind="concept" title="Exclusión alélica: una sola especificidad por célula">
+        Cada célula B tiene dos copias (alelos) de cada gen de inmunoglobulina. Si reordenara ambas con éxito, expresaría dos receptores distintos
+        y su selección no tendría sentido (podría ser «inocua» con uno y autorreactiva con el otro). La señal del pre-BCR <b>detiene el
+        reordenamiento del segundo alelo</b> de la cadena pesada; con la cadena ligera ocurre algo parecido. En el ratón, la exclusión de la
+        cadena pesada funciona en más del 98,5 % de las células <Cite id="melchers2015" />. Es un <i>lock</i>: el primer proceso que tiene éxito
+        bloquea a los demás.
+      </Callout>
+      <Callout kind="analogy" title="Analogía: CI/CD con tests en cada etapa">
+        <p>
+          El pro-B genera una cadena pesada al azar (como un <i>fuzzer</i>, ver la sección de V(D)J). El primer test es casi aritmético: una
+          unión aleatoria conserva el marco de lectura 1 de cada 3 veces; con dos alelos, la probabilidad de lograr al menos una cadena funcional
+          es <Tex>{String.raw`1-(2/3)^2 = 5/9 \approx 56\,\%`}</Tex>.
+        </p>
+        <p style={{ marginBottom: 0 }}>
+          El segundo test (pre-BCR) comprueba que la pieza «compila» con una cadena ligera genérica; si pasa, la célula se replica para que la
+          cadena pesada buena se combine luego con muchas cadenas ligeras distintas. El tercero (tolerancia central) es el test de seguridad:
+          si el BCR reconoce algo propio, primero se intenta un <b>parche</b> (edición del receptor: otra cadena ligera) y, si no, se
+          <b> descarta el build</b> (apoptosis) o se <b>deshabilita</b> (anergia). Más del 85 % de las B inmaduras no llegan a salir de la MO
+          <Cite id="melchers2015" />.
+        </p>
       </Callout>
 
       <Sec id="linfopoyesis-t" />
@@ -192,7 +247,8 @@ export default function M09() {
           La selección positiva ocurre en la <b>corteza</b> del timo, sobre las <b>células epiteliales corticales</b>; la negativa, sobre todo en la
           <b> unión corticomedular y la médula</b>, a cargo principalmente de células dendríticas y macrófagos derivados de la MO, además de las
           células epiteliales medulares, que presentan péptidos de muchos tejidos del cuerpo. <Cite id="janeway-seleccion" also={['laan-aire']} /> Nada
-          de esto aparece en el capítulo: úsalo para entender, no como contenido de examen del curso.
+          de esto aparece en el capítulo: úsalo para entender. El MHC, CD4/CD8 y el papel de cada linfocito T en la respuesta inmunitaria se
+          explican en el módulo <Link to="/m/sistema-inmunitario">Sistema inmunitario: generalidades</Link>.
         </p>
       </Callout>
 
@@ -263,7 +319,7 @@ export default function M09() {
           <li>Antes ya cayeron las células cuyo reordenamiento de la cadena β falló (primer filtro, en la etapa DN). <Cite id="janeway-timo" /></li>
         </ul>
       </Callout>
-      <Callout kind="ampliacion" title="Linfocitos T γδ: una especialidad de rumiantes y cerdos">
+      <Callout kind="veterinaria" title="En veterinaria: linfocitos T γδ, una especialidad de rumiantes y cerdos">
         La mayoría de los linfocitos T usa un receptor formado por cadenas <b>α y β</b>. Una minoría reordena en el timo otras dos cadenas,
         <b> γ y δ</b>: son los <b>linfocitos T γδ</b>. En el ratón son ~1 % de los timocitos <Cite id="janeway-timo" />, pero en los
         <b> rumiantes</b> representan el 15–60 % de los linfocitos circulantes, y en los terneros pueden ser hasta el 60 % de los linfocitos T{' '}
@@ -272,7 +328,55 @@ export default function M09() {
       </Callout>
       <Callout kind="ampliacion" title="El timo también involuciona">
         La producción de linfocitos T es máxima antes de la pubertad; después, el timo empieza a encogerse, aunque sigue produciendo algunos
-        linfocitos T durante toda la vida. <Cite id="janeway-timo" />
+        linfocitos T durante toda la vida. <Cite id="janeway-timo" /> Las cifras humanas están en la sección siguiente.
+      </Callout>
+
+      <Sec id="timo-humano" />
+      <p>
+        Casi todo lo anterior (porcentajes DN/DP/SP, 5 × 10⁷ timocitos al día) viene del ratón. Esto es lo que se sabe del <b>timo humano</b>:
+      </p>
+      <div className="grid-2">
+        <div className="card">
+          <h4>Cuándo empieza</h4>
+          <p className="small">
+            Las primeras células hematopoyéticas colonizan el esbozo tímico hacia la <b>semana 7</b> posfecundación; hacia la <b>semana 15</b> ya
+            hay timocitos simples positivos CD4⁺ o CD8⁺ y linfocitos T γδ, y entre las <b>semanas 14 y 16</b> los primeros linfocitos T maduros
+            salen a poblar los órganos periféricos <Cite id="farley2013" />. Los linfocitos T reguladores tímicos aparecen ya hacia las
+            semanas 12–13 de gestación <Cite id="caramalho2015" />.
+          </p>
+        </div>
+        <div className="card">
+          <h4>Cómo involuciona</h4>
+          <p className="small">
+            La involución <b>empieza antes de la pubertad</b> (no la desencadena la pubertad, como suele decirse). En el humano se pierde
+            ≈ <b>3 % del tejido tímico por año hasta la mediana edad</b> y ≈ <b>1 % por año</b> después; el espacio perdido lo ocupa tejido
+            adiposo, y la corteza y la unión corticomedular se desdibujan <Cite id="palmer2013" />. Aun así, el timo mantiene una producción
+            sustancial hasta la adultez tardía <Cite id="douek1998" />.
+          </p>
+        </div>
+      </div>
+      <Diagram title="Involución del timo humano y dilución de los TREC" sub="Izquierda: curva ilustrativa con las tasas citadas. Derecha: por qué los TREC marcan a los linfocitos T recién salidos del timo." tag="Modelo">
+        <ThymusInvolution />
+      </Diagram>
+      <Callout kind="concept" title="TREC: un «recibo» del reordenamiento">
+        Al reordenar los genes del TCR, el ADN que queda entre los segmentos unidos se corta y se cierra en un pequeño <b>círculo</b>: el
+        <b> <T id="trec">TREC</T></b> (<i>T-cell receptor excision circle</i>). Ese círculo no se replica, así que se diluye con cada división del linfocito en la
+        periferia. Medir cuántos TREC hay en los linfocitos T de la sangre da una idea de cuántos salieron recientemente del timo
+        <Cite id="douek1998" also={['palmer2013']} />. Con la edad su frecuencia cae, y en personas de más de 85 años apenas se detectan
+        <Cite id="palmer2013" />. Es un marcador indirecto: también lo modifica cuánto proliferan los T en la periferia.
+      </Callout>
+      <h3 id="treg">Linfocitos T reguladores (Treg)</h3>
+      <p>
+        No todo linfocito T que reconoce lo propio se elimina. Una parte de los timocitos CD4⁺ con afinidad relativamente alta por péptidos
+        propios se desvía hacia otro destino: los <b><T id="treg">linfocitos T reguladores</T></b>, definidos por el factor de transcripción <b>FOXP3</b> (su
+        «regulador maestro») y por niveles altos de <b>CD25</b> (la cadena α del receptor de IL-2). En el timo humano se localizan sobre todo en
+        la <b>médula</b> <Cite id="caramalho2015" />. Su función es frenar respuestas contra lo propio en la periferia: son la otra mitad de la
+        tolerancia. Cuando FOXP3 falta (síndrome IPEX), aparece una autoinmunidad grave desde los primeros meses de vida <Cite id="caramalho2015" />.
+      </p>
+      <Callout kind="analogy" title="Analogía: no todo lo que falla el test de seguridad se borra">
+        La selección negativa es un <code>DELETE</code>; la generación de Treg es un <i>refactor</i>: el timocito que reconoce lo propio se
+        recicla como «guardia» que suprime a otros. Es la diferencia entre descartar un componente peligroso y convertirlo en parte del sistema
+        de monitoreo.
       </Callout>
 
       <Sec id="simulador" />
@@ -320,25 +424,51 @@ export default function M09() {
       <Callout kind="extra" title="Dato extra: qué hacen las NK">
         Son linfocitos de la inmunidad <b>innata</b>: destruyen células infectadas por virus y células tumorales sin necesidad de una
         sensibilización previa (de ahí «asesinas naturales»). Sus gránulos contienen proteínas citotóxicas, como la perforina y las granzimas, y
-        atacan sobre todo a células que han perdido el MHC de clase I. En los frotis de animales domésticos aparecen como «linfocitos
-        granulares» (1–10 % de los linfocitos en animales sanos), un grupo que incluye también linfocitos T citotóxicos.{' '}
-        <Cite id="statpearls-nk" also={['statpearls-immune', 'eclinpath-leuc']} />
+        atacan sobre todo a células que han perdido el MHC de clase I. <Cite id="statpearls-nk" also={['statpearls-immune']} />
+      </Callout>
+      <h3 id="nk-humanas">Las NK humanas: CD56bright y CD56dim</h3>
+      <p>
+        En el humano, las NK son ≈ <b>15 % de los linfocitos circulantes</b> <Cite id="cooper2001" />. No tienen TCR ni CD3 (de ahí «sin los
+        marcadores del linaje T» del capítulo) y se reconocen por la molécula de adhesión <b>CD56</b>; la cantidad de CD56 y la presencia de
+        <b> CD16</b> (FcγRIII, el receptor que les permite matar células cubiertas de IgG: citotoxicidad dependiente de anticuerpos) separan dos
+        subpoblaciones <Cite id="cooper2001" also={['melsen2016']} />:
+      </p>
+      <div className="table-wrap">
+        <table className="data">
+          <thead><tr><th></th><th><T id="nk-cd56">NK CD56<sup>dim</sup></T></th><th>NK CD56<sup>bright</sup></th></tr></thead>
+          <tbody>
+            <tr><td>CD16</td><td>Alto (CD16⁺)</td><td>Negativo o bajo</td></tr>
+            <tr><td>Dónde predominan</td><td><b>Sangre</b> (la gran mayoría de las NK circulantes)</td><td><b>Ganglios linfáticos</b> y tejidos (&gt; 75 % de las NK del ganglio); en conjunto, más abundantes en el cuerpo</td></tr>
+            <tr><td>Especialidad</td><td><b>Citotoxicidad</b> (perforina y granzimas; citotoxicidad dependiente de anticuerpos vía CD16)</td><td>Producción de <b>citocinas</b>, sobre todo IFN-γ</td></tr>
+            <tr><td>Relación</td><td colSpan={2}>Se suele considerar que las CD56<sup>bright</sup> son precursoras de las CD56<sup>dim</sup>, aunque el modelo lineal se discute <Cite id="melsen2016" /></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p className="small muted">
+        La división no es absoluta: con el estímulo adecuado, ambas subpoblaciones pueden matar o producir citocinas <Cite id="melsen2016" />. Los
+        apuntes del curso las identifican como CD56⁺/CD57⁺ (el CD57 marca NK CD56<sup>dim</sup> más maduras).
+      </p>
+      <Callout kind="veterinaria" title="En veterinaria: linfocitos granulares">
+        En los frotis de animales domésticos, las NK aparecen como «linfocitos granulares» (1–10 % de los linfocitos en animales sanos), un
+        grupo que incluye también linfocitos T citotóxicos <Cite id="eclinpath-leuc" />.
       </Callout>
 
       <Sec id="organos" />
       <p>
-        Juntando todo: el lugar donde maduran los linfocitos B cambia según el grupo animal, mientras que el timo es el órgano de los T en
+        Juntando todo: en el humano, la <b>MO</b> es el órgano linfoide primario de los B (y el sitio de origen de todos los linfocitos) y el
+        <b> timo</b>, el de los T. En otros grupos animales el lugar donde maduran los B cambia, mientras que el timo es el órgano de los T en
         todos. Los <T id="organo-linfoide-primario">órganos linfoides primarios</T> son los lugares de producción y selección; los secundarios,
         donde los linfocitos maduros se encuentran con los antígenos y siguen proliferando.
       </p>
-      <Diagram title="Órganos linfoides según la especie" sub="Elige el grupo animal: cambia el sitio de maduración de los linfocitos B." tag="Esquema">
+      <Diagram title="Órganos linfoides: humano y otras especies" sub="Elige el grupo: cambia el sitio de maduración de los linfocitos B. Empieza por el humano." tag="Esquema">
         <LymphoidOrgansMap />
       </Diagram>
       <div className="table-wrap">
         <table className="data">
           <thead><tr><th>Grupo</th><th>Linfocitos B</th><th>Linfocitos T</th><th>NK</th></tr></thead>
           <tbody>
-            <tr><td>Mayoría de los mamíferos</td><td>Hígado fetal → <b>MO</b></td><td>Timo</td><td>MO</td></tr>
+            <tr><td><b>Humano</b></td><td>Hígado fetal → <b>MO</b> (toda la vida) → maduración final en el bazo</td><td>Timo (involuciona, pero produce en el adulto)</td><td>MO (y maduración en órganos secundarios)</td></tr>
+            <tr><td>Otros mamíferos (perro, ratón…)</td><td>Hígado fetal → <b>MO</b></td><td>Timo</td><td>MO</td></tr>
             <tr><td>Rumiantes y cerdos</td><td>Hígado fetal → MO → <b>placas de Peyer</b></td><td>Timo</td><td>MO</td></tr>
             <tr><td>Aves</td><td><b>Bolsa de Fabricio</b></td><td>Timo</td><td>—</td></tr>
           </tbody>
@@ -356,6 +486,8 @@ export default function M09() {
           <li>¿Qué fracción de timocitos se elimina? (más del 95 %)</li>
           <li>¿En qué se diferencian NK y T? (lugar de diferenciación, receptores y marcadores, tamaño y gránulos)</li>
           <li>¿Cuándo se forma una célula plasmática y qué hace? (inflamación en los tejidos; sintetiza y secreta anticuerpos)</li>
+          <li>Ordena la linfopoyesis B humana y di qué reordena cada etapa (pro-B: cadena pesada; pre-B: pre-BCR con VpreB/λ5, luego cadena ligera; B inmadura: IgM y tolerancia central; B madura: IgM + IgD)</li>
+          <li>¿Qué es un TREC y por qué disminuye con la edad? (círculo de ADN del reordenamiento del TCR que no se replica; involución del timo)</li>
         </ol>
       </Callout>
     </Lesson>

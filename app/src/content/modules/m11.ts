@@ -61,6 +61,18 @@ export const review: ModuleReview = {
       answer: 2,
       explain: 'Ver el apartado «Inconsistencias del texto original».',
     },
+    {
+      q: '¿Cuál es el orden de magnitud de la vida en sangre de las principales células humanas?',
+      options: ['Eritrocito ~120 d > plaqueta ~7–10 d > monocito ~1–3 d > neutrófilo < 1 d', 'Todas viven ~120 días', 'Neutrófilo > plaqueta > eritrocito', 'Plaqueta ~120 d > eritrocito ~10 d'],
+      answer: 0,
+      explain: 'Eritrocito ~120 días; plaqueta 7–10 días; monocito clásico ~1 día (hasta ~3); neutrófilo horas (semivida de ~7–19 h).',
+    },
+    {
+      q: '¿Qué módulo de Medicina explica por qué el VCM baja cuando falta hierro?',
+      options: ['Hemostasia', 'Hierro, B12 y folato (y hemograma)', 'Grupos sanguíneos', 'Sistema inmunitario'],
+      answer: 1,
+      explain: 'La falta de hierro frena la síntesis de hemo; el eritroblasto sigue dividiéndose y sale pequeño. Los índices se estudian en el módulo de hemograma.',
+    },
   ],
   cards: [
     { id: 'm11-1', module: 11, front: 'Cuatro tendencias comunes de la maduración', back: 'Tamaño ↓; cromatina más densa y nucléolos que desaparecen; pérdida de basofilia (ganan el color de su producto); pérdida de la capacidad mitótica.' },
@@ -73,5 +85,7 @@ export const review: ModuleReview = {
     { id: 'm11-8', module: 11, front: '¿Qué roedores mantienen la hematopoyesis esplénica toda la vida?', back: 'Algunas especies de roedores (según el capítulo); en el resto, el bazo solo la retoma en condiciones patológicas.' },
     { id: 'm11-9', module: 11, front: '(Ampliación) Vida del eritrocito por especie', back: 'Perro 110–120 d; gato 65–76 d; caballo 140–150 d; bovino ~160 d (eClinPath).' },
     { id: 'm11-10', module: 11, front: '(Ampliación) ¿Por qué no hay «un» valor normal de plaquetas?', back: 'Varía con la especie (el caballo tiene recuentos más bajos) y con el laboratorio: hay que usar los intervalos del laboratorio que hizo el análisis.' },
+    { id: 'm11-h1', module: 11, front: 'Vida en sangre de las células humanas', back: 'Eritrocito ~120 días; plaqueta 7–10 días (1/3 en el bazo); monocito clásico ~1 día; neutrófilo horas (t½ ~7–19 h); linfocitos de memoria, años.' },
+    { id: 'm11-h2', module: 11, front: 'Valores de referencia del adulto humano (curso)', back: 'Hb H 13–18 / M 12–15 g/dL; Hto 42–52 / 37–47 %; eritrocitos 4,5–6,0 / 4,0–5,4 × 10⁶/µL; leucocitos 4,5–11,0 × 10³/µL; plaquetas ~150–400 × 10⁹/L.' },
   ],
 }

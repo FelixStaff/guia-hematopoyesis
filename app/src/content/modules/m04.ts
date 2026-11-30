@@ -95,6 +95,24 @@ export const review: ModuleReview = {
       answer: 1,
       explain: 'En ratón, forzar la salida de la quiescencia provoca daño en el ADN, y se estima que unas pocas divisiones bastan para perder la autorrenovación. La quiescencia preserva el «stock».',
     },
+    {
+      q: '¿Dónde ocurre principalmente la hematopoyesis en el adulto humano?',
+      options: ['En todos los huesos largos', 'En el hígado y el bazo', 'En los huesos del cráneo y la pelvis, las vértebras, el esternón y las epífisis proximales del fémur y el húmero', 'Solo en el timo'],
+      answer: 2,
+      explain: 'En el niño la médula roja ocupa casi todos los huesos; con la edad se convierte en médula amarilla (grasa) y queda sobre todo en el esqueleto axial (OpenStax; apuntes del curso: después de los 20 años, en huesos planos y axiales).',
+    },
+    {
+      q: '¿Cuántos eritrocitos produce aproximadamente la médula ósea humana al día?',
+      options: ['≈ 2 × 10⁶', '≈ 2 × 10⁹', '≈ 2 × 10¹¹', '≈ 2 × 10¹⁵'],
+      answer: 2,
+      explain: '≈ 2 × 10¹¹ al día, más de 2 millones por segundo. Se deduce de la ley de Little: 2,5 × 10¹³ eritrocitos / 120 días.',
+    },
+    {
+      q: 'En la nomenclatura de Medicina, ¿qué progenitor eritroide es más inmaduro?',
+      options: ['CFU-E', 'BFU-E', 'Proeritroblasto', 'Reticulocito'],
+      answer: 1,
+      explain: 'BFU-E (colonias grandes «en estallido») → CFU-E (colonias pequeñas, muy dependiente de la EPO) → proeritroblasto, el primer precursor reconocible.',
+    },
   ],
   cards: [
     { id: 'm4-1', module: 4, front: '¿Cuántas CMHem hay y en qué fase están?', back: 'Pocas en relación con las demás células nucleadas de la MO; muchas en G0 (sin mitosis).' },
@@ -112,5 +130,8 @@ export const review: ModuleReview = {
     { id: 'm4-13', module: 4, front: '(Ampliación) Árbol discreto frente a paisaje continuo', back: 'Clásico: clases discretas y bifurcaciones binarias. Moderno (células individuales): trayectorias continuas que se separan gradualmente, como bolas que ruedan por los valles de un paisaje de Waddington.' },
     { id: 'm4-14', module: 4, front: '(Ampliación) LT-HSC, ST-HSC, MPP', back: 'LT-HSC: repueblan de por vida y en trasplantes secundarios. ST-HSC: repoblación transitoria. MPP: multipotentes sin autorrenovación duradera; sostienen gran parte de la producción diaria.' },
     { id: 'm4-15', module: 4, front: '(Ampliación) ¿Cada cuánto se divide una CMHem?', back: 'Ratón: las durmientes ≈ cada 145 días (≈ 5 veces en la vida). Humanos: ≈ cada 40 semanas (estimación indirecta). Ante el estrés salen de G0 y luego vuelven al reposo.' },
+    { id: 'm4-16', module: 4, front: 'Sitios de hematopoyesis en el ser humano', back: 'Niño: casi todos los huesos (hasta ~5 años, según el curso). Adulto: cráneo, pelvis, vértebras, esternón y epífisis proximales de fémur y húmero; la médula de los huesos largos se vuelve amarilla desde la adolescencia.' },
+    { id: 'm4-17', module: 4, front: 'Producción diaria humana', back: 'Eritrocitos ≈ 2 × 10¹¹/día (vida 120 d); neutrófilos 0,5–1 × 10¹¹/día (vida media en sangre 6–8 h); plaquetas ≈ 1 × 10¹¹/día (≈ 10 d).' },
+    { id: 'm4-18', module: 4, front: 'BFU-E y CFU-E', back: 'Progenitores eritroides funcionales: BFU-E (más inmadura, colonias grandes «en estallido») → CFU-E (más madura, muy dependiente de la EPO) → proeritroblasto. Equivalen a la CMHem-E → UFC-E del capítulo.' },
   ],
 }

@@ -19,6 +19,14 @@ const LESSONS: Record<number, LazyExoticComponent<ComponentType>> = {
   9: L(() => import('./pages/lessons/M09')),
   10: L(() => import('./pages/lessons/M10')),
   11: L(() => import('./pages/lessons/M11')),
+  12: L(() => import('./pages/lessons/M12')),
+  13: L(() => import('./pages/lessons/M13')),
+  14: L(() => import('./pages/lessons/M14')),
+  15: L(() => import('./pages/lessons/M15')),
+  16: L(() => import('./pages/lessons/M16')),
+  17: L(() => import('./pages/lessons/M17')),
+  18: L(() => import('./pages/lessons/M18')),
+  19: L(() => import('./pages/lessons/M19')),
 }
 
 const Glossary = lazy(() => import('./pages/Glossary'))

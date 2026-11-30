@@ -91,16 +91,16 @@ export function MonoVsGranulo() {
       name: 'Granulocito (neutrófilo)', color: 'var(--l-gran)', cell: 'neutrofilo',
       steps: [
         { w: 0.36, label: 'MO: madura del todo', sub: 'sale ya segmentado' },
-        { w: 0.2, label: 'Sangre', sub: '12–24 h (PDF)' },
-        { w: 0.3, label: 'Tejido conectivo', sub: 'horas a 2 semanas (PDF)' },
+        { w: 0.2, label: 'Sangre', sub: 't½ ≈ 7 h (humano)*' },
+        { w: 0.3, label: 'Tejido conectivo', sub: 'horas a días; PDF: hasta 2 sem.' },
         { w: 0.14, label: 'Muere', sub: 'no prolifera' },
       ],
     },
     {
       name: 'Monocito → macrófago', color: 'var(--l-mono)', cell: 'monocito',
       steps: [
-        { w: 0.26, label: 'MO: hasta monocito', sub: 'sin reserva medular*' },
-        { w: 0.2, label: 'Sangre', sub: '≈ 24–36 h*' },
+        { w: 0.26, label: 'MO: hasta monocito', sub: 'reserva pequeña*' },
+        { w: 0.2, label: 'Sangre', sub: '≈ 1 día (clásicos)*' },
         { w: 0.38, label: 'Tejido: → macrófago', sub: 'puede proliferar (PDF)' },
         { w: 0.16, label: '…', sub: 'vida más larga*' },
       ],
@@ -131,7 +131,7 @@ export function MonoVsGranulo() {
           </g>
         )
       })}
-      <text x={10} y={H - 6} fontSize={13} className="svg-muted">* Datos externos (MSD Vet Manual, eClinPath), no están en el PDF. Anchos no proporcionales al tiempo.</text>
+      <text x={10} y={H - 6} fontSize={13} className="svg-muted">* Datos humanos externos (Summers et al. 2010; Patel et al. 2017), no están en el PDF. Anchos no proporcionales al tiempo.</text>
     </svg>
   )
 }
@@ -198,6 +198,7 @@ const ORIGIN_SRC = [
 const ORIGIN_DST = [
   { key: 'micro', name: 'Microglía (SNC)', from: ['sv'], d: 'Deriva de los macrófagos primitivos del saco vitelino y se mantiene por autorrenovación local, sin aporte de monocitos en condiciones normales.' },
   { key: 'resid', name: 'Residentes: hígado (Kupffer), pulmón…', from: ['hf'], d: 'Según la revisión de Hoeffel y Ginhoux, los monocitos fetales originan la mayoría de los demás macrófagos residentes del adulto, que luego se autorrenuevan en el tejido. Por eso pueden proliferar, como dice el capítulo.' },
+  { key: 'lang', name: 'Langerhans (epidermis)', from: ['hf'], d: 'En el ratón derivan sobre todo de monocitos fetales y se autorrenuevan en la piel. En humanos hay pruebas indirectas de esa independencia: las células de Langerhans del donante persisten años en los injertos de extremidades, y las personas con muy pocos monocitos tienen un número normal de células de Langerhans.' },
   { key: 'osteo', name: 'Osteoclastos (hueso)', from: ['sv', 'mo'], d: 'En el ratón, los primeros osteoclastos proceden de progenitores eritromieloides embrionarios; en el adulto se mantienen al fusionarse con células monocíticas derivadas de las CMH de la médula.' },
   { key: 'intest', name: 'Intestino', from: ['mo'], d: 'En el ratón adulto, los macrófagos intestinales se reemplazan continuamente a partir de monocitos de la sangre (Ly6Chi), un proceso impulsado en gran parte por la microbiota.' },
   { key: 'infl', name: 'Focos de inflamación', from: ['mo'], d: 'Cuando hay inflamación llegan muchos monocitos desde la sangre y se diferencian a macrófagos: es la vía monocito → macrófago que describe el capítulo.' },
@@ -205,10 +206,10 @@ const ORIGIN_DST = [
 
 export function MacrophageOrigins() {
   const [sel, setSel] = useState('resid')
-  const W = 900, H = 330
+  const W = 900, H = 376
   const sx = 24, sw = 250, dx = 520, dw = 356
-  const sy = (i: number) => 40 + i * 96
-  const dy = (i: number) => 26 + i * 60
+  const sy = (i: number) => 50 + i * 106
+  const dy = (i: number) => 26 + i * 58
   const cur = ORIGIN_DST.find((d) => d.key === sel)!
   return (
     <div>
@@ -251,7 +252,7 @@ export function MacrophageOrigins() {
         <div className="panel-title">{cur.name}</div>
         <p style={{ margin: 0 }}>{cur.d}</p>
       </div>
-      <p className="muted small" style={{ marginTop: 8 }}>Haz clic en cada destino. Modelo basado sobre todo en experimentos de trazado de linaje en ratón; en las especies domésticas está mucho menos estudiado.</p>
+      <p className="muted small" style={{ marginTop: 8 }}>Haz clic en cada destino. Modelo basado sobre todo en experimentos de trazado de linaje en ratón. En humanos la evidencia es indirecta (trasplantes de órganos y de médula ósea) y en las especies domésticas está mucho menos estudiado.</p>
     </div>
   )
 }

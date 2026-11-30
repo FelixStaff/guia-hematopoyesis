@@ -27,6 +27,7 @@
   --nucleus: #5a2f8c;       /* cromatina */
   --nucleus-light: #8d68c4;
   --cyto-pale: #e9dfef;
+  --meg-soft: #ead6f6;
 
   /* Linajes */
   --l-stem: #a87516;
@@ -86,6 +87,7 @@
   --nucleus: #a983e0;
   --nucleus-light: #c4a8ee;
   --cyto-pale: #3a3046;
+  --meg-soft: #382a4a;
 
   --l-stem: #e0ad4a;
   --l-ery: #ef5b6e;
@@ -533,3 +535,30 @@ figure.fig figcaption b { color: var(--text); }
 [data-theme="dark"] .sources-list .sn { color: #45c9c9; }
 .verified { display: inline-flex; gap: 4px; align-items: center; font-size: .72rem; font-weight: 650; padding: 1px 8px; border-radius: 99px; background: color-mix(in srgb, #0e8f8f 14%, transparent); color: #0b7f7f; }
 [data-theme="dark"] .verified { color: #45c9c9; }
+
+/* Contenido veterinario secundario (la guía prioriza la medicina humana) */
+.callout.veterinaria { background: var(--bg-sunken); border-color: var(--border); border-style: dashed; font-size: .94em; }
+.callout.veterinaria .callout-title, .callout.veterinaria .callout-icon { color: var(--text-3); }
+.callout.veterinaria .callout-body { color: var(--text-2); }
+
+
+/* ── Legibilidad de textos en diagramas SVG ──
+   1) Texto blanco sobre color: contorno oscuro sutil (sirve en ambos temas). */
+svg text[fill="#fff" i], svg text[fill="#ffffff" i], svg text[fill="white" i] {
+  paint-order: stroke; stroke: rgba(0, 0, 0, .42); stroke-width: 2.6px; stroke-linejoin: round;
+}
+/* 2) Colores oscuros fijos pensados para fondo claro: en tema oscuro se aclaran (solo texto). */
+[data-theme="dark"] svg text[fill="#c4283a" i], [data-theme="dark"] svg tspan[fill="#c4283a" i] { fill: #f07484; }
+[data-theme="dark"] svg text[fill="#5b46a8" i], [data-theme="dark"] svg tspan[fill="#5b46a8" i] { fill: #a593ec; }
+[data-theme="dark"] svg text[fill="#a02a1e" i], [data-theme="dark"] svg tspan[fill="#a02a1e" i] { fill: #f0897e; }
+[data-theme="dark"] svg text[fill="#6b6257" i], [data-theme="dark"] svg tspan[fill="#6b6257" i] { fill: #b3aca3; }
+[data-theme="dark"] svg text[fill="#2c4a86" i], [data-theme="dark"] svg tspan[fill="#2c4a86" i] { fill: #8fb0ec; }
+[data-theme="dark"] svg text[fill="#c2410c" i], [data-theme="dark"] svg tspan[fill="#c2410c" i] { fill: #f59a6b; }
+[data-theme="dark"] svg text[fill="#1f6fb2" i], [data-theme="dark"] svg tspan[fill="#1f6fb2" i] { fill: #7cb6ee; }
+[data-theme="dark"] svg text[fill="#7a3fb0" i], [data-theme="dark"] svg tspan[fill="#7a3fb0" i] { fill: #c39af0; }
+[data-theme="dark"] svg text[fill="#8a1226" i], [data-theme="dark"] svg tspan[fill="#8a1226" i] { fill: #f0849a; }
+[data-theme="dark"] svg text[fill="#b3263e" i], [data-theme="dark"] svg tspan[fill="#b3263e" i] { fill: #f28a9b; }
+[data-theme="dark"] svg text[fill="#6a2fa0" i], [data-theme="dark"] svg tspan[fill="#6a2fa0" i] { fill: #c09af0; }
+[data-theme="dark"] svg text[fill="#5e2d8f" i], [data-theme="dark"] svg tspan[fill="#5e2d8f" i] { fill: #bb97ec; }
+[data-theme="dark"] svg text[fill="#6d4bc4" i], [data-theme="dark"] svg tspan[fill="#6d4bc4" i] { fill: #b4a0f2; }
+[data-theme="dark"] svg text[fill="#94607b" i], [data-theme="dark"] svg tspan[fill="#94607b" i] { fill: #d6a5c0; }

@@ -365,12 +365,13 @@ export function NkVsT() {
 
 /* ───────────────────────── 3 · Órganos linfoides primarios según la especie ───────────────────────── */
 
-type Sp = 'mamifero' | 'rumiante' | 'ave'
-const SP_LABEL: Record<Sp, string> = { mamifero: 'Mayoría de mamíferos', rumiante: 'Rumiantes y cerdos', ave: 'Aves' }
+type Sp = 'humano' | 'mamifero' | 'rumiante' | 'ave'
+const SP_LABEL: Record<Sp, string> = { humano: 'Humano', mamifero: 'Otros mamíferos (perro, ratón…)', rumiante: 'Rumiantes y cerdos', ave: 'Aves' }
 
 export function LymphoidOrgansMap() {
-  const [sp, setSp] = useState<Sp>('mamifero')
+  const [sp, setSp] = useState<Sp>('humano')
   const bSite: Record<Sp, { name: string; note: string }> = {
+    humano: { name: 'Médula ósea', note: 'Primero el hígado fetal y luego la médula ósea; después del nacimiento los linfocitos B se forman toda la vida en la MO y terminan de madurar en el bazo (B transicionales → B maduros naive). Los T maduran en el timo, que empieza a involucionar en la infancia pero sigue produciendo durante la vida adulta.' },
     mamifero: { name: 'Médula ósea', note: 'Las CMLB permanecen en la MO, donde maduran y se seleccionan los linfocitos B.' },
     rumiante: { name: 'Placas de Peyer', note: 'La linfopoyesis B comienza en el hígado fetal, sigue en la MO y continúa en las placas de Peyer del intestino (íleon).' },
     ave: { name: 'Bolsa de Fabricio', note: 'Órgano exclusivo de las aves, junto a la cloaca, donde maduran los linfocitos B.' },

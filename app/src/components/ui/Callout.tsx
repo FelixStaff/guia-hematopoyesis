@@ -1,7 +1,7 @@
 import type { ReactNode } from 'react'
-import { AlertTriangle, BookOpen, Code2, GraduationCap, Library, Lightbulb, Sparkles } from 'lucide-react'
+import { AlertTriangle, BookOpen, Code2, GraduationCap, Library, Lightbulb, PawPrint, Sparkles } from 'lucide-react'
 
-type Kind = 'concept' | 'analogy' | 'extra' | 'warning' | 'key' | 'exam' | 'ampliacion'
+type Kind = 'concept' | 'analogy' | 'extra' | 'warning' | 'key' | 'exam' | 'ampliacion' | 'veterinaria'
 
 const META: Record<Kind, { title: string; icon: ReactNode }> = {
   concept: { title: 'Concepto', icon: <BookOpen size={20} /> },
@@ -11,6 +11,7 @@ const META: Record<Kind, { title: string; icon: ReactNode }> = {
   key: { title: 'Idea clave', icon: <Lightbulb size={20} /> },
   exam: { title: 'Para el examen', icon: <GraduationCap size={20} /> },
   ampliacion: { title: 'Ampliación (fuentes externas)', icon: <Library size={20} /> },
+  veterinaria: { title: 'En veterinaria', icon: <PawPrint size={20} /> },
 }
 
 export function Callout({ kind, title, children }: { kind: Kind; title?: string; children: ReactNode }) {

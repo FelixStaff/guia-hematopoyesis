@@ -112,6 +112,30 @@ export const review: ModuleReview = {
       answer: 1,
       explain: 'Reflejan maduración acelerada; pese al nombre, las células funcionan normalmente. Ojo: en el gato puede haber algún cuerpo de Döhle en animales sanos.',
     },
+    {
+      q: '¿Cuánto dura la fase posmitótica (metamielocito → segmentado) en la médula ósea humana?',
+      options: ['Unas 2 horas', 'Alrededor de 5–7 días', 'Unos 120 días', 'Unos 30 días'],
+      answer: 1,
+      explain: 'Con timidina tritiada se midieron 6,6 días; otras revisiones dan 4–6 o 5–6 días. Sumando la fase mitótica, la mielopoyesis completa dura ≈ 12–14 días (apuntes del curso).',
+    },
+    {
+      q: '¿Qué par de moléculas detiene al neutrófilo que rueda sobre el endotelio (adhesión firme)?',
+      options: ['Selectina E y sialil-Lewis X', 'Integrinas β2 (LFA-1, Mac-1) e ICAM-1', 'FcεRI e IgE', 'CXCR4 y CXCL12'],
+      answer: 1,
+      explain: 'Las selectinas permiten el rodamiento; las quimiocinas (IL-8) activan las integrinas β2, que se unen a ICAM-1 y frenan la célula. CXCR4–CXCL12 la retiene en la MO.',
+    },
+    {
+      q: 'En el estallido respiratorio, ¿qué enzima convierte el H₂O₂ en ácido hipocloroso (HOCl)?',
+      options: ['NADPH oxidasa', 'Superóxido dismutasa', 'Mieloperoxidasa (MPO)', 'Elastasa'],
+      answer: 2,
+      explain: 'La NADPH oxidasa produce superóxido, que se transforma en H₂O₂; la MPO de los gránulos azurófilos oxida el Cl⁻ con ese H₂O₂ y forma HOCl.',
+    },
+    {
+      q: 'Un paciente pasa de 2,5 a 0,6 × 10³ linfocitos/µL y sus neutrófilos siguen en 4,4 × 10³/µL. ¿Qué pasa con el porcentaje de neutrófilos?',
+      options: ['No cambia', 'Baja', 'Sube (≈ 80 %) aunque el absoluto sea normal', 'Se vuelve negativo'],
+      answer: 2,
+      explain: 'Los porcentajes suman 100: si baja un tipo, los demás suben en porcentaje. Por eso el valor absoluto es el dato más confiable.',
+    },
   ],
   cards: [
     { id: 'm7-1', module: 7, front: 'Secuencia de la granulopoyesis', back: 'Mieloblasto → promielocito → mielocito → metamielocito → célula en banda → granulocito maduro (segmentado).' },
@@ -132,5 +156,11 @@ export const review: ModuleReview = {
     { id: 'm7-16', module: 7, front: '(Ampliación) Desviación regenerativa vs. degenerativa', back: 'Regenerativa: neutrofilia, segmentados > inmaduros (la MO da abasto). Degenerativa: neutrófilos normales o bajos, inmaduros > segmentados (la demanda supera a la producción; frecuente en bovinos).' },
     { id: 'm7-17', module: 7, front: '(Ampliación) Tres tipos de gránulos del neutrófilo', back: 'Primarios/azurófilos (promielocito; mieloperoxidasa) → secundarios/específicos (mielocito–metamielocito; lactoferrina) → terciarios/de gelatinasa (banda; MMP-9). «Targeting by timing».' },
     { id: 'm7-18', module: 7, front: '(Ampliación) Marginal : circulante por especie', back: 'Perro y la mayoría de las especies ≈ 1:1 (como dice el capítulo); gato hasta 2–3:1.' },
+    { id: 'm7-19', module: 7, front: 'Cinética del neutrófilo humano (cifras clave)', back: 'Producción ≈ 10¹¹/día (≈ 1–2 × 10⁹/kg/día). Mielopoyesis ≈ 12–14 días; fase posmitótica 5–7 días (6,6 d). Reserva medular ≈ 8–9 veces la sangre. Sangre: marginal ≈ circulante (51:49); t½ ≈ 7 h (19 h con glucosa deuterada).' },
+    { id: 'm7-20', module: 7, front: 'Salida de los neutrófilos de la MO', back: 'CXCR4 (ligando CXCL12/SDF-1 del estroma) los retiene; CXCR2 (CXCL1/CXCL2 del endotelio) los libera. El G-CSF favorece la salida y acelera la producción.' },
+    { id: 'm7-21', module: 7, front: 'Cascada de reclutamiento del neutrófilo', back: 'Rodamiento (selectinas E y P) → activación (IL-8/CXCL8) → adhesión firme (integrinas β2 LFA-1/Mac-1 + ICAM-1) → diapédesis → quimiotaxis (IL-8, C5a, fMLP) → fagocitosis.' },
+    { id: 'm7-22', module: 7, front: 'Estallido respiratorio', back: 'NADPH oxidasa: NADPH + O₂ → superóxido (O₂•⁻) → H₂O₂ (dismutación) → HOCl (mieloperoxidasa + Cl⁻). Se suma a la degranulación y a las NETs (cromatina + MPO + elastasa).' },
+    { id: 'm7-23', module: 7, front: 'Eosinófilo vs. basófilo (humano)', back: 'Eosinófilo: IL-5; CCR3/eotaxinas; gránulos con MBP (núcleo), ECP, EPO y EDN; helmintos y alergia. Basófilo: IL-3; FcεRI (IgE); histamina (y proteoglucanos); alergia inmediata.' },
+    { id: 'm7-24', module: 7, front: 'Factores tempranos vs. tardíos de la mielopoyesis', back: 'Tempranos (multilinaje): FLT3L, SCF, IL-3, GM-CSF, IL-6, IL-11, TPO. Tardíos: G-CSF → neutrófilos; M-CSF → monocitos; IL-5 → eosinófilos; IL-3 → basófilos; SCF → mastocitos. En la infección: macrófagos → IL-1 y TNF-α → endotelio y fibroblastos → G-CSF, GM-CSF, M-CSF.' },
   ],
 }

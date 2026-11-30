@@ -95,6 +95,30 @@ export const review: ModuleReview = {
       answer: 1,
       explain: 'El caballo casi no libera reticulocitos a la sangre; el VCM y el RDW suben hacia el día 14 y llegan al pico a los 21–28 días (eClinPath).',
     },
+    {
+      q: '¿Cuántos eritrocitos produce aproximadamente un adulto humano al día?',
+      options: ['~2 × 10⁶', '~2 × 10⁹', '~2 × 10¹¹ (≈ 2 millones por segundo)', '~2 × 10¹⁵'],
+      answer: 2,
+      explain: 'Unos 2 × 10¹¹ al día (Dzierzak y Philipsen 2013), es decir, ~2 millones por segundo. Con una vida de ~120 días, eso mantiene ~2,4 × 10¹³ eritrocitos circulantes (ley de Little).',
+    },
+    {
+      q: '¿Cuál es el primer progenitor comprometido exclusivamente con el linaje eritroide en la nomenclatura humana?',
+      options: ['La CFU-E', 'La BFU-E', 'El proeritroblasto', 'La UFC-GEMM'],
+      answer: 1,
+      explain: 'La BFU-E (unidad formadora de brotes eritroides) precede a la CFU-E, que es la más sensible a la EPO. El proeritroblasto es el primer precursor reconocible al microscopio.',
+    },
+    {
+      q: 'En un adulto sano, ¿qué porcentaje de los eritrocitos circulantes son reticulocitos y cuánto tardan en madurar en la sangre?',
+      options: ['5–10 %; 1 semana', '0,5–2,5 %; 1–2 días', '20 %; 120 días', '< 0,01 %; 1 hora'],
+      answer: 1,
+      explain: 'Intervalo normal de 0,5–2,5 % y maduración en 1–2 días (StatPearls). Por eso su recuento es el indicador por excelencia de la actividad eritropoyética.',
+    },
+    {
+      q: 'Los apuntes del curso dicen que la hipoxia activa HIF-1 para estimular la EPO. ¿Qué precisión añade la literatura?',
+      options: ['Que la EPO no depende de la hipoxia', 'Que en el riñón adulto el principal regulador de la EPO es HIF-2 (HIF-2α)', 'Que la EPO la fabrica la médula ósea', 'Que HIF-1 inhibe la EPO'],
+      answer: 1,
+      explain: 'HIF-2 es el principal regulador de la producción de EPO en el adulto (fibroblastos peritubulares renales); HIF-1 controla sobre todo la glucólisis anaerobia (Haase 2013).',
+    },
   ],
   cards: [
     { id: 'm6-1', module: 6, front: 'Camino completo de la eritropoyesis', back: 'UFC-GEMM → (UFC-MegE) → CMHem-E → UFC-E → proeritroblasto → eritroblasto basófilo → policromatófilo → ortocromático (normoblasto) → reticulocito → eritrocito.' },
@@ -111,5 +135,9 @@ export const review: ModuleReview = {
     { id: 'm6-12', module: 6, front: '(Ampliación) Anemia regenerativa: cuándo y cómo se ve', back: 'Reticulocitosis a los 3–4 días, pico a los ~7–10. Perro: todos los reticulocitos (no regenerativa si < ~60–92 mil/µL). Gato: solo agregados (< ~50–61 mil/µL). Caballo: no sirven; se usan el VCM, el RDW y el hematocrito seriado.' },
     { id: 'm6-13', module: 6, front: '(Ampliación) Vida del eritrocito por especie', back: 'Perro 110–120 d; gato 65–76 d; caballo 140–150 d; bovino ~160 d; cabra ~125 d; oveja ~110–120 d; cerdo ~86 d; llama ~60 d.' },
     { id: 'm6-14', module: 6, front: '(Ampliación) Hepcidina y ferroportina', back: 'La ferroportina es el único exportador de hierro; la hepcidina (hígado) la degrada. Más hepcidina (inflamación) → menos hierro disponible; la EPO, vía eritroferrona, baja la hepcidina.' },
+    { id: 'm6-15', module: 6, front: 'Fases de la eritropoyesis humana', back: '1) Compromiso: HSC → MEP → BFU-E → CFU-E. 2) Expansión dependiente de EPO (sobre todo la CFU-E). 3) Maduración terminal: proeritroblasto → … → reticulocito (~4 divisiones, hemoglobinización, enucleación).' },
+    { id: 'm6-16', module: 6, front: 'Eritropoyesis humana en cifras', back: '~2 × 10¹¹ eritrocitos/día (~2 millones/s); 5–7 días del proeritroblasto al reticulocito en la MO; reticulocito 1–2 días en sangre; 0,5–2,5 % de reticulocitos; vida ~120 días; 7–8 µm.' },
+    { id: 'm6-17', module: 6, front: 'Nomenclatura humana de los precursores', back: 'Pronormoblasto → normoblasto basófilo → policromatófilo (policromático) → ortocromático → reticulocito. En humanos «normoblasto» designa toda la serie nucleada normal (frente a «megaloblasto»); el capítulo lo usa solo para el ortocromático.' },
+    { id: 'm6-18', module: 6, front: 'EPO: dónde se produce y quién la regula', back: 'Adulto: ~90 % riñón y ~10 % hígado (curso). La hipoxia estabiliza HIF; para la EPO renal el principal es HIF-2α (el curso dice HIF-1). GATA-2 mantiene progenitores; GATA-1 dirige la diferenciación eritroide.' },
   ],
 }

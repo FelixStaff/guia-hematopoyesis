@@ -179,7 +179,7 @@ export function LymphoidRoutes() {
   return (
     <div>
       <div className="seg" style={{ marginBottom: 10 }}>
-        <button className={sp === 'general' ? 'on' : ''} onClick={() => setSp('general')}>Mayoría de los mamíferos</button>
+        <button className={sp === 'general' ? 'on' : ''} onClick={() => setSp('general')}>Humano y mayoría de los mamíferos</button>
         <button className={sp === 'rumiante' ? 'on' : ''} onClick={() => setSp('rumiante')}>Rumiantes</button>
         <button className={sp === 'ave' ? 'on' : ''} onClick={() => setSp('ave')}>Aves</button>
       </div>

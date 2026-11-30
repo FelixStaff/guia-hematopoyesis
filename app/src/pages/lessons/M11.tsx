@@ -1,4 +1,5 @@
 import { Link } from 'react-router-dom'
+import { displayNumOf, moduleByNum } from '../../content/modules'
 import { Lesson, Sec, Diagram, Cite } from '../../components/ui/Lesson'
 import { T } from '../../components/ui/Term'
 import { Callout } from '../../components/ui/Callout'
@@ -31,6 +32,17 @@ const NUMBERS: { v: string; what: string; page: number; mod: number }[] = [
   { v: '3', what: 'fases de la hematopoyesis prenatal (vitelina, hepática, medular)', page: 191, mod: 3 },
 ]
 
+const MEDICINA: { num: number; q: string; base: number[] }[] = [
+  { num: 12, q: '¿Qué genes y señales deciden el linaje de cada célula?', base: [1, 4, 5] },
+  { num: 13, q: '¿Cómo es, cómo se fabrica y cómo une el O₂ la hemoglobina?', base: [3, 6] },
+  { num: 14, q: '¿De dónde salen el hierro, la B12 y el folato, y por qué los necesita la médula?', base: [6, 13] },
+  { num: 15, q: '¿Cómo sobrevive el eritrocito 120 días y qué pasa al final?', base: [6, 13] },
+  { num: 16, q: '¿Qué valores normales tiene la sangre humana y cómo se miden?', base: [6, 7, 10] },
+  { num: 17, q: '¿Cómo detienen el sangrado las plaquetas y la coagulación?', base: [10] },
+  { num: 18, q: '¿Qué antígenos llevan los eritrocitos y cómo se hace una transfusión segura?', base: [15, 9] },
+  { num: 19, q: '¿Qué hacen los leucocitos en la defensa del organismo?', base: [7, 8, 9] },
+]
+
 export default function M11() {
   return (
     <Lesson
@@ -38,7 +50,8 @@ export default function M11() {
       objectives={[
         'Reconocer los patrones comunes de maduración y sus excepciones.',
         'Comparar los cinco linajes en una sola tabla: origen, estadios, último estadio que se divide, factor regulador y destino.',
-        'Recordar todas las cifras del capítulo y las diferencias entre especies.',
+        'Recordar todas las cifras del capítulo, los valores de referencia y tiempos de vida humanos y las diferencias entre especies.',
+        'Ubicar los módulos de Medicina humana (regulación genética, hemoglobina, hierro, fisiología del eritrocito, hemograma, hemostasia, grupos sanguíneos e inmunidad) dentro del mapa general.',
         'Evitar las confusiones que provocan las inconsistencias del texto original.',
       ]}
       summary={[
@@ -46,12 +59,15 @@ export default function M11() {
         <>Cada linaje pierde la capacidad mitótica en un punto concreto: <b>ortocromático</b> (eritroide), <b>metamielocito</b> (granulocítico) y <b>monocito</b> (monocítico, aunque el macrófago prolifera).</>,
         <>Los linfocitos salen a madurar fuera de la MO (los T al timo; los B a las placas de Peyer en rumiantes y cerdos o a la bolsa de Fabricio en las aves); el resto madura en la MO y sale por los sinusoides.</>,
         <>Cifras clave: 20–25 / 16–18 / 12–15 / 10–15 µm (eritroide); 24–48 h (reticulocito); 12–24 h en sangre (granulocitos); &gt;95 % (timo); 15–25 / 45 / 100–200 µm (megacariocítico).</>,
+        <>Humano: eritrocito ~120 días, plaqueta 7–10 días (1/3 en el bazo), monocito ~1 día, neutrófilo horas en sangre. Adulto: Hb H 13–18 / M 12–15 g/dL, leucocitos 4,5–11,0 × 10³/µL, plaquetas ~150–400 × 10⁹/L.</>,
+        <>Los módulos de Medicina profundizan cada nivel: genes y señales (regulación genética), producto (hemoglobina), insumos (hierro, B12, folato), célula madura (fisiología del eritrocito), medida (hemograma), función (hemostasia, grupos sanguíneos, inmunidad).</>,
         <>Cuidado con la nomenclatura: «CMP» y «pluripotente» se usan de forma laxa en el texto.</>,
       ]}
     >
       <p>
         Este módulo no añade temas nuevos: <b>comprime</b> todo lo anterior en patrones, tablas y cifras para repasar antes de un examen. Si algo
-        no te suena, cada fila enlaza al módulo donde se explica.
+        no te suena, cada fila enlaza al módulo donde se explica. Como la guía se adaptó a un curso de Medicina, los datos <b>humanos</b> van primero
+        y los veterinarios del capítulo original quedan como comparación.
       </p>
 
       <Sec id="patrones" />
@@ -83,7 +99,7 @@ export default function M11() {
               <td>Policromatófilo (el ortocromático ya no)</td>
               <td><T id="epo" /> (+ TPO sinérgica)</td>
               <td>Eritrocito anucleado, acidófilo; sangre</td>
-              <td><Link to="/m/eritropoyesis">6</Link></td>
+              <td><Link to="/m/eritropoyesis">{displayNumOf(6)}</Link></td>
             </tr>
             <tr>
               <td><b style={{ color: 'var(--l-gran)' }}>Granulocítico</b></td>
@@ -92,7 +108,7 @@ export default function M11() {
               <td>Mielocito (el metamielocito no prolifera)</td>
               <td><T id="g-csf" />, <T id="gm-csf" />, <T id="il3" /></td>
               <td>Neutrófilo, eosinófilo, basófilo; sangre 12–24 h → tejido conectivo</td>
-              <td><Link to="/m/granulopoyesis">7</Link></td>
+              <td><Link to="/m/granulopoyesis">{displayNumOf(7)}</Link></td>
             </tr>
             <tr>
               <td><b style={{ color: 'var(--l-mono)' }}>Monocítico</b></td>
@@ -101,7 +117,7 @@ export default function M11() {
               <td>Promonocito (gran potencial proliferativo)</td>
               <td><T id="m-csf" />, GM-CSF</td>
               <td>Monocito → tejido conectivo → macrófago (prolifera)</td>
-              <td><Link to="/m/monocitopoyesis">8</Link></td>
+              <td><Link to="/m/monocitopoyesis">{displayNumOf(8)}</Link></td>
             </tr>
             <tr>
               <td><b style={{ color: 'var(--l-lymph)' }}>Linfoide</b></td>
@@ -110,7 +126,7 @@ export default function M11() {
               <td>Siguen proliferando en los órganos linfoides secundarios</td>
               <td>— (el capítulo no detalla los factores linfoides)</td>
               <td>Linfocitos T, B (→ célula plasmática) y NK</td>
-              <td><Link to="/m/linfopoyesis">9</Link></td>
+              <td><Link to="/m/linfopoyesis">{displayNumOf(9)}</Link></td>
             </tr>
             <tr>
               <td><b style={{ color: 'var(--l-meg)' }}>Megacariocítico</b></td>
@@ -119,7 +135,7 @@ export default function M11() {
               <td>No hay mitosis: hay <T id="endomitosis" /></td>
               <td><T id="tpo" /> (+ EPO en la Fig. 12)</td>
               <td>Plaquetas (fragmentos citoplasmáticos); sangre</td>
-              <td><Link to="/m/trombopoyesis">10</Link></td>
+              <td><Link to="/m/trombopoyesis">{displayNumOf(10)}</Link></td>
             </tr>
           </tbody>
         </table>
@@ -133,18 +149,26 @@ export default function M11() {
       <p>
         Dónde nace cada célula, por dónde pasa y cuánto tiempo se queda. Es una vista que el capítulo reparte en varias secciones y que aquí se reúne en un solo esquema:
       </p>
-      <Diagram title="Carriles de vida de cada linaje" sub="Médula ósea → (órgano intermedio) → sangre → tejidos. Los tiempos marcados en rojo son del PDF.">
+      <Diagram title="Carriles de vida de cada linaje" sub="Médula ósea → (órgano intermedio) → sangre → tejidos. Tiempos humanos; los marcados en rojo son del PDF y, entre paréntesis, los veterinarios.">
         <LifeLanes />
       </Diagram>
-      <Callout kind="extra" title="Dato extra: de dónde salen los tiempos orientativos">
+      <Callout kind="extra" title="De dónde salen los tiempos (humanos primero)">
+        <ul style={{ margin: 0 }}>
+          <li><b>Eritrocito</b>: ~120 días en humanos; ~1 % se retira cada día <Cite id="dzierzak-2013" />.</li>
+          <li><b>Granulocitos</b>: el capítulo da 12–24 h en sangre. En humanos, la semivida del neutrófilo es de ~6–8 h en las estimaciones clásicas y de
+            ~19 h con marcaje isotópico <Cite id="summers-2010" also={['lahoz-2016']} />; los apuntes del curso dicen «menos de 12 h en sangre y 1–2 días en tejidos». Son
+            horas, no días: el mismo orden de magnitud.</li>
+          <li><b>Monocito</b>: en humanos, los monocitos «clásicos» (la mayoría) circulan ~1 día, y los subtipos intermedio y no clásico, ~4 y ~7 días <Cite id="patel-2017" />;
+            los apuntes dan ~3 días en sangre antes de migrar.</li>
+          <li><b>Plaquetas</b>: 7–10 días en humanos, con ~1/3 retenida en el bazo <Cite id="kuter-msd" />.</li>
+        </ul>
+      </Callout>
+      <Callout kind="veterinaria" title="En veterinaria: los tiempos de la versión original">
         <ul style={{ margin: 0 }}>
           <li><b>Eritrocito</b>: vive 110–120 días en el perro; 65–76 en el gato, 140–150 en el caballo y ~160 en el bovino. <Cite id="eclinpath-eritrocitos" /></li>
-          <li><b>Monocito</b>: permanece ~24–36 h en la sangre antes de pasar a los tejidos <Cite id="msd-leucocitos" />. En humanos, los
-            monocitos «clásicos» (la mayoría) circulan ~1 día, y los subtipos intermedio y no clásico, ~4 y ~7 días <Cite id="patel-2017" />. La guía
-            decía antes «~1–3 días».</li>
-          <li><b>Granulocitos</b>: el capítulo da 12–24 h en sangre; el MSD Veterinary Manual da una media de ~8 h para los neutrófilos. Son
-            órdenes de magnitud compatibles (horas, no días); para el examen, usa la cifra del PDF. <Cite id="msd-leucocitos" /></li>
-          <li><b>Plaquetas</b>: ~5–7 días en el perro (en humanos, 7–10). Antes figuraba «~5–10 días», que mezclaba ambas especies. <Cite id="eclinpath-plaquetas" /></li>
+          <li><b>Monocito</b>: permanece ~24–36 h en la sangre antes de pasar a los tejidos <Cite id="msd-leucocitos" />.</li>
+          <li><b>Granulocitos</b>: el MSD Veterinary Manual da una media de ~8 h para los neutrófilos <Cite id="msd-leucocitos" />.</li>
+          <li><b>Plaquetas</b>: ~5–7 días en el perro <Cite id="eclinpath-plaquetas" />. Una versión anterior de la guía decía «~5–10 días», mezclando especies.</li>
         </ul>
       </Callout>
 
@@ -152,7 +176,7 @@ export default function M11() {
       <p>
         El tamaño es una de las mejores pistas para identificar células, pero es difícil de imaginar en abstracto. Aquí están todas, en la misma escala:
       </p>
-      <Diagram title="Todas las células a escala" sub="Tamaños medios de cada rango. Activa el megacariocito para ver lo gigante que es (100–200 µm frente a ~7 µm de un eritrocito).">
+      <Diagram title="Todas las células a escala" sub="Tamaños medios humanos (atlas de hematología y OpenStax; donde no hay dato humano, el del PDF). Activa el megacariocito para ver lo gigante que es (50–100 µm en humanos frente a ~7,8 µm de un eritrocito; el PDF da 100–200 µm).">
         <AllCellsToScale />
       </Diagram>
 
@@ -163,18 +187,50 @@ export default function M11() {
           <thead><tr><th>Valor</th><th>Qué es</th><th>Pág.</th><th>Módulo</th></tr></thead>
           <tbody>
             {NUMBERS.map((n, i) => (
-              <tr key={i}><td className="num"><b>{n.v}</b></td><td>{n.what}</td><td className="num">{n.page}</td><td><Link to={`/m/${['kit-de-supervivencia', 'celulas-madre', 'medula-osea', 'hematopoyesis-prenatal', 'hematopoyesis-posnatal', 'regulacion', 'eritropoyesis', 'granulopoyesis', 'monocitopoyesis', 'linfopoyesis', 'trombopoyesis', 'sintesis'][n.mod]}`}>{n.mod}</Link></td></tr>
+              <tr key={i}><td className="num"><b>{n.v}</b></td><td>{n.what}</td><td className="num">{n.page}</td><td><Link to={`/m/${['kit-de-supervivencia', 'celulas-madre', 'medula-osea', 'hematopoyesis-prenatal', 'hematopoyesis-posnatal', 'regulacion', 'eritropoyesis', 'granulopoyesis', 'monocitopoyesis', 'linfopoyesis', 'trombopoyesis', 'sintesis'][n.mod]}`}>{displayNumOf(n.mod)}</Link></td></tr>
             ))}
           </tbody>
         </table>
       </div>
 
+      <Sec id="medicina" />
+      <p>
+        El capítulo veterinario original describe la <b>morfología</b> de la hematopoyesis. Para un curso de Medicina se añadieron módulos que bajan a la
+        molécula y suben a la función. Cada uno responde a una pregunta distinta sobre la misma fábrica:
+      </p>
+      <div className="table-wrap">
+        <table className="data">
+          <thead><tr><th>Módulo</th><th>Pregunta que responde</th><th>Se apoya en…</th></tr></thead>
+          <tbody>
+            {MEDICINA.map((r) => {
+              const m = moduleByNum(r.num)
+              if (!m) return null
+              return (
+                <tr key={r.num}>
+                  <td><Link to={`/m/${m.slug}`}><b>{displayNumOf(r.num)} · {m.short}</b></Link></td>
+                  <td>{r.q}</td>
+                  <td className="small">{r.base.map((b, i) => { const mb = moduleByNum(b); return mb ? <span key={b}>{i > 0 && ', '}<Link to={`/m/${mb.slug}`}>{mb.short}</Link></span> : null })}</td>
+                </tr>
+              )
+            })}
+          </tbody>
+        </table>
+      </div>
+      <Callout kind="analogy" title="Analogía: las capas de un sistema">
+        Si la hematopoyesis fuera un sistema informático, la <b>regulación genética</b> sería el código y la configuración de cada proceso; la <b>regulación
+        por citocinas</b>, los mensajes entre servicios; la <b>hemoglobina</b> y el <b>hierro, B12 y folato</b>, el producto y sus materias primas; la
+        <b> fisiología del eritrocito</b>, el comportamiento del producto en producción; el <b>hemograma</b>, la monitorización; y la <b>hemostasia</b>, los
+        <b> grupos sanguíneos</b> y la <b>inmunidad</b>, los servicios que el producto presta. El mapa completo, con las dependencias, está en el{' '}
+        <Link to="/m/kit-de-supervivencia#mapa">módulo 0</Link>.
+      </Callout>
+
       <Sec id="especies" />
-      <p>Es un libro de histología <b>veterinaria</b>, así que menciona diferencias entre especies que suelen preguntarse:</p>
+      <p>El capítulo original es de histología <b>veterinaria</b>, así que menciona diferencias entre especies. Primero, la referencia humana:</p>
       <div className="table-wrap">
         <table className="data">
           <thead><tr><th>Especie / grupo</th><th>Particularidad</th><th>Fuente</th></tr></thead>
           <tbody>
+            <tr style={{ background: 'var(--info-soft)' }}><td><b>Humano</b></td><td>La MO es el órgano hematopoyético desde el 5.º mes de gestación; hasta los ~5 años hay médula roja en todos los huesos y, en el adulto (después de los ~20), solo en los huesos planos y axiales. Los linfocitos B maduran en la MO y los T en el timo. Eritrocito de ~7,5–8 µm que vive ~120 días; plaquetas de 2–3 µm que viven 7–10 días.</td><td>Apuntes del curso; <Cite id="dzierzak-2013" also={['kuter-msd']} /></td></tr>
             <tr><td>Ratón</td><td>Las células reticulares adventicias cubren ~2/3 de la longitud de los sinusoides. Nace con un desarrollo menos avanzado: el hígado mantiene una intensa hematopoyesis al inicio del periodo posnatal.</td><td>PDF págs. 190, 192</td></tr>
             <tr><td>Roedores (algunas especies)</td><td>El bazo mantiene la capacidad hematopoyética durante toda la vida.</td><td>PDF pág. 192</td></tr>
             <tr><td>Perro</td><td>Las células adventicias rodean solo ~1/4 de la superficie sinusoidal, lo que deja más superficie para liberar células a la circulación.</td><td>PDF pág. 190</td></tr>
@@ -190,25 +246,26 @@ export default function M11() {
 
       <Sec id="valores-referencia" />
       <p>
-        El capítulo no da recuentos en sangre, pero son el «producto final» de toda la hematopoyesis y ayudan a dimensionarla. Estos son los
-        intervalos de referencia de dos fuentes veterinarias abiertas, para adultos sanos:
+        El capítulo no da recuentos en sangre, pero son el «producto final» de toda la hematopoyesis y ayudan a dimensionarla. La primera columna es la
+        del adulto <b>humano</b> (apuntes del curso; plaquetas, StatPearls); el resto, intervalos de dos fuentes veterinarias abiertas. Explicación completa
+        de cada parámetro en el <Link to="/m/hemograma">módulo de hemograma</Link>.
       </p>
       <div className="table-wrap">
         <table className="data">
           <thead>
-            <tr><th>Parámetro</th><th>Fuente</th><th>Perro</th><th>Gato</th><th>Caballo</th><th>Vaca</th></tr>
+            <tr><th>Parámetro</th><th style={{ background: 'var(--info-soft)' }}>Humano adulto<br />(H · M)</th><th>Fuente (vet.)</th><th>Perro</th><th>Gato</th><th>Caballo</th><th>Vaca</th></tr>
           </thead>
           <tbody>
-            <tr><td rowSpan={2}><b>Eritrocitos</b> (× 10⁶/µL)</td><td>MSD</td><td className="num">4,95–7,87</td><td className="num">5,0–10,0</td><td className="num">6,0–10,4</td><td className="num">5,0–10,0</td></tr>
+            <tr><td rowSpan={2}><b>Eritrocitos</b> (× 10⁶/µL)</td><td rowSpan={2} className="num" style={{ background: 'var(--info-soft)' }}>4,5–6,0 · 4,0–5,4</td><td>MSD</td><td className="num">4,95–7,87</td><td className="num">5,0–10,0</td><td className="num">6,0–10,4</td><td className="num">5,0–10,0</td></tr>
             <tr><td>eClinPath</td><td className="num">5,7–8,5</td><td className="num">6,9–10,1</td><td className="num">6,6–9,7</td><td className="num">5,0–7,2</td></tr>
-            <tr><td rowSpan={2}><b>Hematocrito</b> (%)</td><td>MSD</td><td className="num">35–57</td><td className="num">30–45</td><td className="num">27–43</td><td className="num">24–46</td></tr>
+            <tr><td rowSpan={2}><b>Hematocrito</b> (%)</td><td rowSpan={2} className="num" style={{ background: 'var(--info-soft)' }}>42–52 · 37–47</td><td>MSD</td><td className="num">35–57</td><td className="num">30–45</td><td className="num">27–43</td><td className="num">24–46</td></tr>
             <tr><td>eClinPath</td><td className="num">41–58</td><td className="num">31–48</td><td className="num">34–46</td><td className="num">25–33</td></tr>
-            <tr><td rowSpan={2}><b>Leucocitos</b> (× 10³/µL)</td><td>MSD</td><td className="num">5,0–14,1</td><td className="num">5,5–19,5</td><td className="num">5,6–12,1</td><td className="num">4,0–12,0</td></tr>
+            <tr><td rowSpan={2}><b>Leucocitos</b> (× 10³/µL)</td><td rowSpan={2} className="num" style={{ background: 'var(--info-soft)' }}>4,5–11,0</td><td>MSD</td><td className="num">5,0–14,1</td><td className="num">5,5–19,5</td><td className="num">5,6–12,1</td><td className="num">4,0–12,0</td></tr>
             <tr><td>eClinPath</td><td className="num">5,7–14,2</td><td className="num">5,1–16,2</td><td className="num">5,2–10,1</td><td className="num">5,9–14,0</td></tr>
-            <tr><td rowSpan={2}><b>Plaquetas</b> (× 10³/µL)</td><td>MSD</td><td className="num">211–621</td><td className="num">300–800</td><td className="num">117–256</td><td className="num">100–800</td></tr>
+            <tr><td rowSpan={2}><b>Plaquetas</b> (× 10³/µL)</td><td rowSpan={2} className="num" style={{ background: 'var(--info-soft)' }}>150–400 <Cite id="elbrihi-2024" /></td><td>MSD</td><td className="num">211–621</td><td className="num">300–800</td><td className="num">117–256</td><td className="num">100–800</td></tr>
             <tr><td>eClinPath</td><td className="num">186–545</td><td className="num">195–624</td><td className="num">94–232</td><td className="num">252–724</td></tr>
-            <tr><td><b>Linfocitos</b> (× 10³/µL)</td><td>MSD</td><td className="num">0,4–2,9</td><td className="num">1,5–7,0</td><td className="num">1,2–5,1</td><td className="num">2,5–7,5</td></tr>
-            <tr><td><b>Neutrófilos segmentados</b> (× 10³/µL)</td><td>MSD</td><td className="num">2,9–12,0</td><td className="num">2,5–12,5</td><td className="num">2,9–8,5</td><td className="num">0,6–4,0</td></tr>
+            <tr><td><b>Linfocitos</b> (× 10³/µL)</td><td className="num" style={{ background: 'var(--info-soft)' }}>1,0–4,8</td><td>MSD</td><td className="num">0,4–2,9</td><td className="num">1,5–7,0</td><td className="num">1,2–5,1</td><td className="num">2,5–7,5</td></tr>
+            <tr><td><b>Neutrófilos segmentados</b> (× 10³/µL)</td><td className="num" style={{ background: 'var(--info-soft)' }}>1,8–7,7</td><td>MSD</td><td className="num">2,9–12,0</td><td className="num">2,5–12,5</td><td className="num">2,9–8,5</td><td className="num">0,6–4,0</td></tr>
           </tbody>
         </table>
       </div>
@@ -224,8 +281,9 @@ export default function M11() {
       </Callout>
       <Callout kind="analogy" title="Lo que dicen los números">
         <ul style={{ margin: 0 }}>
-          <li>Hay ~<b>1000 eritrocitos por cada leucocito</b> (10⁶ frente a 10³ por µL): la eritropoyesis es, con diferencia, la «línea de producción» más grande.</li>
-          <li>El <b>caballo</b> tiene menos plaquetas que las otras especies, algo normal en él (módulo 10).</li>
+          <li>Hay ~<b>700–1000 eritrocitos por cada leucocito</b> (en un adulto humano, ~5 × 10⁶ frente a ~7 × 10³ por µL): la eritropoyesis es, con diferencia, la «línea de producción» más grande.</li>
+          <li>En el <b>humano adulto</b> predominan los neutrófilos (~59 %) sobre los linfocitos (~34 %); en los niños pequeños, al revés.</li>
+          <li>El <b>caballo</b> tiene menos plaquetas que las otras especies, algo normal en él (módulo {displayNumOf(10)}).</li>
           <li>En la <b>vaca</b> predominan los linfocitos sobre los neutrófilos; en el perro y el gato, al revés. Una diferencia de especie que hay que conocer para leer un hemograma.</li>
         </ul>
       </Callout>
@@ -272,8 +330,8 @@ export default function M11() {
       </ul>
       <p className="small"><b>Referencias de figuras:</b> Fig. 1: Archivo de la Cátedra de Histología y Embriología, FCV-UNLP. Figs. 2, 4, 5 y 10–12: Méd. Vet. Vanesa Ucedo (VU), FCV-UNLP. Fig. 3: Méd. Vet. S. R. Herrera Sampóns (SRHS), adaptada de Ortiz-Hidalgo y col. Figs. 6 y 13: VU. Fig. 7: SRHS. Fig. 8: SRHS. Fig. 9: A–D: VU; E: SRHS.</p>
       <Callout kind="extra" title="Material añadido en esta guía">
-        Los recuadros verdes «Dato extra», el módulo 0 y los tiempos orientativos marcados como tales provienen de conocimiento general de histología y
-        hematología veterinaria, y se han verificado con fuentes externas abiertas (eClinPath, MSD Veterinary Manual, NCBI Bookshelf, revisiones
+        Los recuadros verdes «Dato extra», el módulo 0, los tiempos orientativos marcados como tales y los módulos de Medicina humana provienen de conocimiento general de histología y
+        hematología humana y veterinaria, y se han verificado con fuentes externas abiertas (eClinPath, MSD Veterinary Manual, NCBI Bookshelf, revisiones
         científicas) que se citan con números entre corchetes en cada módulo; las «Ampliaciones» se redactaron a partir de esas fuentes. Cuando el PDF y
         una fuente moderna difieren, la guía explica las dos versiones.
       </Callout>

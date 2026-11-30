@@ -1,7 +1,7 @@
 import { createContext, useContext, type ReactNode } from 'react'
 import { Link } from 'react-router-dom'
 import { BookMarked, CheckCircle2, Circle, Clock, ExternalLink, FileText, Library } from 'lucide-react'
-import { MODULES, moduleByNum, type ModuleMeta } from '../../content/modules'
+import { MODULES, displayNum, moduleByNum, nextModule, prevModule, type ModuleMeta } from '../../content/modules'
 import type { ModuleReview, Source } from '../../content/types'
 import { useStore } from '../../lib/store'
 import { Quiz } from './Quiz'
@@ -33,19 +33,19 @@ export function Lesson({ num, objectives, summary, intro, children }: Props) {
   const m = moduleByNum(num)!
   const { done, toggleDone } = useStore()
   const isDone = done.includes(num)
-  const prev = moduleByNum(num - 1)
-  const next = moduleByNum(num + 1)
+  const prev = prevModule(m)
+  const next = nextModule(m)
   const review = reviewFor(num)
 
   return (
     <LessonCtx.Provider value={m}>
       <header className="lesson-hero">
-        <div className="lesson-kicker">MÓDULO {String(num).padStart(2, '0')} · {m.group.toUpperCase()}</div>
+        <div className="lesson-kicker">MÓDULO {String(displayNum(m)).padStart(2, '0')} · {m.group.toUpperCase()}</div>
         <h1>{m.title}</h1>
         <p className="lead">{m.subtitle}</p>
         <div className="lesson-meta">
           <span className="chip"><Clock size={13} /> ~{m.minutes} min</span>
-          <span className="chip"><FileText size={13} /> PDF: págs. {m.pdfPages}</span>
+          <span className="chip"><FileText size={13} /> {m.pdfPages.includes('Medicina') ? 'Medicina humana · fuentes externas' : `PDF: págs. ${m.pdfPages}`}</span>
           {isDone && <span className="chip" style={{ color: 'var(--ok)' }}><CheckCircle2 size={13} /> Completado</span>}
         </div>
         <div className="objectives">
@@ -72,10 +72,10 @@ export function Lesson({ num, objectives, summary, intro, children }: Props) {
         </div>
         <nav className="pager">
           {prev ? (
-            <Link to={`/m/${prev.slug}`}><small>← Anterior · Módulo {prev.num}</small>{prev.short}</Link>
+            <Link to={`/m/${prev.slug}`}><small>← Anterior · Módulo {displayNum(prev)}</small>{prev.short}</Link>
           ) : <span />}
           {next ? (
-            <Link className="next" to={`/m/${next.slug}`}><small>Siguiente · Módulo {next.num} →</small>{next.short}</Link>
+            <Link className="next" to={`/m/${next.slug}`}><small>Siguiente · Módulo {displayNum(next)} →</small>{next.short}</Link>
           ) : (
             <Link className="next" to="/repaso"><small>Siguiente →</small>Repaso con tarjetas</Link>
           )}
@@ -148,7 +148,7 @@ export function Sec({ id, children }: { id: string; children?: ReactNode }) {
   if (import.meta.env.DEV && idx < 0) console.warn('Sección no registrada en modules.ts:', id)
   return (
     <h2 id={id}>
-      <span className="sec-num">{m ? `${m.num}.${idx + 1}` : ''}</span>{' '}
+      <span className="sec-num">{m ? `${displayNum(m)}.${idx + 1}` : ''}</span>{' '}
       <span>{children ?? title}</span>
     </h2>
   )

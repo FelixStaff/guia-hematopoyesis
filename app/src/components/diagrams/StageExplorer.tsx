@@ -81,7 +81,13 @@ export function StageExplorer({ stages, color, sizeAxis = 'linear', showHb = fal
           </div>
           <dl className="kv" style={{ marginTop: 12 }}>
             <dt>Tamaño</dt>
-            <dd><b className="mono">{s.um[0]}–{s.um[1]} µm</b> {s.umFromPdf ? <span className="pill stim">dato del PDF</span> : <span className="pill" style={{ background: 'var(--bg-sunken)', color: 'var(--text-3)' }}>orientativo</span>}</dd>
+            <dd>
+              <b className="mono">{s.um[0]}–{s.um[1]} µm</b>{' '}
+              {s.umFromPdf ? <span className="pill stim">dato del PDF</span>
+                : s.umHuman ? <span className="pill" style={{ background: 'var(--info-soft)', color: 'var(--info)' }}>humano</span>
+                : <span className="pill" style={{ background: 'var(--bg-sunken)', color: 'var(--text-3)' }}>orientativo</span>}
+              {s.umNote && <div className="small muted" style={{ marginTop: 2 }}>{s.umNote}</div>}
+            </dd>
             <dt>Núcleo</dt><dd>{s.nucleus}</dd>
             <dt>Nucléolos</dt><dd>{s.nucleoli}</dd>
             <dt>Citoplasma</dt>
@@ -172,7 +178,8 @@ function StageCharts({ stages, current, onPick, color, log, showHb }: { stages: 
       </svg>
       <p className="muted small" style={{ margin: '4px 0 0' }}>
         Franja de color bajo cada estadio = color del citoplasma. Haz clic en una columna para saltar a ese estadio. La relación
-        núcleo/célula y la basofilia son estimaciones visuales (0–1) para mostrar la <i>tendencia</i>; los tamaños marcados "dato del PDF" son los del capítulo.
+        núcleo/célula y la basofilia son estimaciones visuales (0–1) para mostrar la <i>tendencia</i>. Tamaños: «humano» = atlas y textos de
+        hematología humana; «dato del PDF» = capítulo veterinario original (cuando no hay un dato humano mejor). Los valores alternativos se muestran bajo el tamaño.
       </p>
     </div>
   )

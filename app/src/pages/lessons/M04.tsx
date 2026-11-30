@@ -1,3 +1,4 @@
+import { displayNumOf } from '../../content/modules'
 import { Link } from 'react-router-dom'
 import { Lesson, Sec, Diagram, Cite } from '../../components/ui/Lesson'
 import { T } from '../../components/ui/Term'
@@ -16,6 +17,7 @@ export default function M04() {
     <Lesson
       num={4}
       objectives={[
+        'Nombrar los sitios de la hematopoyesis en el niño y en el adulto humanos y estimar cuántas células se producen al día.',
         'Explicar por qué las CMHem son escasas y por qué muchas están en G0.',
         'Describir la primera bifurcación (CML/PL y UFC-GEMM) y qué capacidad se pierde en ese paso.',
         'Recorrer el árbol de linajes completo desde la CMHem hasta cada célula madura, con sus siglas y sinónimos.',
@@ -23,18 +25,66 @@ export default function M04() {
         'Asignar a cada progenitor su potencialidad (pluri-, multi-, bi- o unipotente).',
       ]}
       summary={[
+        <>Adulto humano: hematopoyesis en el <b>esqueleto axial</b> (cráneo, vértebras, esternón, pelvis y epífisis proximales de fémur y húmero); en el niño, en casi todos los huesos. Producción diaria ≈ <b>2 × 10¹¹ eritrocitos</b> (más de 2 millones por segundo), 0,5–1 × 10¹¹ neutrófilos y ≈ 10¹¹ plaquetas.</>,
         <>Las <b>CMHem</b> son pocas frente a las demás células nucleadas de la MO, y muchas están en <b>G0</b>. Son las únicas que se <b>autorrenuevan</b>.</>,
         <>Al dividirse producen nuevas CMHem y células que se diferencian a dos linajes: <b>CML/PL</b> (linfoide) y <b>UFC-GEMM/PM</b> (mieloide). Ambas son multipotentes y <b>no se autorrenuevan</b>.</>,
-        <><b>Rama linfoide</b>: CML → CMLT (sangre → timo → pro-T → pre-T → linfocito T; también NK) y CMLB (MO en la mayoría; placas de Peyer en rumiantes; bolsa de Fabricio en aves) → linfocito B → célula plasmática.</>,
+        <><b>Rama linfoide</b>: CML → CMLT (sangre → timo → pro-T → pre-T → linfocito T; también NK) y CMLB (MO en el ser humano y la mayoría de los mamíferos; placa de Peyer ileal en rumiantes; bolsa de Fabricio en aves) → linfocito B → célula plasmática.</>,
         <><b>Rama mieloide</b>: UFC-GEMM → <b>UFC-MegE</b> (megacariocítico + eritroide) y <b>UFC-GM</b> → UFC granulocítica (3 colonias: basófilos, eosinófilos, neutrófilos) y UFC monocítica (unipotente → monoblastos).</>,
         <>La potencialidad disminuye a cada paso: es el número de tipos de célula madura que todavía son alcanzables desde esa célula.</>,
       ]}
     >
       <p>
-        Este módulo es el <b>mapa</b> de toda la hematopoyesis posnatal. Los módulos 6 a 10 hacen «zoom» en cada rama. Si te pierdes
-        en las siglas, vuelve aquí: el árbol interactivo de la sección 4.3 resume todo el capítulo. Recuerda que cada sigla subrayada
+        Este módulo es el <b>mapa</b> de toda la hematopoyesis posnatal. Los módulos de cada linaje (eritropoyesis, granulopoyesis, monocitopoyesis, linfopoyesis y trombopoyesis) hacen «zoom» en cada rama. Si te pierdes
+        en las siglas, vuelve aquí: el árbol interactivo de la sección 4.4 resume todo el capítulo. Recuerda que cada sigla subrayada
         muestra su definición al pasar el cursor.
       </p>
+
+      <Sec id="humano" />
+      <p>
+        El capítulo describe la hematopoyesis posnatal de los animales domésticos. En Medicina, antes de recorrer el árbol, conviene situarla
+        en el cuerpo humano: <b>dónde</b> ocurre y <b>cuánto</b> produce.
+      </p>
+      <div className="grid-2">
+        <div className="card" style={{ borderLeft: '4px solid var(--l-ery)' }}>
+          <h4>Dónde: médula roja, cada vez más axial</h4>
+          <p>
+            Al nacer, casi toda la médula es hematopoyética (roja). Desde la adolescencia se convierte en médula grasa (amarilla), empezando por
+            las epífisis y siguiendo por las diáfisis de los huesos largos <Cite id="singhal-2018" />. En el adulto, la hematopoyesis queda
+            restringida sobre todo a los <b>huesos del cráneo y de la pelvis, las vértebras, el esternón</b> y las <b>epífisis proximales del fémur
+            y del húmero</b> <Cite id="openstax-18-2" />. Los apuntes del curso lo resumen así: hasta los 5 años, en todos los huesos; después
+            de los 20, en los huesos planos y axiales.
+          </p>
+        </div>
+        <div className="card" style={{ borderLeft: '4px solid var(--l-stem)' }}>
+          <h4>Cuánto: una fábrica de cientos de miles de millones al día</h4>
+          <p>
+            La médula humana produce más de <b>2 millones de eritrocitos por segundo</b> <Cite id="openstax-18-3" also={['dzierzak-2013']} />, del
+            orden de 10¹¹ neutrófilos y 10¹¹ plaquetas al día. Las cifras del hemograma y cómo se miden están en el módulo <Link to="/m/hemograma">Hemograma humano</Link>.
+          </p>
+        </div>
+      </div>
+      <div className="table-wrap">
+        <table className="data">
+          <thead><tr><th>Célula (humano)</th><th>Producción diaria</th><th>Vida en circulación</th><th>Fuente</th></tr></thead>
+          <tbody>
+            <tr><td><b>Eritrocito</b></td><td>≈ 2 × 10¹¹ (≈ 2,4 × 10⁶ por segundo)</td><td>≈ 120 días</td><td><Cite id="dzierzak-2013" also={['openstax-18-3']} /></td></tr>
+            <tr><td><b>Neutrófilo</b></td><td>0,5–1 × 10¹¹; reserva medular ≈ 6 × 10¹¹ células</td><td>vida media en sangre de 6–8 h</td><td><Cite id="summers-2010" /></td></tr>
+            <tr><td><b>Plaqueta</b></td><td>≈ 1 × 10¹¹</td><td>≈ 10 días (7–10 según los apuntes del curso)</td><td><Cite id="kaushansky-2005" also={['openstax-18-4']} /></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <Callout kind="analogy" title="Analogía: la ley de Little">
+        <p>
+          En teoría de colas, la <b>ley de Little</b> dice que, en estado estacionario, el número de elementos en el sistema es el ritmo de llegada
+          por el tiempo de permanencia: <Tex>{String.raw`L = \lambda W`}</Tex>. Con ~5 × 10⁶ eritrocitos/µL y ~5 L de sangre (5 × 10⁶ µL), hay{' '}
+          <Tex>{String.raw`L \approx 2{,}5 \times 10^{13}`}</Tex> eritrocitos; con <Tex>{String.raw`W = 120`}</Tex> días:
+        </p>
+        <Tex block>{String.raw`\lambda = \frac{L}{W} \approx \frac{2{,}5\times 10^{13}}{120\ \text{d}} \approx 2 \times 10^{11}\ \text{eritrocitos/día}`}</Tex>
+        <p style={{ marginBottom: 0 }}>
+          Es exactamente la cifra medida <Cite id="dzierzak-2013" />. La misma cuenta explica por qué los neutrófilos, con una permanencia en
+          sangre de horas, exigen una producción enorme pese a ser muchos menos que los eritrocitos.
+        </p>
+      </Callout>
 
       <Sec id="quiescencia" />
       <PdfQuote page={193}>
@@ -51,7 +101,7 @@ export default function M04() {
       </Diagram>
       <Callout kind="concept" title="¿Por qué tener pocas células madre y casi siempre en reposo?">
         <p>
-          Toda la producción de sangre durante la vida del animal depende de este pequeño grupo. Si se dividieran sin parar, acumularían
+          Toda la producción de sangre durante la vida depende de este pequeño grupo. Si se dividieran sin parar, acumularían
           mutaciones (cada replicación del ADN puede introducir errores) y podrían «agotarse». La estrategia es dejar el trabajo pesado
           (las muchísimas divisiones que fabrican células) a los progenitores y precursores, que son descartables, y proteger a la célula
           madre.
@@ -62,21 +112,28 @@ export default function M04() {
         toca poco y solo cuando hace falta. El trabajo diario lo hacen copias derivadas (los progenitores), que se pueden
         descartar. Mantener la CMHem en G0 equivale a guardarla en <i>cold storage</i>: barata de mantener y a salvo de corrupción.
       </Callout>
-      <Callout kind="extra">
+      <Callout kind="extra" title="Dato extra: frecuencia y ritmo de división (humano primero)">
         <p>
-          <b>Frecuencia:</b> del orden de 1 CMHem por cada 10⁴–10⁵ células de la médula: ≈ 1/10 000–15 000 en las estimaciones clásicas y ≈ 1/100 000 si se cuentan
-          solo las de largo plazo <Cite id="nih-hsc" />. Son datos de ratón y humanos: no se ha encontrado una cifra equivalente medida en especies domésticas.
+          <b>Frecuencia (humano):</b> las células CD34⁺ son el 1–3 % de las células de la médula <Cite id="darena-1996" />, y solo el 1–10 % de
+          ellas son CD34⁺ CD38⁻, la fracción troncal <Cite id="bhatia-1997" />: ≈ 0,01–0,3 % de la MO (los apuntes del curso: 0,01–0,1 %). Las
+          estimaciones clásicas, de ratón y humanos, dan del orden de 1 CMHem por cada 10⁴–10⁵ células: ≈ 1/10 000–15 000, y ≈ 1/100 000 si
+          se cuentan solo las de largo plazo <Cite id="nih-hsc" />. En números absolutos, los modelos estiman 11 000–22 000 células troncales por
+          individuo <Cite id="dingli-2007" />.
         </p>
         <p>
-          <b>Ritmo de división:</b> en ratón, las CMHem más «durmientes» se dividirían aproximadamente <b>cada 145 días</b> (unas cinco veces en toda la vida) y las
-          más activas, cada ≈ 36 días <Cite id="wilson-2008" />. En humanos, el ritmo estimado de forma indirecta es de una división cada <b>≈ 40 semanas</b>
-          <Cite id="catlin-2011" />, y las revisiones dan un intervalo de entre 3 meses y 3 años <Cite id="laurenti" />. Como comparación, ese trabajo cita estudios de trasplante en
-          <b> gatos</b> con una división cada ≈ 8 semanas <Cite id="catlin-2011" />. «Semanas o meses» es, por tanto, una buena regla.
+          <b>Ritmo de división:</b> en humanos, el ritmo estimado de forma indirecta es de una división cada <b>≈ 40 semanas</b> (25–50)
+          <Cite id="catlin-2011" />, y las revisiones dan un intervalo de entre 3 meses y 3 años <Cite id="laurenti" />. En el ratón, las CMHem
+          más «durmientes» se dividirían aproximadamente <b>cada 145 días</b> (unas cinco veces en toda la vida) y las más activas, cada ≈ 36 días
+          <Cite id="wilson-2008" />. «Semanas o meses» es, por tanto, una buena regla.
         </p>
         <p>
           <b>Respuesta a la demanda:</b> ante el estrés (infecciones, pérdidas de sangre, fármacos que destruyen células en división), las CMHem durmientes salen de G0,
           se dividen y, cuando se recupera el equilibrio, <b>vuelven al reposo</b> <Cite id="wilson-2008" />.
         </p>
+      </Callout>
+      <Callout kind="veterinaria">
+        No se ha encontrado una frecuencia de CMHem medida en especies domésticas. Como comparación, el trabajo de Catlin cita estudios de trasplante en
+        <b> gatos</b> con una división cada ≈ 8 semanas <Cite id="catlin-2011" />.
       </Callout>
       <Callout kind="ampliacion" title="Por qué la quiescencia protege el «stock» de células madre">
         <p>
@@ -89,7 +146,7 @@ export default function M04() {
         <p>
           Dicho como en una cuenta de ahorro: cada división de una CMHem «gasta» parte de un presupuesto limitado (errores de replicación, acortamiento de los
           telómeros, estrés oxidativo). Mantenerla en G0 y dejar que los progenitores hagan las divisiones de amplificación es la forma de que el presupuesto dure
-          toda la vida del animal.
+          toda la vida.
         </p>
       </Callout>
 
@@ -142,7 +199,7 @@ export default function M04() {
           Diferenciarse es recorrer el grafo de la raíz a una hoja. Cada célula intermedia es un estado; las citocinas (módulo 5) son las
           entradas que influyen en qué arista se toma. Sería un DAG (y no un árbol estricto) si existieran caminos alternativos hacia un
           mismo destino; el capítulo, como la mayoría de los textos clásicos, lo presenta como un árbol. La investigación actual sugiere que
-          la realidad se parece más a un DAG, o incluso a un continuo: lo verás en la sección 4.7.
+          la realidad se parece más a un DAG, o incluso a un continuo: lo verás en la sección 4.8.
         </p>
       </Callout>
       <p>Compáralo con el esquema original del capítulo (pasa el cursor por los números):</p>
@@ -185,9 +242,8 @@ export default function M04() {
       <ul>
         <li><b>CML</b> prolifera → <T id="cmlt" /> y <T id="cmlb" /> (el texto las llama unipotentes, específicas de línea).</li>
         <li><b>Línea T</b>: la CMLT sale de la MO, viaja por la <b>sangre</b> hasta el <T id="timo" /> → <b><T id="pro-pre">pro-T</T></b> → <b><T id="pro-pre">pre-T</T></b> (no se distinguen al microscopio) → <b><T id="linfocito-t" /></b>.</li>
-        <li><b>Línea B</b>: el lugar de maduración depende de la especie:
+        <li><b>Línea B</b>: en el <b>ser humano</b> (y en la mayoría de los mamíferos), la CMLB <b>permanece en la MO</b>, donde maduran los linfocitos B <Cite id="openstax-18-2" />. En otras especies el lugar cambia:
           <ul>
-            <li>Mayoría de los domésticos: la CMLB <b>permanece en la MO</b>.</li>
             <li>Rumiantes: se traslada a las <T id="placas-peyer" /> (intestino).</li>
             <li>Aves: va a la <T id="bolsa-fabricio" />, un órgano exclusivo de las aves.</li>
           </ul>
@@ -200,14 +256,17 @@ export default function M04() {
       <Callout kind="extra" title="La «B» de linfocito B">
         La letra B viene de <i>bursa</i>. En 1956, Glick y Chang vieron que los pollos a los que se extirpaba la bolsa (bursa) de Fabricio apenas producían anticuerpos,
         y la bolsa resultó ser el órgano donde se forman los linfocitos B de las aves. Por una feliz coincidencia, en inglés la B también sirve para <i>bone marrow</i>,
-        que es donde se forman en la mayoría de los mamíferos <Cite id="ribatti-2006" />. La T viene de <i>timo</i>. En ovinos y bovinos, el órgano primario de los
-        linfocitos B es la <b>placa de Peyer ileal</b>: una franja de 1–2 m al final del intestino delgado que involuciona hacia la adolescencia. Las placas de Peyer
-        del yeyuno, en cambio, son órganos linfoides secundarios durante toda la vida <Cite id="yasuda-2006" />.
+        que es donde se forman en el ser humano y en la mayoría de los mamíferos <Cite id="ribatti-2006" />. La T viene de <i>timo</i>.
+      </Callout>
+      <Callout kind="veterinaria">
+        En ovinos y bovinos, el órgano primario de los linfocitos B es la <b>placa de Peyer ileal</b>: una franja de 1–2 m al final del intestino
+        delgado que involuciona hacia la adolescencia. Las placas de Peyer del yeyuno, en cambio, son órganos linfoides secundarios durante toda
+        la vida <Cite id="yasuda-2006" />.
       </Callout>
       <Callout kind="warning" title="Ojo: ¿la CMLT es unipotente?">
         En esta página (193) se dice que CMLT y CMLB son unipotentes. Sin embargo, en la linfopoyesis (pág. 201) y en la Fig. 11 la CMLT
         origina dos tipos celulares: el <b>linfocito T</b> y el <b>NK</b> (que se diferencia en la MO). Por eso en el árbol aparece como
-        bipotente. El módulo 9 lo desarrolla.
+        bipotente. El módulo {displayNumOf(9)} lo desarrolla.
       </Callout>
 
       <Sec id="rama-mieloide" />
@@ -233,6 +292,19 @@ export default function M04() {
       <Diagram title="«Forman tres colonias diferentes»" sub="Esquema propio. Qué significa que una UFC «forma colonias»: en cultivo, cada progenitor da un clon de células iguales.">
         <ColonyDish />
       </Diagram>
+      <Callout kind="concept" title="La misma rama en los textos de Medicina">
+        <p>
+          Los textos de Medicina y los apuntes del curso usan las siglas inglesas: <b>CMP</b> (≈ UFC-GEMM) → <b>GMP</b> (≈ UFC-GM) y <b>MEP</b>
+          (≈ UFC-MegE). Bajo la GMP aparecen colonias de un solo tipo: <b>CFU-G</b> (neutrófilos), <b>CFU-M</b> (monocitos), <b>CFU-Eo</b>
+          (eosinófilos), <b>CFU-Ba</b> (basófilos) y el progenitor de mastocitos (<b>MCP</b>), que termina de madurar en los tejidos. Bajo la MEP,
+          la rama eritroide se divide en dos tipos de colonia: la <b>BFU-E</b> (<i>burst-forming unit</i>, colonias grandes «en estallido», más
+          inmadura) y la <b>CFU-E</b> (colonias pequeñas, más madura y muy dependiente de la EPO); su equivalente en el capítulo es la CMHem-E → UFC-E.
+        </p>
+        <p style={{ marginBottom: 0 }}>
+          Qué factor de crecimiento actúa en cada nivel está en el <Link to="/m/regulacion">módulo 5</Link>; qué factor de transcripción decide
+          cada bifurcación, en el módulo <Link to="/m/regulacion-genetica">Regulación genética</Link>.
+        </p>
+      </Callout>
       <Callout kind="concept" title="Monocitos y granulocitos: parientes cercanos">
         El monocito es un <b>agranulocito</b>, pero comparte progenitor (UFC-GM) con los granulocitos. Del mismo modo, las plaquetas y
         los eritrocitos, que no se parecen en nada, son «hermanos» (UFC-MegE). El árbol agrupa por <b>origen</b>, no por aspecto.
@@ -296,7 +368,7 @@ export default function M04() {
         <li>
           <b>La «CMHem» no es una sola población.</b> Se distinguen las <b><T id="lt-hsc">LT-HSC</T></b> (de largo plazo: repueblan la médula de por vida y en trasplantes sucesivos),
           las <b>ST-HSC</b> (de corto plazo) y varios tipos de <b><T id="mpp">MPP</T></b> (progenitores multipotentes sin autorrenovación duradera), cada uno con sus marcadores
-          <Cite id="laurenti" />. La «CMP o UFC-ML» de la Fig. 4 correspondería aproximadamente a las MPP. Las equivalencias están en la sección 1.8 del
+          <Cite id="laurenti" />. La «CMP o UFC-ML» de la Fig. 4 correspondería aproximadamente a las MPP. Las equivalencias están en la sección 1.9 del
           <Link to="/m/celulas-madre">módulo 1</Link>.
         </li>
         <li>
@@ -335,14 +407,16 @@ export default function M04() {
         <p>
           Los nombres HSC, CMP o GMP serían entonces regiones delimitadas por umbrales sobre unos pocos marcadores (las <i>gates</i> de la citometría). Esas cajas no
           coinciden con la estructura del continuo, igual que discretizar una variable continua en intervalos es útil pero arbitrario. En lugar de la entropía
-          <Tex>{String.raw`\log_2|L(v)|`}</Tex> de la sección 4.6, la medida natural sería la entropía de Shannon de <Tex>{String.raw`\mathbf{p}(c)`}</Tex>, que disminuye de forma <b>gradual</b>.
+          <Tex>{String.raw`\log_2|L(v)|`}</Tex> de la sección 4.7, la medida natural sería la entropía de Shannon de <Tex>{String.raw`\mathbf{p}(c)`}</Tex>, que disminuye de forma <b>gradual</b>.
         </p>
       </Callout>
       <Callout kind="concept" title="El paisaje de Waddington">
         En 1957, C. H. Waddington propuso su <T id="paisaje-waddington">paisaje epigenético</T>: imaginar la diferenciación como una <b>bola que rueda cuesta abajo</b> por un paisaje con valles que se ramifican: cada valle
         final es un destino celular, y las crestas entre valles son las barreras que impiden volver atrás o cambiar de camino <Cite id="brown-ceredig" />. El modelo continuo
         de la hematopoyesis es una versión cuantitativa de esa imagen. En términos de un matemático, es un <b>sistema dinámico con varios atractores</b>: la bola parte de
-        una zona alta y poco definida (la HSC) y cae, de forma más o menos estocástica, en una de las cuencas (eritrocito, megacariocito, granulocito…).
+        una zona alta y poco definida (la HSC) y cae, de forma más o menos estocástica, en una de las cuencas (eritrocito, megacariocito, granulocito…). En el módulo
+        <Link to="/m/regulacion-genetica"> Regulación genética</Link> hay un simulador del interruptor PU.1–GATA1 en el que se ven dos de esos
+        valles (atractores) y cómo una señal inclina a la célula hacia uno u otro.
       </Callout>
       <Callout kind="exam" title="¿Entonces el árbol del capítulo está mal?">
         No. Es una <b>buena aproximación de primer orden</b>, la que usan los textos de histología y la que te preguntarán en el examen. Describe bien qué potencialidades

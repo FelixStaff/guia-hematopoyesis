@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useState } from 'react'
 import { Link, useLocation } from 'react-router-dom'
 import { GLOSSARY, type GlossCat } from '../content/glossary'
-import { moduleByNum } from '../content/modules'
+import { displayNum, moduleByNum } from '../content/modules'
 
 const CATS: (GlossCat | 'todas')[] = ['todas', 'sigla', 'célula', 'estructura', 'proceso', 'molécula', 'concepto', 'técnica']
 const norm = (s: string) => s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '')
@@ -76,7 +76,7 @@ export default function Glossary() {
                 </div>
                 <p style={{ margin: '6px 0 4px', color: 'var(--text)' }}>{g.def}</p>
                 {g.aliases && <div className="small muted">También: {g.aliases.join(', ')}</div>}
-                {m && <Link className="small" to={`/m/${m.slug}`}>→ Módulo {m.num}: {m.short}</Link>}
+                {m && <Link className="small" to={`/m/${m.slug}`}>→ Módulo {displayNum(m)}: {m.short}</Link>}
               </div>
             )
           })}

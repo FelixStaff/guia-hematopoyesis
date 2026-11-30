@@ -1,3 +1,4 @@
+import { displayNumOf } from '../../content/modules'
 import { Link } from 'react-router-dom'
 import { Lesson, Sec, Diagram, Cite } from '../../components/ui/Lesson'
 import { T } from '../../components/ui/Term'
@@ -5,6 +6,7 @@ import { Callout, PdfQuote } from '../../components/ui/Callout'
 import { Tex } from '../../components/ui/Tex'
 import { CellIcon } from '../../components/diagrams/CellGlyph'
 import { AsymmetricDivision, ColonyAssay, PotencyExplorer, PotencyFunnel } from '../../components/diagrams/StemCells'
+import { MarrowPopulations } from '../../components/diagrams/MarrowPopulations'
 import { CELLS } from '../../content/cells'
 
 function OverviewBranches() {
@@ -77,13 +79,15 @@ export default function M01() {
         'Explicar qué es la CMHem, por qué es escasa, y qué son la autorrenovación y la división asimétrica.',
         'Describir la restricción progresiva de la potencialidad (pluri → multi → bi → unipotente) y modelarla como un conjunto de destinos alcanzables.',
         'Definir qué es una UFC, por qué se llama así y cómo se leen sus siglas.',
+        'Distinguir las tres poblaciones de la médula ósea (troncales, progenitoras y precursoras) por su frecuencia, sus propiedades y sus marcadores CD.',
       ]}
       summary={[
-        <><b>Hematopoyesis</b> = formación de los elementos formes de la sangre; tiene una etapa <b>prenatal</b> y otra <b>posnatal</b> (esta, sobre todo en la <b>MO</b>). En los mamíferos domésticos la MO es hematopoyética desde ≈ la mitad de la etapa fetal y durante toda la vida.</>,
+        <><b>Hematopoyesis</b> = formación de los elementos formes de la sangre; tiene una etapa <b>prenatal</b> y otra <b>posnatal</b> (esta, sobre todo en la <b>MO</b>). En el ser humano la MO toma el relevo del hígado fetal hacia la semana 16 (4.º–5.º mes) y es hematopoyética toda la vida; en los mamíferos domésticos, desde ≈ la mitad de la etapa fetal.</>,
         <>La <b>CMHem</b> reside en la MO; de ella salen las células madre <b>mieloides</b> (eritrocitos, plaquetas, monocitos, células dendríticas, granulocitos, mastocitos) y <b>linfoides</b> (linfocitos). La MO es además <b>órgano linfoide primario</b>: allí maduran y se seleccionan los linfocitos B en la mayoría de los mamíferos.</>,
         <>La CMHem es <b>escasa</b> y prolifera poco. Al dividirse, una hija sigue siendo CMHem (<b>autorrenovación</b>) y la otra se diferencia.</>,
         <>En las divisiones sucesivas la potencialidad <b>se restringe</b> hasta llegar a un único linaje. La primera diferenciación genera la CMP <b>linfoide</b> (→ células madre de linfocitos B y T) o la CMP <b>mieloide</b> (→ UFC).</>,
         <>Las <b>UFC</b> tienen una proliferación elevada, forman colonias de clones de una línea concreta (UFC-E → eritroide, UFC-Meg → megacariocítica) y en general son <b>uni o bipotentes</b>.</>,
+        <>Tres poblaciones en la MO (apuntes del curso): <b>troncales</b> 0,01–0,1 % (CD34⁺ CD90⁺ CD117⁺ CD133⁺, CD38⁻; quiescentes y autorrenovables), <b>progenitoras</b> ≈ 0,5 % (CD34⁺ CD38⁺; comprometidas) y <b>precursoras</b> ≈ 90 % (reconocibles al microscopio; mieloides CD33⁺, eritroides CD71⁺). En humanos, las CD34⁺ son el 1–3 % de las células de la MO.</>,
       ]}
     >
       <Sec id="introduccion" />
@@ -111,12 +115,21 @@ export default function M01() {
         <OverviewBranches />
       </Diagram>
       <ul>
-        <li><b>¿Desde cuándo?</b> En la mayoría de los mamíferos domésticos, la MO es hematopoyética desde ≈ <b>la mitad de la etapa fetal</b> y durante el resto de la vida.</li>
+        <li>
+          <b>¿Desde cuándo?</b> En el <b>ser humano</b>, la hematopoyesis pasa del hígado fetal a la médula ósea hacia la <b>semana 16</b> de
+          gestación <Cite id="giancotti-2019" />; los apuntes del curso dicen «a partir del 5.º mes». Desde entonces la MO es hematopoyética
+          durante toda la vida (en el niño, en casi todos los huesos; en el adulto, sobre todo en el esqueleto axial: <Link to="/m/hematopoyesis-posnatal">módulo 4</Link>).
+        </li>
         <li><b>¿Por qué allí?</b> Porque la MO es el <b>sitio de residencia</b> de las <T id="cmhem">CMHem</T> (el PDF escribe «CmHem»; en esta guía usamos CMHem).</li>
         <li><b>Línea mieloide</b>: eritrocitos, plaquetas, monocitos, <T id="celula-dendritica">células dendríticas</T>, granulocitos y <T id="mastocito">mastocitos</T>.</li>
         <li><b>Línea linfoide</b>: los <T id="linfocito">linfocitos</T>.</li>
-        <li><b>Doble función de la MO</b>: además de hematopoyética, es un <T id="organo-linfoide-primario" /> porque allí <b>maduran y se seleccionan los linfocitos B</b> en la mayoría de los mamíferos (las excepciones, como rumiantes y aves, en el <Link to="/m/linfopoyesis">módulo 9</Link>).</li>
+        <li><b>Doble función de la MO</b>: además de hematopoyética, es un <T id="organo-linfoide-primario" /> porque allí <b>maduran y se seleccionan los linfocitos B</b>. En el ser humano los linfocitos B maduran en la médula ósea y los T, en el timo. <Cite id="openstax-18-2" /></li>
       </ul>
+      <Callout kind="veterinaria">
+        El capítulo original es de histología veterinaria: en la mayoría de los mamíferos domésticos la MO es hematopoyética desde ≈ <b>la mitad
+        de la etapa fetal</b> y durante el resto de la vida. Los linfocitos B maduran en la MO en la mayoría de los mamíferos, pero no en todos:
+        las excepciones (los rumiantes, que usan la placa de Peyer ileal, y las aves, con la bolsa de Fabricio) están en el <Link to="/m/linfopoyesis">módulo {displayNumOf(9)}</Link>.
+      </Callout>
       <Callout kind="concept" title="Órgano linfoide primario vs. secundario">
         <b>Primarios</b> (o centrales): donde los linfocitos se <b>generan, maduran y se seleccionan</b>: médula ósea, timo (linfocitos T) y, en las aves, la bolsa de Fabricio.
         <b> Secundarios</b> (o periféricos): donde los linfocitos ya maduros <b>encuentran antígenos</b> y proliferan: linfonodos, bazo, placas de Peyer y otros tejidos linfoides asociados a mucosas.
@@ -132,7 +145,10 @@ export default function M01() {
         las células hijas se mantiene como CMHem (capacidad de autorenovación) y la otra comienza a diferenciarse a uno de los distintos linajes de
         las células sanguíneas. Existen muy pocas CMHem en la médula ósea y su índice de proliferación es bajo.
       </PdfQuote>
-      <p>Las propiedades que definen a la <T id="cmhem" />:</p>
+      <p>
+        En los apuntes del curso (y en México en general) se llaman <b><T id="celula-troncal">células troncales</T></b> hematopoyéticas; en
+        inglés, <i>hematopoietic stem cells</i> (HSC). CMHem, célula troncal y HSC son la misma célula. Las propiedades que definen a la <T id="cmhem" />:
+      </p>
       <div className="grid-3">
         <div className="card"><h4>Es el origen de todo</h4><p><b>Todas</b> las células sanguíneas derivan de ella: es la raíz del árbol de linajes.</p></div>
         <div className="card"><h4>Se autorrenueva</h4><p>En cada mitosis, una hija sigue siendo CMHem y la otra empieza a diferenciarse.</p></div>
@@ -146,17 +162,24 @@ export default function M01() {
         </ul>
         <p style={{ marginTop: 8 }}>En esta guía: <b>CMHem</b> = la célula madre; «CMP linfoide / mieloide» = los progenitores de cada rama; <b>CMP o UFC-ML</b> solo cuando hablemos de la Fig. 4. Ante la duda en un examen, escribe el nombre completo.</p>
       </Callout>
-      <Callout kind="extra" title="Dato extra: ¿cuántas hay?">
+      <Callout kind="extra" title="Dato extra: ¿cuántas hay en el ser humano?">
         <p>
-          Las estimaciones clásicas hablan de <b>1 de cada 10 000–15 000</b> células de la médula, y de <b>≈ 1 de cada 100 000</b> si se cuentan solo las de
-          largo plazo <Cite id="nih-hsc" />; el orden de magnitud, 10⁻⁴–10⁻⁵, es el que conviene recordar. Casi todos los datos son de <b>ratón y humanos</b>.
+          <b>Humano.</b> El marcador de partida es el <T id="cd34">CD34</T>: se expresa en el <b>1–3 %</b> de las células de la médula ósea
+          humana <Cite id="darena-1996" />, y solo el <b>1–10 %</b> de esas CD34⁺ carece de CD38, la fracción que concentra a las células
+          troncales <Cite id="bhatia-1997" />. Eso da ≈ 0,01–0,3 % de las células de la MO, del mismo orden que el 0,01–0,1 % de los apuntes
+          del curso. Las células troncales <b>funcionales</b> son todavía menos: los modelos estiman entre <b>11 000 y 22 000</b> por
+          individuo, un número que parece conservarse entre especies de mamíferos <Cite id="dingli-2007" also={['catlin-2011']} />.
+        </p>
+        <p>
+          <b>Ratón y humano (estimaciones clásicas).</b> 1 de cada 10 000–15 000 células de la médula, y ≈ 1 de cada 100 000 si se cuentan solo
+          las de largo plazo <Cite id="nih-hsc" />; el orden de magnitud, 10⁻⁴–10⁻⁵, es el que conviene recordar.
         </p>
         <p>
           No se distinguen al microscopio: parecen leucocitos mononucleares corrientes <Cite id="nih-hsc" />. Se reconocen por dos vías: por su <b>función</b>, es decir,
-          por su capacidad de repoblar a largo plazo la médula de un animal irradiado (sección 1.6), y por las <b>proteínas de superficie</b> que se detectan con
-          anticuerpos (<T id="citometria-flujo">citometría de flujo</T>). Ojo con el marcador más citado, el <b>CD34</b>. En humanos marca a las células madre y a los progenitores, pero solo
-          una pequeña fracción de las CD34⁺ es célula madre verdadera <Cite id="stemcell-ensayos" />. En el ratón adulto, en cambio, las células madre más primitivas son
-          <b> CD34 bajas o negativas</b> <Cite id="osawa" />. Las equivalencias y los marcadores están en la sección 1.8.
+          por su capacidad de repoblar a largo plazo la médula de un receptor irradiado (sección «Cómo se demuestra…»), y por las <b>proteínas de superficie</b> que se detectan con
+          anticuerpos (<T id="citometria-flujo">citometría de flujo</T>). Ojo con el CD34: en humanos marca a las células troncales y a los progenitores, pero solo
+          una pequeña fracción de las CD34⁺ es troncal verdadera <Cite id="stemcell-ensayos" />. En el ratón adulto, en cambio, las células madre más primitivas son
+          <b> CD34 bajas o negativas</b> <Cite id="osawa" />. El inmunofenotipo completo está en la última sección y en el módulo <Link to="/m/regulacion-genetica">Regulación genética</Link>.
         </p>
       </Callout>
 
@@ -238,6 +261,14 @@ export default function M01() {
         Con rigor, solo la CMHem es pluripotente <i>dentro</i> del sistema hematopoyético; la UFC-GEMM y la CML son <b>multipotentes</b> (varios linajes de una sola rama). Además,
         en biología del desarrollo «pluripotente» se reserva para células capaces de formar cualquier tejido del embrión, y a la CMHem se la llama a veces «multipotente». Conoce las dos convenciones.
       </Callout>
+      <Callout kind="warning" title="Ojo: «una vez elegido el linaje, no hay vuelta atrás»">
+        Así lo resumen los apuntes del curso, y es la respuesta esperada en el examen: en condiciones normales, una célula comprometida no
+        vuelve a ser troncal ni cambia de linaje. Pero la irreversibilidad <b>se mantiene activamente</b> con factores de transcripción que reprimen
+        los programas alternativos. Si se elimina uno de esos «cerrojos» (Pax5 en las pro-B de ratón) o se fuerza la expresión de otro factor (C/EBPα en un
+        linfocito B), la célula cambia de destino <Cite id="boller-2014" also={['xie-2004']} />. El mecanismo, y por qué la decisión tiene «memoria», está en el
+        módulo <Link to="/m/regulacion-genetica">Regulación genética</Link>. Además, el modelo moderno describe la restricción como un proceso
+        gradual, no como saltos (<Link to="/m/hematopoyesis-posnatal">módulo 4</Link>).
+      </Callout>
 
       <Sec id="ufc" />
       <PdfQuote page={188}>
@@ -283,6 +314,39 @@ export default function M01() {
       <Callout kind="analogy">
         Un ensayo de colonias es un <b>test de caja negra</b>: no podemos «leer el código» de la célula (no se distingue al microscopio), así que la ejecutamos
         (la cultivamos) y observamos qué salidas produce. La potencialidad se infiere del conjunto de salidas observadas.
+      </Callout>
+
+      <Sec id="poblaciones" />
+      <p>
+        Los apuntes del curso dividen las células de la médula ósea en tres poblaciones. Es la misma jerarquía de las secciones anteriores
+        (célula troncal → UFC → precursores), vista ahora por su <b>abundancia</b> y por los <b>marcadores CD</b> con los que se identifican
+        en la citometría de flujo:
+      </p>
+      <Diagram title="Las tres poblaciones de la médula ósea" sub="Escala logarítmica: cada línea vertical multiplica por 10. La población más importante para la renovación es la más escasa." tag="Esquema">
+        <MarrowPopulations />
+      </Diagram>
+      <div className="table-wrap">
+        <table className="data">
+          <thead><tr><th>Población</th><th>Apuntes del curso</th><th>Literatura (humano)</th></tr></thead>
+          <tbody>
+            <tr><td><b>Troncales</b></td><td>0,01–0,1 %; CD34⁺ CD90⁺ CD117⁺ CD133⁺; quiescentes, autorrenovables</td><td>CD34⁺ CD38⁻ ≈ 1–10 % de las CD34⁺ <Cite id="bhatia-1997" />; HSC = Lin⁻ CD34⁺ CD38⁻ CD90⁺ CD45RA⁻ CD49f⁺ <Cite id="notta-2011" />; CD133 en las CD34 brillantes <Cite id="yin-1997" /></td></tr>
+            <tr><td><b>Progenitoras</b></td><td>≈ 0,5 %; CD34⁺ CD38⁺; no autorrenovables, ya tienen linaje</td><td>Todas las CD34⁺ (troncales + progenitoras) suman el 1–3 % de las células de la MO <Cite id="darena-1996" />; CMP, GMP y MEP son CD34⁺ CD38⁺ <Cite id="manz-2002" /></td></tr>
+            <tr><td><b>Precursoras</b></td><td>≈ 90 %; reconocibles al microscopio; mieloides ≈ 60 % (CD33⁺), eritroides ≈ 25 % (CD71⁺), linfoides ≈ 15 %; todas CD45⁺ salvo los eritroides maduros</td><td>Son la mayoría de las células nucleadas de la MO; la proporción mieloide : eritroide se estudia en el <Link to="/m/medula-osea">módulo 2</Link></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <Callout kind="warning" title="Ojo: cifras que varían según la fuente">
+        <p>
+          Los porcentajes de los apuntes son <b>órdenes de magnitud</b> y dependen de cómo se defina cada población. Si «troncal» significa
+          «CD34⁺ CD38⁻», la literatura da ≈ 0,01–0,3 % de la MO, compatible con el 0,01–0,1 % del curso; si significa «célula que repuebla a largo
+          plazo», son muchas menos (miles en todo el cuerpo). Para el examen, usa las cifras del curso y recuerda la idea: <b>muy pocas troncales,
+          algo más de progenitoras y casi todo precursoras</b>.
+        </p>
+        <p style={{ marginBottom: 0 }}>
+          Marcadores del curso, traducidos: <b>CD117</b> = c-Kit, el receptor del SCF; <b>CD133</b> = prominina-1; <b>CD33</b> = marcador mieloide;
+          <b> CD71</b> = receptor de la transferrina 1 (los eritroblastos captan hierro); <b>CD45</b> = antígeno leucocitario común, que los
+          eritroides pierden al madurar.
+        </p>
       </Callout>
 
       <Sec id="demostrar" />
@@ -344,7 +408,11 @@ export default function M01() {
         La repoblación a largo plazo con trasplante secundario es el <b>test de extremo a extremo</b> en producción: caro y lento, pero el único que demuestra la propiedad
         que define a una célula madre.
       </Callout>
-      <Callout kind="ampliacion" title="Correlación clínica veterinaria: el trasplante en perros">
+      <p>
+        En humanos, el trasplante de células troncales (de médula ósea, de sangre periférica «movilizada» o de cordón umbilical) es la terapia
+        regenerativa más extendida, y por eso importa tanto saber aislarlas. <Cite id="doulatov-2012" />
+      </p>
+      <Callout kind="veterinaria" title="En veterinaria: el trasplante autólogo en perros">
         El trasplante de células madre no es solo un experimento de laboratorio. En perros con linfoma de alto grado se practica el <b>trasplante autólogo</b>. Primero se
         «movilizan» las células madre de la médula a la sangre con G-CSF durante 5 días y se recogen por aféresis. Después de una terapia que destruye la médula
         (mieloablación), se reinfunden al propio perro: con ≥ 2 × 10⁶ células <b>CD34⁺</b> por kg se asegura que la médula se repueble. En una serie de 10 perros
@@ -378,23 +446,27 @@ export default function M01() {
       </p>
       <div className="table-wrap">
         <table className="data">
-          <thead><tr><th>Capítulo (español)</th><th>Inglés moderno</th><th>Ratón: marcadores</th><th>Humanos: marcadores</th></tr></thead>
+          <thead><tr><th>Capítulo (español)</th><th>Inglés moderno</th><th>Humanos: marcadores</th><th>Ratón: marcadores</th></tr></thead>
           <tbody>
-            <tr><td><b>CMHem</b> (de largo plazo)</td><td className="mono">LT-HSC</td><td className="mono small">Lin⁻ Sca-1⁺ c-Kit⁺ («LSK») CD34⁻ CD150⁺ CD48⁻</td><td className="mono small">Lin⁻ CD34⁺ CD38⁻ CD45RA⁻ CD90⁺ CD49f⁺</td></tr>
-            <tr><td>CMHem de corto plazo / «CMP o UFC-ML» de la Fig. 4</td><td className="mono">ST-HSC, MPP</td><td className="mono small">LSK CD150⁻ CD48⁻ (ST-HSC/MPP1); otros MPP, CD48⁺</td><td className="mono small">Lin⁻ CD34⁺ CD38⁻ CD45RA⁻; pierden CD90 y CD49f</td></tr>
-            <tr><td><b>UFC-GEMM</b> = PM</td><td className="mono">CFU-GEMM ≈ CMP</td><td className="mono small">Lin⁻ Sca-1⁻ c-Kit⁺ CD34⁺ CD16/32 bajo</td><td className="mono small">Lin⁻ CD34⁺ CD38⁺ CD123 bajo/+ CD45RA⁻</td></tr>
-            <tr><td><b>UFC-MegE</b></td><td className="mono">MEP</td><td className="mono small">Lin⁻ Sca-1⁻ c-Kit⁺ CD34⁻ CD16/32⁻</td><td className="mono small">Lin⁻ CD34⁺ CD38⁺ CD123⁻ CD45RA⁻</td></tr>
-            <tr><td><b>UFC-GM</b></td><td className="mono">CFU-GM ≈ GMP</td><td className="mono small">Lin⁻ Sca-1⁻ c-Kit⁺ CD34⁺ CD16/32 alto</td><td className="mono small">Lin⁻ CD34⁺ CD38⁺ CD123⁺ CD45RA⁺</td></tr>
-            <tr><td><b>CML</b> = PL = UFC-L</td><td className="mono">CLP</td><td className="mono small">Lin⁻ IL-7Rα⁺ Sca-1 bajo, c-Kit bajo</td><td className="muted small">Hay poblaciones análogas, con marcadores distintos y más discutidos</td></tr>
+            <tr><td><b>CMHem</b> (de largo plazo)</td><td className="mono">LT-HSC</td><td className="mono small">Lin⁻ CD34⁺ CD38⁻ CD45RA⁻ CD90⁺ CD49f⁺</td><td className="mono small">Lin⁻ Sca-1⁺ c-Kit⁺ («LSK») CD34⁻ CD150⁺ CD48⁻</td></tr>
+            <tr><td>CMHem de corto plazo / «CMP o UFC-ML» de la Fig. 4</td><td className="mono">ST-HSC, MPP</td><td className="mono small">Lin⁻ CD34⁺ CD38⁻ CD45RA⁻; pierden CD90 y CD49f</td><td className="mono small">LSK CD150⁻ CD48⁻ (ST-HSC/MPP1); otros MPP, CD48⁺</td></tr>
+            <tr><td><b>UFC-GEMM</b> = PM</td><td className="mono">CFU-GEMM ≈ CMP</td><td className="mono small">Lin⁻ CD34⁺ CD38⁺ CD123 bajo/+ CD45RA⁻</td><td className="mono small">Lin⁻ Sca-1⁻ c-Kit⁺ CD34⁺ CD16/32 bajo</td></tr>
+            <tr><td><b>UFC-MegE</b></td><td className="mono">MEP</td><td className="mono small">Lin⁻ CD34⁺ CD38⁺ CD123⁻ CD45RA⁻</td><td className="mono small">Lin⁻ Sca-1⁻ c-Kit⁺ CD34⁻ CD16/32⁻</td></tr>
+            <tr><td><b>UFC-GM</b></td><td className="mono">CFU-GM ≈ GMP</td><td className="mono small">Lin⁻ CD34⁺ CD38⁺ CD123⁺ CD45RA⁺</td><td className="mono small">Lin⁻ Sca-1⁻ c-Kit⁺ CD34⁺ CD16/32 alto</td></tr>
+            <tr><td><b>CML</b> = PL = UFC-L</td><td className="mono">CLP</td><td className="muted small">Hay poblaciones análogas, con marcadores distintos y más discutidos</td><td className="mono small">Lin⁻ IL-7Rα⁺ Sca-1 bajo, c-Kit bajo</td></tr>
             <tr><td>UFC-E, UFC-Meg, UFC-G, UFC-M</td><td className="mono">CFU-E (y BFU-E), CFU-Mk, CFU-G, CFU-M</td><td colSpan={2} className="small">Definiciones <b>funcionales</b> (tipo de colonia en metilcelulosa) <Cite id="stemcell-ensayos" /></td></tr>
           </tbody>
         </table>
       </div>
       <p className="small muted">
         Fuentes de los marcadores: LT-HSC, ST-HSC y MPP de ratón y humanos <Cite id="laurenti" also={['notta-2011', 'osawa']} />; CMP, GMP y MEP de ratón <Cite id="akashi-2000" /> y humanos <Cite id="manz-2002" />;
-        CLP de ratón <Cite id="kondo-1997" />. «Lin⁻» significa «sin marcadores de linaje maduro». Los paneles varían algo entre laboratorios y cepas, y la mayoría de estos anticuerpos
-        no reconocen las proteínas de perro, gato o caballo, así que estos fenotipos <b>no se pueden trasladar</b> directamente a las especies domésticas. En la clínica veterinaria se usa sobre todo el CD34 canino <Cite id="gareau-2021" />.
+        CLP de ratón <Cite id="kondo-1997" />. «Lin⁻» significa «sin marcadores de linaje maduro». Los paneles varían algo entre laboratorios y cepas. La citometría
+        de flujo y la comparación detallada humano–ratón (LSK, código SLAM) están en el módulo <Link to="/m/regulacion-genetica">Regulación genética</Link>.
       </p>
+      <Callout kind="veterinaria">
+        La mayoría de estos anticuerpos no reconocen las proteínas de perro, gato o caballo, así que estos fenotipos <b>no se pueden trasladar</b>
+        directamente a las especies domésticas. En la clínica veterinaria se usa sobre todo el CD34 canino <Cite id="gareau-2021" />.
+      </Callout>
       <Callout kind="warning" title="Ojo: CMP no es CMP">
         En el capítulo, <b>CMP</b> = «célula madre pluripotente» (la CMHem o el primer descendiente de la Fig. 4). En inglés, <b>CMP</b> = <i>common myeloid progenitor</i>, que
         equivale aproximadamente a la <b>UFC-GEMM</b>. Si lees un artículo en inglés, traduce siempre CMP por «UFC-GEMM» y nunca por «CMHem».

@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useState } from 'react'
 import { RotateCcw, Shuffle } from 'lucide-react'
 import { ALL_REVIEWS } from '../components/ui/Lesson'
-import { MODULES } from '../content/modules'
+import { MODULES, displayNum, displayNumOf } from '../content/modules'
 import type { Flashcard } from '../content/types'
 import { useStore } from '../lib/store'
 import { rng } from '../components/diagrams/CellGlyph'
@@ -66,7 +66,7 @@ export default function Review() {
         <button className={`btn sm ${mods.length === 0 ? 'on' : ''}`} onClick={() => setMods([])}>Todos</button>
         {MODULES.filter((m) => all.some((c) => c.module === m.num)).map((m) => (
           <button key={m.num} className={`btn sm ${mods.includes(m.num) ? 'on' : ''}`} title={m.title}
-            onClick={() => setMods((p) => (p.includes(m.num) ? p.filter((x) => x !== m.num) : [...p, m.num]))}>{m.num}</button>
+            onClick={() => setMods((p) => (p.includes(m.num) ? p.filter((x) => x !== m.num) : [...p, m.num]))}>{displayNum(m)}</button>
         ))}
       </div>
 
@@ -79,7 +79,7 @@ export default function Review() {
           <div className="flash-stage">
             <div className={`flash ${flip ? 'flipped' : ''}`} onClick={() => setFlip((f) => !f)}>
               <div className="flash-face">
-                <span className="f-label">Módulo {card.module} · caja {leitner[card.id] ?? 0} · {(idx % queue.length) + 1}/{queue.length}</span>
+                <span className="f-label">Módulo {displayNumOf(card.module)} · caja {leitner[card.id] ?? 0} · {(idx % queue.length) + 1}/{queue.length}</span>
                 <div className="flash-front-text">{card.front}</div>
                 <div className="muted small" style={{ marginTop: 18 }}>Clic o <kbd>Espacio</kbd> para girar</div>
               </div>

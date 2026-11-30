@@ -8,37 +8,72 @@ import { CellGlyph } from './CellGlyph'
    1 · Línea temporal: actividad hematopoyética de cada órgano (cualitativa)
    ═══════════════════════════════════════════════════════════════════════════ */
 
-type Species = 'rumiante' | 'raton'
+type Species = 'humano' | 'rumiante' | 'raton'
 const sig = (t: number, c: number, w: number) => 1 / (1 + Math.exp(-(t - c) / w))
 const bump = (t: number, c: number, w: number) => Math.exp(-(((t - c) / w) ** 2))
 
 // Parámetros por especie (t = fracción de la gestación; 1 = nacimiento).
+// Humano (≈ 38 semanas posconcepción, 40 de gestación): saco vitelino desde ≈ 2,5 sem (CS7, días 16–18,5);
+// CMHem en la AGM a las 4–5 sem (CS14–16); llegan al hígado ≈ 6 sem (CS17); hígado predominante entre las
+// sem 7 y 17; MO colonizada ≈ 11 sem, CMHem funcionales a las 12 y MO dominante después de la sem 20
+// (Calvanese y Mikkola, 2023; Popescu et al., 2019; Zheng et al., 2022). La forma exacta es cualitativa.
 // Ratón (≈ 19,5 días): saco vitelino desde ≈ E7,25 (t ≈ 0,37); CMHem en la AGM ≈ E10,5–11,5 (t ≈ 0,55);
 // hígado fetal desde ≈ E11; bazo y MO sembrados gradualmente al final de la gestación; el hígado sigue activo
 // al inicio de la vida posnatal y el bazo murino conserva hematopoyesis toda la vida (capítulo).
 // Rumiante (bovino ≈ 283 días): entre los días 32 y 60 ya hay CMHem en la aorta y hematopoyesis hepática
 // (t ≈ 0,11–0,21); el inicio exacto de la MO no se precisa: esa parte de la curva es cualitativa.
-const P: Record<Species, { saco: number; sacoEnd: number; agm: number; hig: number; higEnd: number; bazo: number; mo: number; moW: number }> = {
+const P: Record<'rumiante' | 'raton', { saco: number; sacoEnd: number; agm: number; hig: number; higEnd: number; bazo: number; mo: number; moW: number }> = {
   rumiante: { saco: 0.07, sacoEnd: 0.2, agm: 0.13, hig: 0.14, higEnd: 0.86, bazo: 0.3, mo: 0.55, moW: 0.06 },
   raton: { saco: 0.44, sacoEnd: 0.62, agm: 0.55, hig: 0.57, higEnd: 1.07, bazo: 0.8, mo: 0.97, moW: 0.035 },
 }
+const HW = 38 // semanas posconcepción hasta el nacimiento (humano)
 
 const ORGANS: { k: string; name: string; color: string; f: (t: number, s: Species) => number }[] = [
-  { k: 'saco', name: 'Saco vitelino', color: '#e6a03c', f: (t, s) => 0.55 * bump(t, P[s].saco, s === 'raton' ? 0.06 : 0.05) * (t < P[s].sacoEnd ? 1 : 0) },
-  { k: 'agm', name: 'AGM (+ alantoides, placenta)', color: '#d0568f', f: (t, s) => 0.3 * bump(t, P[s].agm, s === 'raton' ? 0.03 : 0.04) },
-  { k: 'higado', name: 'Hígado', color: '#8d5a3b', f: (t, s) => 1.0 * sig(t, P[s].hig, 0.025) * (1 - sig(t, P[s].higEnd, 0.035)) * (1 - (s === 'rumiante' ? 0.35 * sig(t, 0.65, 0.06) : 0.25 * sig(t, 0.97, 0.03))) },
-  { k: 'bazo', name: 'Bazo', color: '#7a63c9', f: (t, s) => (s === 'rumiante' ? 0.22 * sig(t, P[s].bazo, 0.03) * (1 - sig(t, 0.9, 0.03)) : 0.22 * sig(t, P[s].bazo, 0.025) * (1 - 0.45 * sig(t, 1.06, 0.03))) },
-  { k: 'mo', name: 'Médula ósea', color: '#c4283a', f: (t, s) => 1.0 * sig(t, P[s].mo, P[s].moW) },
+  { k: 'saco', name: 'Saco vitelino', color: '#e6a03c', f: (t, s) => s === 'humano'
+    ? 0.55 * sig(t, 2.5 / HW, 0.006) * bump(t, 4 / HW, 0.075)
+    : 0.55 * bump(t, P[s].saco, s === 'raton' ? 0.06 : 0.05) * (t < P[s].sacoEnd ? 1 : 0) },
+  { k: 'agm', name: 'AGM (+ placenta)', color: '#d0568f', f: (t, s) => s === 'humano'
+    ? 0.3 * bump(t, 4.6 / HW, 0.03)
+    : 0.3 * bump(t, P[s].agm, s === 'raton' ? 0.03 : 0.04) },
+  { k: 'higado', name: 'Hígado', color: '#8d5a3b', f: (t, s) => s === 'humano'
+    ? sig(t, 5.6 / HW, 0.02) * (1 - sig(t, 0.62, 0.075))
+    : 1.0 * sig(t, P[s].hig, 0.025) * (1 - sig(t, P[s].higEnd, 0.035)) * (1 - (s === 'rumiante' ? 0.35 * sig(t, 0.65, 0.06) : 0.25 * sig(t, 0.97, 0.03))) },
+  { k: 'bazo', name: 'Bazo', color: '#7a63c9', f: (t, s) => s === 'humano'
+    ? 0.12 * sig(t, 0.36, 0.03) * (1 - sig(t, 0.85, 0.05))
+    : s === 'rumiante' ? 0.22 * sig(t, P[s].bazo, 0.03) * (1 - sig(t, 0.9, 0.03)) : 0.22 * sig(t, P[s].bazo, 0.025) * (1 - 0.45 * sig(t, 1.06, 0.03)) },
+  { k: 'mo', name: 'Médula ósea', color: '#c4283a', f: (t, s) => s === 'humano'
+    ? sig(t, 0.45, 0.065) * sig(t, 10.5 / HW, 0.01)
+    : 1.0 * sig(t, P[s].mo, P[s].moW) },
 ]
 
+// Masa de MO activa fetal (g) por semana de edad fetal, ICRP 89
+const FETAL_MO_W = [8, 10, 15, 20, 25, 30, 35, 38]
+const FETAL_MO_G = [0.07, 0.3, 2.4, 6.9, 14, 24, 38, 50]
+function fetalMarrow(w: number) {
+  if (w < 8) return null
+  for (let i = 1; i < FETAL_MO_W.length; i++) if (w <= FETAL_MO_W[i]) {
+    const t = (w - FETAL_MO_W[i - 1]) / (FETAL_MO_W[i] - FETAL_MO_W[i - 1])
+    return FETAL_MO_G[i - 1] * Math.pow(FETAL_MO_G[i] / FETAL_MO_G[i - 1], t) // interpolación geométrica
+  }
+  return 50
+}
+function humanHb(w: number) {
+  if (w < 2.5) return '—'
+  if (w < 6) return 'embrionarias: Gower 1 (ζ₂ε₂), Gower 2 (α₂ε₂) y Portland (ζ₂γ₂)'
+  if (w < 10) return 'transición: embrionarias → HbF (α₂γ₂)'
+  if (w <= HW) return 'HbF (α₂γ₂), con algo de HbA que aumenta al final'
+  return 'HbF → HbA (α₂β₂): el cambio se completa hacia los 6 meses de vida'
+}
+
 export function PrenatalTimeline() {
-  const [sp, setSp] = useState<Species>('rumiante')
-  const [cur, setCur] = useState(0.45)
+  const [sp, setSp] = useState<Species>('humano')
+  const [fum, setFum] = useState(false)
+  const [cur, setCur] = useState(0.2)
   const W = 820, H = 340, pl = 50, pr = 20, pt = 64, pb = 46
   const T1 = 1.3
   const x = (t: number) => pl + (t / T1) * (W - pl - pr)
   const y = (v: number) => pt + (1 - v / 1.1) * (H - pt - pb)
-  const N = 160
+  const N = 200
   const ts = Array.from({ length: N + 1 }, (_, i) => (i / N) * T1)
   const area = (f: (t: number) => number) => `M${x(0)} ${y(0)} ` + ts.map((t) => `L${x(t).toFixed(1)} ${y(f(t)).toFixed(1)}`).join(' ') + ` L${x(T1)} ${y(0)} Z`
   const line = (f: (t: number) => number) => ts.map((t, i) => `${i ? 'L' : 'M'}${x(t).toFixed(1)} ${y(f(t)).toFixed(1)}`).join(' ')
@@ -46,8 +81,16 @@ export function PrenatalTimeline() {
   const total = vals.reduce((s, o) => s + o.v, 0) || 1
   const main = [...vals].sort((a, b) => b.v - a.v)[0]
   const early = vals[0].v + vals[1].v
-  const phase = cur < P[sp].saco - 0.08 ? 'Antes de la hematopoyesis' : main.k === 'saco' ? 'Fase vitelina' : main.k === 'agm' ? 'Transición vitelina → intraembrionaria' : main.k === 'mo' ? 'Fase medular' : early > 0.15 ? 'Transición vitelina → hepática' : 'Fase hepática (hepatoesplénica)'
-  const phases = sp === 'rumiante'
+  const start = sp === 'humano' ? 2.5 / HW : P[sp].saco - 0.08
+  const none = cur < start || vals.reduce((s, o) => s + o.v, 0) < 0.02
+  const phase = none ? 'Antes de la hematopoyesis' : main.k === 'saco' ? 'Fase vitelina' : main.k === 'agm' ? 'Transición vitelina → intraembrionaria' : main.k === 'mo' ? 'Fase medular' : early > 0.15 ? 'Transición vitelina → hepática' : 'Fase hepática (hepatoesplénica)'
+  const phases = sp === 'humano'
+    ? [
+        { n: 'Vitelina', a: 2.5 / HW, b: 8 / HW, c: '#e6a03c' },
+        { n: 'Hepática (hepatoesplénica)', a: 5 / HW, b: 0.95, c: '#8d5a3b' },
+        { n: 'Medular', a: 11 / HW, b: T1, c: '#c4283a' },
+      ]
+    : sp === 'rumiante'
     ? [
         { n: 'Vitelina', a: 0.02, b: 0.18, c: '#e6a03c' },
         { n: 'Hepática (hepatoesplénica)', a: 0.13, b: 0.9, c: '#8d5a3b' },
@@ -58,19 +101,30 @@ export function PrenatalTimeline() {
         { n: 'Hepática (hepatoesplénica)', a: 0.55, b: 1.1, c: '#8d5a3b' },
         { n: 'Medular', a: 0.9, b: T1, c: '#c4283a' },
       ]
-  // marcas de días (ratón: días embrionarios; bovino: días de gestación de ≈ 283)
-  const ticks = sp === 'raton'
+  // marcas: humano en semanas posconcepción (o de gestación = +2); ratón en días embrionarios; bovino en días
+  const off = fum ? 2 : 0
+  const ticks = sp === 'humano'
+    ? [3, 6, 11, 20, 30].map((w) => ({ t: w / HW, l: `${w + off} sem` }))
+    : sp === 'raton'
     ? [{ t: 7.5 / 19.5, l: 'E7,5' }, { t: 10.5 / 19.5, l: 'E10,5' }, { t: 14.5 / 19.5, l: 'E14,5' }, { t: 17.5 / 19.5, l: 'E17,5' }]
     : [{ t: 32 / 283, l: 'd 32' }, { t: 60 / 283, l: 'd 60' }, { t: 140 / 283, l: 'd 140' }, { t: 210 / 283, l: 'd 210' }]
+  const wk = cur * HW
+  const mass = fetalMarrow(wk)
+  const curLabel = sp === 'humano'
+    ? (cur <= 1 ? `${(wk + off).toFixed(1).replace('.', ',')} sem ${fum ? 'de gestación' : 'posconcepción'}` : `${Math.max(0, Math.round(((cur - 1) * HW) / 4.35))} meses de vida`)
+    : (cur <= 1 ? `${Math.round(cur * 100)} % gestación` : 'posnatal')
 
   return (
     <div>
       <div className="btn-row" style={{ marginBottom: 8 }}>
         <div className="seg">
-          <button className={sp === 'rumiante' ? 'on' : ''} onClick={() => setSp('rumiante')}>Rumiante (cría precoz)</button>
+          <button className={sp === 'humano' ? 'on' : ''} onClick={() => setSp('humano')}>Humano</button>
           <button className={sp === 'raton' ? 'on' : ''} onClick={() => setSp('raton')}>Ratón (cría menos desarrollada)</button>
+          <button className={sp === 'rumiante' ? 'on' : ''} onClick={() => setSp('rumiante')}>Rumiante (cría precoz)</button>
         </div>
-        <span className="chip">Curvas cualitativas: muestran el orden y el solapamiento, no valores medidos. Las marcas de días son orientativas.</span>
+        {sp === 'humano' && (
+          <label className="check"><input type="checkbox" checked={fum} onChange={(e) => setFum(e.target.checked)} /> Contar en semanas de gestación (desde la última menstruación: +2)</label>
+        )}
       </div>
       <svg viewBox={`0 0 ${W} ${H}`} style={{ width: '100%' }} onMouseMove={(e) => {
         const r = (e.currentTarget as SVGSVGElement).getBoundingClientRect()
@@ -88,7 +142,7 @@ export function PrenatalTimeline() {
         {/* ejes */}
         <line x1={pl} x2={W - pr} y1={y(0)} y2={y(0)} stroke="var(--border-strong)" />
         <line x1={x(1)} x2={x(1)} y1={pt - 6} y2={y(0)} stroke="var(--text-2)" strokeDasharray="5 4" />
-        <text x={x(1)} y={H - 10} textAnchor="middle" fontSize={11.5} fontWeight={700} className="svg-text">Nacimiento</text>
+        <text x={x(1)} y={H - 10} textAnchor="middle" fontSize={11.5} fontWeight={700} className="svg-text">Nacimiento{sp === 'humano' ? ` (${HW + off} sem)` : ''}</text>
         <text x={x(1.17)} y={H - 10} textAnchor="middle" fontSize={11} className="svg-muted">vida posnatal →</text>
         {ticks.map((k) => (
           <g key={k.l}>
@@ -96,7 +150,7 @@ export function PrenatalTimeline() {
             <text x={x(k.t)} y={H - 26} textAnchor="middle" fontSize={10.5} className="svg-muted">{k.l}</text>
           </g>
         ))}
-        <text x={x(0.5)} y={H - 10} textAnchor="middle" fontSize={11} className="svg-muted">mitad de la gestación</text>
+        {sp !== 'humano' && <text x={x(0.5)} y={H - 10} textAnchor="middle" fontSize={11} className="svg-muted">mitad de la gestación</text>}
         <text x={14} y={y(0.55)} fontSize={10.5} className="svg-muted" transform={`rotate(-90 14 ${y(0.55)})`} textAnchor="middle">actividad relativa</text>
         {ORGANS.map((o) => <path key={'a' + o.k} d={area((t) => o.f(t, sp))} fill={o.color} opacity={0.18} />)}
         {ORGANS.map((o) => <path key={'l' + o.k} d={line((t) => o.f(t, sp))} fill="none" stroke={o.color} strokeWidth={2.6} />)}
@@ -104,19 +158,25 @@ export function PrenatalTimeline() {
         <line x1={x(cur)} x2={x(cur)} y1={pt - 4} y2={y(0)} stroke="var(--text)" strokeWidth={1.2} />
         {vals.map((o) => o.v > 0.02 && <circle key={'c' + o.k} cx={x(cur)} cy={y(o.v)} r={4.5} fill={o.color} stroke="#fff" strokeWidth={1.5} />)}
       </svg>
-      <div className="range-row" style={{ gridTemplateColumns: '120px 1fr 110px' }}>
+      <div className="range-row" style={{ gridTemplateColumns: '120px 1fr 190px' }}>
         <span>Momento</span>
-        <input type="range" min={0} max={T1} step={0.005} value={cur} onChange={(e) => setCur(+e.target.value)} />
-        <output>{cur <= 1 ? `${Math.round(cur * 100)} % gestación` : 'posnatal'}</output>
+        <input type="range" min={0} max={T1} step={0.0025} value={cur} onChange={(e) => setCur(+e.target.value)} />
+        <output>{curLabel}</output>
       </div>
       <div className="grid-2" style={{ marginTop: 8 }}>
         <div className="card">
           <h4>{phase}</h4>
-          <p>Órgano principal en este momento: <b style={{ color: main.color }}>{main.name}</b>.</p>
+          <p>Órgano principal en este momento: <b style={{ color: main.color }}>{none ? '—' : main.name}</b>.</p>
+          {sp === 'humano' && (
+            <>
+              <p className="small" style={{ marginTop: 4 }}><b>Hemoglobinas</b>: {humanHb(wk)}.</p>
+              {cur <= 1 && <p className="small"><b>Masa de MO activa</b> (referencia ICRP): {mass === null ? 'todavía no hay MO (antes de la semana 8)' : `≈ ${mass < 1 ? mass.toFixed(2).replace('.', ',') : Math.round(mass)} g`}.</p>}
+            </>
+          )}
         </div>
         <div className="card">
           {vals.map((o) => (
-            <div key={o.k} style={{ display: 'grid', gridTemplateColumns: '170px 1fr 44px', gap: 8, alignItems: 'center', fontSize: '.82rem' }}>
+            <div key={o.k} style={{ display: 'grid', gridTemplateColumns: '150px 1fr 44px', gap: 8, alignItems: 'center', fontSize: '.82rem' }}>
               <span><span className="swatch" style={{ background: o.color, marginRight: 6 }} />{o.name}</span>
               <div style={{ background: 'var(--bg-sunken)', height: 8, borderRadius: 4 }}><div style={{ width: `${(o.v / total) * 100}%`, height: 8, borderRadius: 4, background: o.color }} /></div>
               <span className="mono" style={{ textAlign: 'right' }}>{Math.round((o.v / total) * 100)}%</span>
@@ -125,6 +185,11 @@ export function PrenatalTimeline() {
           <p className="small muted" style={{ marginTop: 6 }}>% = proporción del total en ese momento.</p>
         </div>
       </div>
+      <p className="small muted" style={{ marginTop: 6 }}>
+        {sp === 'humano'
+          ? <>Curvas cualitativas construidas con las fechas humanas del texto (semanas posconcepción; súmale 2 para semanas de gestación). Muestran el orden y el solapamiento, no valores medidos. El timo no aparece porque no produce sangre: recibe precursores linfoides T.</>
+          : <>Curvas cualitativas: muestran el orden y el solapamiento, no valores medidos. Las marcas de días son orientativas.</>}
+      </p>
     </div>
   )
 }

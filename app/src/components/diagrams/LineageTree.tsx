@@ -6,7 +6,7 @@ import { Link } from 'react-router-dom'
 import { CELLS, LINEAGE_COLOR, LINEAGE_NAME } from '../../content/cells'
 import { cytokine as getCytokine, cytokinesOn } from '../../content/cytokines'
 import { LEAVES, LINEAGE_NODES, NODE, ancestors, descendants, reachableLeaves, type LNode } from '../../content/lineage'
-import { moduleByNum } from '../../content/modules'
+import { displayNum, moduleByNum } from '../../content/modules'
 import { CellGlyph } from './CellGlyph'
 import { T } from '../ui/Term'
 
@@ -219,7 +219,7 @@ function NodePanel({ id, onPick }: { id: string | null; onPick: (id: string | nu
         <dt>Vector de destinos</dt>
         <dd><BitVector set={new Set(leaves)} /></dd>
       </dl>
-      {mod && <p style={{ margin: '12px 0 0' }}><Link to={`/m/${mod.slug}`}>Ir al módulo {mod.num}: {mod.short} →</Link></p>}
+      {mod && <p style={{ margin: '12px 0 0' }}><Link to={`/m/${mod.slug}`}>Ir al módulo {displayNum(mod)}: {mod.short} →</Link></p>}
     </div>
   )
 }

@@ -55,16 +55,16 @@ const LANES: Lane[] = [
   { lin: 'ery', cell: 'eritrocito', name: 'Eritrocito', steps: [
     { col: 0, label: 'Eritropoyesis; reserva de reticulocitos' },
     { col: 2, label: 'Reticulocito → eritrocito', time: 'madura en 24–48 h', pdf: true },
-    { col: 3, label: 'Retirado por macrófagos (bazo)', time: 'vive ~110–120 d (perro)' },
+    { col: 3, label: 'Retirado por macrófagos (bazo, hígado, MO)', time: 'vive ~120 d (humano; perro 110–120)' },
   ] },
   { lin: 'gran', cell: 'neutrofilo', name: 'Granulocitos', steps: [
     { col: 0, label: 'Granulopoyesis; reserva medular' },
-    { col: 2, label: 'Reservas marginal + circulante', time: '12–24 h', pdf: true },
+    { col: 2, label: 'Reservas marginal + circulante (humano: t½ ≈ 7–19 h)', time: '12–24 h', pdf: true },
     { col: 3, label: 'Tejido conectivo: función', time: 'horas a 2 semanas', pdf: true },
   ] },
   { lin: 'mono', cell: 'monocito', name: 'Monocito', steps: [
     { col: 0, label: 'Monocitopoyesis' },
-    { col: 2, label: 'Monocito circulante', time: '~24–36 h' },
+    { col: 2, label: 'Monocito circulante', time: '~1 d (humano, clásicos; perro 24–36 h)' },
     { col: 3, label: 'Macrófago (¡prolifera!)', pdf: true },
   ] },
   { lin: 'lymph', cell: 'linfocito-t', name: 'Linfocito T', steps: [
@@ -74,8 +74,8 @@ const LANES: Lane[] = [
     { col: 3, label: 'Órganos linfoides secundarios' },
   ] },
   { lin: 'lymph', cell: 'linfocito-b', name: 'Linfocito B', steps: [
-    { col: 0, label: 'CMLB: madura en la MO (mayoría de mamíferos)', pdf: true },
-    { col: 1, label: 'Placas de Peyer (rumiantes, cerdos) · bolsa de Fabricio (aves)', pdf: true },
+    { col: 0, label: 'CMLB: madura en la MO (humano y mayoría de mamíferos)', pdf: true },
+    { col: 1, label: 'Solo en veterinaria: placas de Peyer (rumiantes, cerdos) · bolsa de Fabricio (aves)', pdf: true },
     { col: 2, label: 'Circula' },
     { col: 3, label: 'Tejidos → célula plasmática (anticuerpos)', pdf: true },
   ] },
@@ -86,7 +86,8 @@ const LANES: Lane[] = [
   ] },
   { lin: 'meg', cell: 'plaqueta', name: 'Plaquetas', steps: [
     { col: 0, label: 'Megacariocito junto al sinusoide → proplaquetas', pdf: true },
-    { col: 2, label: 'Preplaquetas → plaquetas', time: 'viven ~5–7 d (perro)' },
+    { col: 2, label: 'Preplaquetas → plaquetas', time: 'viven 7–10 d (humano; perro 5–7)' },
+    { col: 3, label: '~1/3 retenida en el bazo; retiradas por macrófagos' },
   ] },
 ]
 
@@ -118,7 +119,7 @@ export function LifeLanes() {
                       <div style={{ flex: 1, background: 'var(--bg-elev)', border: `1.5px solid ${e.s.pdf ? LINEAGE_COLOR[ln.lin] : 'var(--border)'}`, borderRadius: 8, padding: '6px 9px', lineHeight: 1.35 }}>
                         {e.i > 0 && <span style={{ color: 'var(--text-3)', marginRight: 4 }}>→</span>}
                         {e.s.label}
-                        {e.s.time && <div style={{ fontFamily: 'var(--font-mono)', fontSize: '.76rem', marginTop: 3, color: e.s.pdf ? 'var(--accent)' : 'var(--text-3)', fontWeight: 650 }}>⏱ {e.s.time}{e.s.pdf ? ' (PDF)' : ' (orientativo)'}</div>}
+                        {e.s.time && <div style={{ fontFamily: 'var(--font-mono)', fontSize: '.76rem', marginTop: 3, color: e.s.pdf ? 'var(--accent)' : 'var(--text-3)', fontWeight: 650 }}>⏱ {e.s.time}{e.s.pdf ? ' (PDF)' : ''}</div>}
                       </div>
                     ) : passThrough ? (
                       <div style={{ flex: 1, alignSelf: 'center', borderTop: '2px dashed var(--border-strong)' }} />
@@ -131,7 +132,7 @@ export function LifeLanes() {
         })}
       </div>
       <p className="small muted" style={{ margin: '10px 0 0' }}>
-        Borde de color = dato del PDF; borde gris = contexto añadido. Línea discontinua = la célula «se salta» esa etapa. Pasa el cursor por una fila para resaltarla.
+        Borde de color = dato del PDF; borde gris = contexto añadido. Tiempos añadidos: humanos, con el valor canino al lado. Línea discontinua = la célula «se salta» esa etapa. Pasa el cursor por una fila para resaltarla.
       </p>
     </div>
   )

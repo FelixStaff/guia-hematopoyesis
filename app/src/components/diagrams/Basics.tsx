@@ -5,77 +5,93 @@
 import { useEffect, useState, type ReactNode } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { Pause, Play } from 'lucide-react'
-import { MODULES } from '../../content/modules'
+import { MODULES, displayNum, displayNumOf } from '../../content/modules'
 import { CELLS, LINEAGE_COLOR } from '../../content/cells'
 import { CellGlyph, CellIcon } from './CellGlyph'
 
 /* ───────────────────────── Mapa conceptual del capítulo ───────────────────────── */
 
+// Posiciones indexadas por `num` (interno y estable). Columnas: fundamentos → órgano → desarrollo y regulación →
+// linajes (morfología del capítulo) → módulos de Medicina que profundizan cada linaje → medida y síntesis.
 const MAP_POS: Record<number, [number, number]> = {
-  0: [95, 70], 1: [95, 200], 2: [290, 70], 3: [290, 200], 4: [480, 135], 5: [480, 300],
-  6: [670, 40], 7: [670, 112], 8: [670, 184], 9: [670, 256], 10: [670, 328], 11: [835, 184],
+  0: [100, 80], 1: [100, 230],
+  2: [295, 80], 3: [295, 230],
+  4: [490, 120], 5: [490, 260], 12: [490, 400],
+  6: [685, 55], 7: [685, 200], 8: [685, 272], 9: [685, 344], 10: [685, 470],
+  13: [880, 40], 14: [880, 108], 15: [880, 176], 19: [880, 330], 17: [880, 445], 18: [880, 513],
+  16: [1070, 176], 11: [1070, 330],
 }
 const MAP_LABEL: Record<number, string> = {
-  0: 'Kit de supervivencia', 1: 'Células madre y UFC', 2: 'Médula ósea', 3: 'H. prenatal', 4: 'H. posnatal y linajes', 5: 'Regulación',
-  6: 'Eritropoyesis', 7: 'Granulopoyesis', 8: 'Monocitopoyesis', 9: 'Linfopoyesis', 10: 'Trombopoyesis', 11: 'Síntesis',
+  0: 'Kit de supervivencia', 1: 'Células madre y UFC', 2: 'Médula ósea', 3: 'H. prenatal', 4: 'H. posnatal y linajes', 5: 'Citocinas',
+  12: 'Regulación genética', 6: 'Eritropoyesis', 7: 'Granulopoyesis', 8: 'Monocitopoyesis', 9: 'Linfopoyesis', 10: 'Trombopoyesis',
+  13: 'Hemoglobina', 14: 'Hierro, B12 y folato', 15: 'Fisiol. eritrocito', 16: 'Hemograma (BH)', 17: 'Hemostasia',
+  18: 'Grupos sanguíneos', 19: 'Sistema inmunitario', 11: 'Síntesis',
 }
 const GROUP_COLOR: Record<string, string> = {
-  Fundamentos: 'var(--l-stem)', 'El órgano': 'var(--l-mono)', Desarrollo: 'var(--l-lymph)', Linajes: 'var(--l-ery)', Cierre: 'var(--l-meg)',
+  Fundamentos: 'var(--l-stem)', 'El órgano': 'var(--l-mono)', Desarrollo: 'var(--l-lymph)', 'El eritrocito': 'var(--l-ery)',
+  'Leucocitos y plaquetas': 'var(--l-gran)', 'Hemostasia y transfusión': 'var(--l-meg)', Cierre: 'var(--text-2)',
 }
 const MAP_EDGES: [number, number, string?][] = [
-  [0, 1], [1, 2], [1, 3], [2, 4], [3, 4], [4, 6], [4, 7], [4, 8], [4, 9], [4, 10],
-  [5, 6, 'reg'], [5, 7, 'reg'], [5, 8, 'reg'], [5, 9, 'reg'], [5, 10, 'reg'], [4, 5],
-  [6, 11], [7, 11], [8, 11], [9, 11], [10, 11],
+  [0, 1], [1, 2], [1, 3], [2, 4], [3, 4], [4, 5], [5, 12], [4, 6], [4, 7], [4, 8], [4, 9], [4, 10],
+  [5, 6, 'reg'], [5, 7, 'reg'], [5, 8, 'reg'], [5, 9, 'reg'], [5, 10, 'reg'],
+  [6, 13], [6, 14], [6, 15], [7, 19], [8, 19], [9, 19], [10, 17], [15, 18],
+  [15, 16], [7, 16], [10, 16], [16, 11], [13, 11], [14, 11], [19, 11], [17, 11], [18, 11],
 ]
 
 export function ChapterMap() {
   const nav = useNavigate()
   const [hover, setHover] = useState<number | null>(null)
-  const W = 900, H = 380, bw = 170, bh = 52
+  const W = 1165, H = 590, bw = 178, bh = 54
   const edgeOn = (a: number, b: number) => hover === null || hover === a || hover === b
   return (
     <div>
-      <svg viewBox={`0 0 ${W} ${H}`} style={{ width: '100%' }} role="img" aria-label="Mapa del capítulo">
+      <svg viewBox={`0 0 ${W} ${H}`} style={{ width: '100%' }} role="img" aria-label="Mapa de la guía">
         <defs>
           <marker id="cm-arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
             <path d="M0 0L10 5L0 10z" fill="var(--text-3)" />
           </marker>
         </defs>
+        {[['Fundamentos', 100], ['Órgano y desarrollo', 295], ['Desarrollo y regulación', 490], ['Linajes (capítulo)', 685], ['Medicina: profundización', 880], ['Medida y repaso', 1070]].map(([t, x]) => (
+          <text key={t as string} x={x as number} y={H - 8} textAnchor="middle" fontSize={14} className="svg-muted">{t}</text>
+        ))}
         {MAP_EDGES.map(([a, b, kind], k) => {
           const [x1, y1] = MAP_POS[a]
           const [x2, y2] = MAP_POS[b]
           const vertical = Math.abs(x1 - x2) < 10
           const sx = vertical ? x1 : x1 + bw / 2
           const sy = vertical ? y1 + (y2 > y1 ? bh / 2 : -bh / 2) : y1
-          const ex = vertical ? x2 : x2 - (b === 11 ? 120 / 2 : bw / 2)
+          const ex = vertical ? x2 : x2 - bw / 2
           const ey = vertical ? y2 - (y2 > y1 ? bh / 2 : -bh / 2) : y2
           const mx = (sx + ex) / 2
           const d = vertical ? `M${sx} ${sy} L${ex} ${ey}` : `M${sx} ${sy} C${mx} ${sy}, ${mx} ${ey}, ${ex} ${ey}`
           return (
             <path key={k} d={d} fill="none" stroke={kind === 'reg' ? 'var(--ok)' : 'var(--text-3)'}
-              strokeWidth={edgeOn(a, b) ? 1.8 : 1} strokeDasharray={kind === 'reg' ? '5 4' : undefined}
-              opacity={edgeOn(a, b) ? 0.9 : 0.18} markerEnd="url(#cm-arr)" />
+              strokeWidth={edgeOn(a, b) ? 1.6 : 1} strokeDasharray={kind === 'reg' ? '5 4' : undefined}
+              opacity={hover === null ? 0.55 : edgeOn(a, b) ? 0.95 : 0.12} markerEnd="url(#cm-arr)" />
           )
         })}
         {MODULES.map((m) => {
+          if (!MAP_POS[m.num]) return null
           const [x, y] = MAP_POS[m.num]
-          const w = m.num === 11 ? 120 : bw
-          const on = hover === null || hover === m.num
+          const w = bw
+          const on = hover === null || hover === m.num || MAP_EDGES.some(([a, b]) => (a === hover && b === m.num) || (b === hover && a === m.num))
+          const col = GROUP_COLOR[m.group] ?? 'var(--text-3)'
           return (
-            <g key={m.num} style={{ cursor: 'pointer' }} opacity={on ? 1 : 0.55}
+            <g key={m.num} style={{ cursor: 'pointer' }} opacity={on ? 1 : 0.45}
               onMouseEnter={() => setHover(m.num)} onMouseLeave={() => setHover(null)} onClick={() => nav(`/m/${m.slug}`)}>
-              <rect x={x - w / 2} y={y - bh / 2} width={w} height={bh} rx={10} fill="var(--bg-elev)" stroke={GROUP_COLOR[m.group]} strokeWidth={hover === m.num ? 3 : 1.8} />
-              <rect x={x - w / 2} y={y - bh / 2} width={6} height={bh} rx={3} fill={GROUP_COLOR[m.group]} />
-              <text x={x - w / 2 + 14} y={y - 5} fontSize={12} fontWeight={700} fill={GROUP_COLOR[m.group]} fontFamily="var(--font-mono)">M{m.num}</text>
-              <text x={x - w / 2 + 14} y={y + 14} fontSize={14.5} className="svg-text" fontWeight={600}>{MAP_LABEL[m.num]}</text>
+              <rect x={x - w / 2} y={y - bh / 2} width={w} height={bh} rx={10} fill="var(--bg-elev)" stroke={col} strokeWidth={hover === m.num ? 3 : 1.8} />
+              <rect x={x - w / 2} y={y - bh / 2} width={6} height={bh} rx={3} fill={col} />
+              <text x={x - w / 2 + 14} y={y - 7} fontSize={13} fontWeight={700} fill={col} fontFamily="var(--font-mono)">{String(displayNum(m)).padStart(2, '0')}</text>
+              <text x={x - w / 2 + 14} y={y + 15} fontSize={15.5} className="svg-text" fontWeight={600}>{MAP_LABEL[m.num] ?? m.short}</text>
             </g>
           )
         })}
-        <text x={480} y={350} textAnchor="middle" fontSize={12.5} fill="var(--ok)">- - - regula a todos los linajes</text>
+        <text x={490} y={462} textAnchor="middle" fontSize={14} fill="var(--ok)">- - - las citocinas regulan</text>
+        <text x={490} y={480} textAnchor="middle" fontSize={14} fill="var(--ok)">todos los linajes</text>
       </svg>
       <div className="legend-row" style={{ marginTop: 6 }}>
         {Object.entries(GROUP_COLOR).map(([g, c]) => <span key={g}><span className="swatch" style={{ background: c }} />{g}</span>)}
-        <span className="muted">· Pasa el ratón para ver conexiones; haz clic para abrir el módulo.</span>
+        <span className="muted">· El número es el del orden de lectura. Pasa el ratón para ver conexiones; haz clic para abrir el módulo.</span>
       </div>
     </div>
   )
@@ -84,9 +100,9 @@ export function ChapterMap() {
 /* ───────────────────────── Composición de la sangre (tubo centrifugado) ───────────────────────── */
 
 const TUBE_LAYERS = [
-  { id: 'plasma', name: 'Plasma (~45–60 %)', frac: 0.55, color: '#f3d98b', text: 'Parte líquida (≈ 55 % de la sangre en humanos): agua (91–92 %), proteínas (albúmina, globulinas, fibrinógeno), sales, glucosa, hormonas… y las citocinas que regulan la hematopoyesis.' },
+  { id: 'plasma', name: 'Plasma (~55 %)', frac: 0.55, color: '#f3d98b', text: 'Parte líquida (≈ 55 % de la sangre humana): agua (~92 %), proteínas (~7 %: albúmina, globulinas, fibrinógeno) y otros solutos (~1 %: sales, glucosa, urea, lípidos, hormonas, O₂ y CO₂… y las citocinas que regulan la hematopoyesis).' },
   { id: 'buffy', name: 'Capa leucoplaquetaria (< 1 %)', frac: 0.012, color: '#f4f1ee', text: 'Delgada capa blanquecina ("buffy coat") de leucocitos y plaquetas. Pocos en volumen, pero imprescindibles: defensa y hemostasia.' },
-  { id: 'rbc', name: 'Eritrocitos (~40–55 %)', frac: 0.438, color: '#b8263b', text: 'Los glóbulos rojos son los más pesados y sedimentan al fondo. Su fracción de volumen es el hematocrito (en el perro, ≈ 40–58 % según el laboratorio; es algo más alto en galgos y varía mucho entre especies).' },
+  { id: 'rbc', name: 'Eritrocitos (~45 %)', frac: 0.438, color: '#b8263b', text: 'Los glóbulos rojos son los más pesados y sedimentan al fondo. Su fracción de volumen es el hematocrito: en humanos, 42–52 % en el hombre y 37–47 % en la mujer. (En veterinaria varía mucho entre especies: en el perro, ≈ 40–58 % según el laboratorio, algo más en galgos.)' },
 ]
 
 export function BloodTube() {
@@ -134,12 +150,12 @@ export function BloodTube() {
 /* ───────────────────────── Galería de células maduras ───────────────────────── */
 
 const MATURE = [
-  { id: 'eritrocito', fam: 'Eritrocito', fn: 'Transporta O₂ (y parte del CO₂) unido a la hemoglobina. En mamíferos no tiene núcleo.', where: 'Vive ≈ 65–160 días según la especie (gato ≈ 70, perro ≈ 110–120, caballo ≈ 140–150, bovino ≈ 160), siempre dentro de los vasos.' },
-  { id: 'plaqueta', fam: 'Plaqueta', fn: 'Hemostasia: tapona lesiones de los vasos y participa en la coagulación. Es un fragmento de megacariocito, no una célula completa.', where: 'Vive unos pocos días (≈ 6 en el perro).' },
-  { id: 'neutrofilo', fam: 'Neutrófilo', fn: 'Granulocito más abundante. Fagocita y destruye bacterias: es la primera línea de defensa.', where: 'Solo ≈ 10–15 horas en la sangre; luego pasa a los tejidos.' },
+  { id: 'eritrocito', fam: 'Eritrocito', fn: 'Transporta O₂ (y parte del CO₂) unido a la hemoglobina. En mamíferos no tiene núcleo.', where: 'Humano: vive ≈ 120 días, siempre dentro de los vasos. (Otras especies: gato ≈ 70, perro ≈ 110–120, caballo ≈ 140–150, bovino ≈ 160.)' },
+  { id: 'plaqueta', fam: 'Plaqueta', fn: 'Hemostasia: tapona lesiones de los vasos y participa en la coagulación. Es un fragmento de megacariocito, no una célula completa.', where: 'Humano: vive 7–10 días; ~1/3 está en el bazo. (Perro ≈ 6 días.)' },
+  { id: 'neutrofilo', fam: 'Neutrófilo', fn: 'Granulocito más abundante. Fagocita y destruye bacterias: es la primera línea de defensa.', where: 'Horas en la sangre (humano: semivida ≈ 7–19 h; perro ≈ 10–15 h); luego pasa a los tejidos (1–2 días).' },
   { id: 'eosinofilo', fam: 'Eosinófilo', fn: 'Granulocito con gránulos que captan la eosina (rosa-naranja). Defensa contra parásitos y modulación de alergias.', where: 'Pasa a los tejidos (piel, intestino, pulmón).' },
   { id: 'basofilo', fam: 'Basófilo', fn: 'Granulocito con gránulos azul oscuro (histamina, heparina). Participa en la inflamación y la hipersensibilidad.', where: 'El menos abundante en sangre.' },
-  { id: 'monocito', fam: 'Monocito', fn: 'Agranulocito fagocítico. Sale a los tejidos y se transforma en macrófago.', where: 'Días en sangre; ya en el tejido, el macrófago puede persistir mucho más (semanas o más).' },
+  { id: 'monocito', fam: 'Monocito', fn: 'Agranulocito fagocítico. Sale a los tejidos y se transforma en macrófago.', where: 'Humano: ~1–3 días en sangre; ya en el tejido, el macrófago puede persistir mucho más (semanas o más).' },
   { id: 'linfocito', fam: 'Linfocito', fn: 'Inmunidad específica: B (produce anticuerpos), T (inmunidad celular) y NK (mata células infectadas o tumorales).', where: 'Recircula entre sangre, linfa y órganos linfoides.' },
 ] as const
 
@@ -168,9 +184,10 @@ export function MatureCellsGallery() {
 
 /* ───────────────────────── Escala (µm) ───────────────────────── */
 
+// Diámetros humanos típicos (punto medio de los rangos de cells.ts); promegacariocito, del PDF.
 const SCALE_SET = [
-  { id: 'plaqueta', um: 3 }, { id: 'eritrocito', um: 7 }, { id: 'linfocito', um: 8 }, { id: 'neutrofilo', um: 12 },
-  { id: 'monocito', um: 17 }, { id: 'proeritroblasto', um: 22 }, { id: 'promegacariocito', um: 45 }, { id: 'megacariocito', um: 150 },
+  { id: 'plaqueta', um: 2.5 }, { id: 'eritrocito', um: 7.8 }, { id: 'linfocito', um: 7.5 }, { id: 'neutrofilo', um: 11 },
+  { id: 'monocito', um: 16 }, { id: 'proeritroblasto', um: 16.5 }, { id: 'promegacariocito', um: 45 }, { id: 'megacariocito', um: 75 },
 ]
 
 export function ScaleRuler() {
@@ -201,7 +218,7 @@ export function ScaleRuler() {
             <g key={s.id}>
               <CellGlyph spec={c.spec} cx={x} cy={base - d / 2} r={d / 2} seed={i + 1} />
               <text x={x} y={base + 20} textAnchor="middle" fontSize={14} className="svg-text">{c.name.split(' (')[0].replace('Neutrófilo segmentado', 'Neutrófilo').replace('Linfocito pequeño', 'Linfocito')}</text>
-              <text x={x} y={base + 37} textAnchor="middle" fontSize={13} className="svg-muted" fontFamily="var(--font-mono)">{s.um} µm</text>
+              <text x={x} y={base + 37} textAnchor="middle" fontSize={13} className="svg-muted" fontFamily="var(--font-mono)">{String(s.um).replace('.', ',')} µm</text>
             </g>
           )
         })}
@@ -366,7 +383,7 @@ const PHASES = [
 const MODE_TEXT: Record<CycleMode, ReactNode> = {
   mitosis: <>Ciclo normal: <b>G1 → S → G2 → M</b> → dos células hijas. El contenido de ADN sube de 2n a 4n en S y vuelve a 2n en cada hija tras M. Así se dividen los precursores (p. ej., eritroblastos basófilos).</>,
   g0: <>Desde G1 la célula puede salir del ciclo a <b>G0</b>: un estado de reposo, viva y funcional pero sin prepararse para dividirse. <b>Muchas CMHem están en G0</b>, lo que protege su ADN y evita que se "agoten".</>,
-  endomitosis: <>En la <b>endomitosis</b> la célula replica el ADN (S) pero <b>no divide ni el núcleo ni la célula</b>: vuelve a G1 con el doble de ADN. Cada vuelta duplica la ploidía (2n → 4n → 8n → 16n…). Es lo que hace gigantes a los <b>megacariocitos</b> (módulo 10).</>,
+  endomitosis: <>En la <b>endomitosis</b> la célula replica el ADN (S) pero <b>no divide ni el núcleo ni la célula</b>: vuelve a G1 con el doble de ADN. Cada vuelta duplica la ploidía (2n → 4n → 8n → 16n…). Es lo que hace gigantes a los <b>megacariocitos</b> (módulo {displayNumOf(10)}).</>,
 }
 
 export function CellCycle() {

@@ -26,4 +26,15 @@ export const sources: Source[] = [
     note: 'Humanos: los monocitos clásicos salen primero de la MO (intervalo posmitótico 1,6 días) y circulan ≈ 1 día; intermedios ≈ 4 días y no clásicos ≈ 7 días; secuencia clásico → intermedio → no clásico' },
   { id: 'hussen2017', cite: 'Hussen y Schuberth (2017)', title: 'Heterogeneity of Bovine Peripheral Blood Monocytes. Front Immunol 8:1875', url: 'https://www.frontiersin.org/journals/immunology/articles/10.3389/fimmu.2017.01875/full', kind: 'artículo de revisión',
     note: 'Bovino: clásicos ≈ 89 % de los monocitos; intermedios y no clásicos ≈ 5–10 % cada uno; diferencias funcionales con los humanos' },
+  // ── Medicina humana ──
+  { id: 'ziegler2010', cite: 'Ziegler-Heitbrock et al. (2010)', title: 'Nomenclature of monocytes and dendritic cells in blood. Blood 116(16):e74–e80', url: 'https://pubmed.ncbi.nlm.nih.gov/20628149/', kind: 'artículo de revisión',
+    note: 'Nomenclatura aprobada por la IUIS: monocitos clásicos, intermedios y no clásicos; células dendríticas plasmacitoides y dos tipos mieloides' },
+  { id: 'sallusto1994', cite: 'Sallusto y Lanzavecchia (1994)', title: 'Efficient presentation of soluble antigen by cultured human dendritic cells is maintained by GM-CSF plus IL-4 and downregulated by TNF-α. J Exp Med 179(4):1109–1118', url: 'https://rupress.org/jem/article/179/4/1109/25035/Efficient-presentation-of-soluble-antigen-by', kind: 'artículo original',
+    note: 'Células dendríticas derivadas de células mononucleares de sangre humana con GM-CSF + IL-4: pierden CD14, expresan mucho MHC I y II y presentan antígenos con gran eficiencia' },
+  { id: 'murray2014', cite: 'Murray et al. (2014)', title: 'Macrophage activation and polarization: nomenclature and experimental guidelines. Immunity 41(1):14–20', url: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC4123412', kind: 'artículo de revisión',
+    note: 'M1/M2 como polos de un espectro; nomenclatura por el activador: M(IFN-γ), M(IL-4), M(LPS), M(IL-10)…; IFN-γ → STAT1 e IL-4 → STAT6; macrófagos derivados de monocitos humanos con CSF-1 como sistema de referencia' },
+  { id: 'sreejit2020', cite: 'Sreejit et al. (2020)', title: 'Origins and diversity of macrophages in health and disease. Clin Transl Immunology 9(12):e1222', url: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC7750014', kind: 'artículo de revisión',
+    note: 'Pruebas humanas: Langerhans normales con monocitopenia grave; Langerhans del receptor tras trasplantes de MO y del donante durante años en injertos de extremidad; macrófagos del donante en corazón, hígado y pulmón trasplantados' },
+  { id: 'summers2010', cite: 'Summers et al. (2010)', title: 'Neutrophil kinetics in health and disease. Trends Immunol 31(8):318–324', url: 'https://pmc.ncbi.nlm.nih.gov/articles/2930213/', kind: 'artículo de revisión',
+    note: 'Neutrófilos humanos: t½ en sangre ≈ 7 h (6–8 h)' },
 ]

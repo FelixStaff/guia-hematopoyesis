@@ -1,3 +1,4 @@
+import { displayNumOf } from '../../content/modules'
 import { Lesson, Sec, Diagram, Cite } from '../../components/ui/Lesson'
 import { T } from '../../components/ui/Term'
 import { Callout, PdfQuote } from '../../components/ui/Callout'
@@ -6,6 +7,8 @@ import { Tex } from '../../components/ui/Tex'
 import { StageExplorer } from '../../components/diagrams/StageExplorer'
 import { EndomitosisExplorer, MegaAnatomy, MitosisVsEndomitosis, PlateletFormation, ThromboOriginChain, ThromboScale } from '../../components/diagrams/Thrombo'
 import { TpoSink } from '../../components/diagrams/ThromboModern'
+import { PlateletAnatomy, PlateletFunction } from '../../components/diagrams/PlateletStructure'
+import { Link } from 'react-router-dom'
 import { MEGA } from '../../content/stages'
 
 export default function M10() {
@@ -18,13 +21,17 @@ export default function M10() {
         'Describir cada estadio (tamaño, núcleo, citoplasma, ubicación) y reconocerlo en un frotis de MO (Fig. 13).',
         'Explicar cómo el megacariocito libera plaquetas a través del endotelio sinusoidal.',
         'Ubicar la acción de la EPO y la TPO en la trombopoyesis.',
+        'Dar las cifras de la plaqueta humana (recuento, vida, tamaño, VPM, secuestro esplénico, producción diaria) y describir su estructura: gránulos α y densos, sistema canalicular abierto, sistema tubular denso, banda marginal y receptores GPIb-IX-V y GPIIb/IIIa.',
+        'Explicar la función básica de la plaqueta como una secuencia: adhesión → activación → agregación.',
       ]}
       summary={[
         <>Camino: <b>UFC-MegE (bipotente) → UFC-Meg → megacarioblasto → promegacariocito → megacariocito → proplaquetas → preplaquetas → plaquetas</b>. EPO y TPO actúan sobre la UFC-MegE; la TPO, además, sobre la maduración del megacariocito (Fig. 12).</>,
         <><b>Endomitosis</b>: replicación del ADN <b>sin división nuclear ni celular</b>. Cada ronda duplica la ploidía (2n → 4n → 8n …) y el tamaño celular, en lugar de producir más células.</>,
         <><b>Megacarioblasto</b> 15–25 µm, un núcleo arriñonado no lobulado, citoplasma basófilo → <b>promegacariocito</b> ~45 µm, 2–4 lóbulos unidos por puentes de cromatina, gránulos eosinofílicos → <b>megacariocito</b> 100–200 µm, núcleo multilobulado irregular sin nucléolos, citoplasma eosinofílico granular.</>,
-        <>Tendencia <b>opuesta</b> a la del resto de linajes: aquí la célula <b>crece</b> (de ~20 a ~150 µm) y su núcleo se hace más grande y lobulado; sí comparte la pérdida de basofilia (gránulos eosinofílicos).</>,
+        <>Tendencia <b>opuesta</b> a la del resto de linajes: aquí la célula <b>crece</b> (de ~20 a ~75 µm en humanos; ~150 µm con las cifras del PDF) y su núcleo se hace más grande y lobulado; sí comparte la pérdida de basofilia (gránulos eosinofílicos).</>,
         <>El megacariocito se ubica <b>junto al endotelio sinusoidal</b>; sus evaginaciones se proyectan entre las células endoteliales, se estrangulan en su base (<b>proplaquetas</b>) y se fragmentan dentro del sinusoide en <b>preplaquetas</b> y luego en <b>plaquetas</b>.</>,
+        <>Humano: la endomitosis es un fallo tardío de la citocinesis por una activación insuficiente de <b>RhoA/ROCK</b>; megacariocito de ~50–100 µm (el PDF veterinario da 100–200); cada uno libera ~1000–3000 plaquetas.</>,
+        <>Plaqueta humana: disco de <b>2–3 µm</b>, <b>150–400 × 10⁹/L</b>, vive <b>7–10 días</b>, <b>1/3 en el bazo</b>, se producen <b>~10¹¹ al día</b>; VPM 6–10 fL (curso). Gránulos <b>α</b> (50–80: fibrinógeno, vWF, PF4) y <b>densos</b> (3–8: ADP, serotonina, Ca²⁺); <b>SCA</b> (abierto al exterior) y <b>STD</b> (Ca²⁺, tromboxano); <b>GPIb-IX-V</b> (adhesión vía vWF) y <b>GPIIb/IIIa</b> (agregación vía fibrinógeno).</>,
       ]}
     >
       <p>
@@ -44,7 +51,7 @@ export default function M10() {
         <ThromboOriginChain />
       </Diagram>
       <ul>
-        <li><T id="ufc-mege" />: <b>bipotente</b>; de ella salen también los eritrocitos (módulo 6). Por eso eritrocitos y plaquetas son «linajes hermanos».</li>
+        <li><T id="ufc-mege" />: <b>bipotente</b>; de ella salen también los eritrocitos (módulo {displayNumOf(6)}). Por eso eritrocitos y plaquetas son «linajes hermanos».</li>
         <li><T id="ufc-meg" />: ya comprometida con el linaje megacariocítico.</li>
         <li><T id="megacarioblasto" /> → <T id="promegacariocito" /> → <T id="megacariocito" />: precursores reconocibles al microscopio.</li>
       </ul>
@@ -86,6 +93,11 @@ export default function M10() {
           dos células hijas). Por eso el ADN duplicado queda dentro de una sola célula, con un único núcleo grande y lobulado.{' '}
           <Cite id="machlus-2013" />
         </p>
+        <p style={{ marginBottom: 0 }}>
+          En megacariocitos <b>humanos</b> se vio por qué falla: el surco de división se forma pero <b>regresa</b>, porque al anillo contráctil le llegan
+          poca <b>RhoA</b> y poca actina; si se bloquea la vía <b>Rho/ROCK</b>, la ploidía aumenta todavía más <Cite id="lordier-2008" />. Es lo que los
+          apuntes del curso resumen como «colapso del surco por falla de la vía RhoA/ROCK».
+        </p>
         <p className="small muted" style={{ marginBottom: 0 }}>
           Corrección: una versión anterior de esta guía decía que la mitosis se «abortaba en la anafase tardía». La revisión consultada
           atribuye la endomitosis a un defecto tardío de la citocinesis.
@@ -95,9 +107,9 @@ export default function M10() {
       <Sec id="estadios" />
       <p>
         Recorre los estadios. Atención: aquí el eje de tamaños está en <b>escala logarítmica</b>, porque del megacarioblasto (~20 µm) al
-        megacariocito (hasta 200 µm) el diámetro se multiplica por ~10 y luego las plaquetas miden solo 2–4 µm.
+        megacariocito (50–100 µm en humanos; hasta 200 µm según el PDF) el diámetro se multiplica varias veces y luego las plaquetas miden solo 2–3 µm.
       </p>
-      <Diagram title="Morfómetro megacariocítico" sub="Tamaños del PDF salvo la plaqueta (orientativo). En el modo «A escala» el radio dibujado es logarítmico.">
+      <Diagram title="Morfómetro megacariocítico" sub="Megacarioblasto y promegacariocito: tamaños del PDF (dentro de los rangos humanos); megacariocito y plaqueta: valores humanos. En el modo «A escala» el radio dibujado es logarítmico.">
         <StageExplorer stages={MEGA} color="var(--l-meg)" sizeAxis="log" />
       </Diagram>
 
@@ -123,14 +135,18 @@ export default function M10() {
       </Diagram>
       <div className="table-wrap">
         <table className="data">
-          <thead><tr><th>Estadio</th><th>Tamaño</th><th>Núcleo</th><th>Citoplasma</th><th>Ubicación / proceso</th></tr></thead>
+          <thead><tr><th>Estadio</th><th>Tamaño (PDF · humano)</th><th>Núcleo</th><th>Citoplasma</th><th>Ubicación / proceso</th></tr></thead>
           <tbody>
-            <tr><td><b>Megacarioblasto</b></td><td className="num">15–25 µm</td><td>Único, arriñonado, no lobulado (al final empieza a lobularse)</td><td>Basófilo</td><td>Crece y realiza endomitosis</td></tr>
-            <tr><td><b>Promegacariocito</b></td><td className="num">≈ 45 µm</td><td>2–4 lóbulos unidos por <T id="puentes-cromatina">puentes de cromatina</T></td><td>Pierde basofilia; gránulos eosinofílicos</td><td>Mayor ploidía; se acerca a los sinusoides</td></tr>
-            <tr><td><b>Megacariocito</b></td><td className="num">100–200 µm</td><td>Multilobulado irregular, <b>sin nucléolos</b></td><td>Eosinofílico, abundantes gránulos</td><td>Adyacente al endotelio sinusoidal</td></tr>
+            <tr><td><b>Megacarioblasto</b></td><td className="num">15–25 µm · 15–50</td><td>Único, arriñonado, no lobulado (al final empieza a lobularse)</td><td>Basófilo</td><td>Crece y realiza endomitosis</td></tr>
+            <tr><td><b>Promegacariocito</b></td><td className="num">≈ 45 µm · 20–80</td><td>2–4 lóbulos unidos por <T id="puentes-cromatina">puentes de cromatina</T></td><td>Pierde basofilia; gránulos eosinofílicos</td><td>Mayor ploidía; se acerca a los sinusoides</td></tr>
+            <tr><td><b>Megacariocito</b></td><td className="num">100–200 µm · 50–100</td><td>Multilobulado irregular, <b>sin nucléolos</b></td><td>Eosinofílico, abundantes gránulos</td><td>Adyacente al endotelio sinusoidal</td></tr>
           </tbody>
         </table>
       </div>
+      <p className="small muted">
+        Columna «humano»: megacariocito de 50–100 µm según OpenStax <Cite id="openstax-18-4" /> (~100 µm en Patel et al. <Cite id="patel-2005" />); megacarioblasto y
+        promegacariocito, rangos de un atlas de hematología humana. Las cifras del PDF proceden de un texto veterinario y son más altas.
+      </p>
       <Callout kind="key" title="La excepción que confirma la regla">
         En todos los demás linajes la célula <b>se achica</b> al madurar. En la trombopoyesis la célula <b>crece</b> enormemente, porque la
         «división» se pospone al final y no es una división celular, sino una fragmentación del citoplasma. Lo que sí se repite es la pérdida de
@@ -162,22 +178,93 @@ export default function M10() {
         que luego se parten en paquetes más pequeños (preplaquetas → plaquetas) ya «dentro del canal» (el sinusoide). La célula aprovecha el
         flujo sanguíneo como «transporte» para terminar la fragmentación.
       </Callout>
-      <Callout kind="extra" title="Dato extra: plaquetas en números">
+      <Callout kind="veterinaria" title="En veterinaria: plaquetas en números">
         <ul style={{ margin: 0 }}>
-          <li>Tamaño: en el perro, <b>2–4 µm</b>; en el gato, muy variable (desde 2 µm hasta el tamaño de un eritrocito); en humanos,
-            1–3 µm. Sin núcleo y con gránulos. <Cite id="long-2025" also={['machlus-2013']} /></li>
-          <li>Vida en la circulación: en el perro, unos <b>5–7 días</b> (otra revisión da 4–6 días para perros y gatos); en humanos,
-            7–10 días. <Cite id="eclinpath-numero" also={['long-2025', 'machlus-2013']} /></li>
+          <li>Tamaño: en el perro, <b>2–4 µm</b>; en el gato, muy variable (desde 2 µm hasta el tamaño de un eritrocito). <Cite id="long-2025" /></li>
+          <li>Vida en la circulación: en el perro, unos <b>5–7 días</b> (otra revisión da 4–6 días para perros y gatos). <Cite id="eclinpath-numero" also={['long-2025']} /></li>
           <li>Plaquetas por megacariocito: las estimaciones varían muchísimo según el método, <b>de ~200 a ~10 000</b>; en el pulmón del ratón se
             midió una mediana de ~500 por megacariocito. <Cite id="lefrancais-2017" also={['machlus-2013']} /></li>
-          <li>Función principal: la <T id="hemostasia" /> (tapón plaquetario y participación en la coagulación). <Cite id="msd-plaquetas" /></li>
           <li>Las <b>aves</b> no tienen plaquetas: tienen <b>trombocitos</b>, células completas y <b>nucleadas</b> (igual que sus eritrocitos).{' '}
             <Cite id="msd-plaquetas" also={['msd-clinhem']} /></li>
         </ul>
         <p className="small muted" style={{ margin: '6px 0 0' }}>
-          Correcciones respecto a la versión anterior: la vida media se daba como «5–10 días» (mezcla de valores humanos y caninos) y la producción
-          por megacariocito como «1000–3000», un rango demasiado estrecho para lo que se ha medido.
+          Correcciones respecto a una versión anterior: la vida media se daba como «5–10 días» (mezcla de valores humanos y caninos) y la producción
+          por megacariocito como «1000–3000», un rango demasiado estrecho para lo que se ha medido en animales (en humanos es la cifra habitual de los manuales; ver abajo).
         </p>
+      </Callout>
+
+      <Sec id="plaqueta-humana" />
+      <p>
+        Las plaquetas humanas son <b>discos de 2–3 µm</b> sin núcleo <Cite id="patel-2005" />. Estas son las cifras que hay que saber:
+      </p>
+      <div className="table-wrap">
+        <table className="data">
+          <thead><tr><th>Dato (humano)</th><th>Valor</th><th>Fuente</th></tr></thead>
+          <tbody>
+            <tr><td>Recuento en sangre</td><td className="num">150–400 × 10⁹/L (MSD: 140–440)</td><td><Cite id="kuter-msd" /> · ver <Link to="/m/hemograma#plaquetas">hemograma</Link></td></tr>
+            <tr><td>Vida en la circulación</td><td className="num">7–10 días (OpenStax: ~10)</td><td><Cite id="kuter-msd" also={['openstax-18-4', 'machlus-2013']} /></td></tr>
+            <tr><td>Secuestro en el bazo</td><td className="num">~1/3 de la masa total</td><td><Cite id="kuter-msd" also={['kaushansky-2005']} /></td></tr>
+            <tr><td>Producción diaria</td><td className="num">~10¹¹ plaquetas/día (ampliable más de 10 veces)</td><td><Cite id="kaushansky-2005" /></td></tr>
+            <tr><td>Plaquetas por megacariocito</td><td className="num">~1000–3000</td><td><Cite id="kuter-msd" /> · apuntes del curso</td></tr>
+            <tr><td>Megacariocitos producidos</td><td className="num">~10⁸ al día</td><td>apuntes del curso</td></tr>
+            <tr><td>Megacariocitos en la MO</td><td className="num">~0,05–0,1 % de las células nucleadas</td><td>apuntes del curso</td></tr>
+            <tr><td>Tiempo de la trombopoyesis</td><td className="num">~5–7 días (del megacariocito a la plaqueta)</td><td>apuntes del curso</td></tr>
+            <tr><td>Diámetro · VPM</td><td className="num">2–3 µm · 6–10 fL (curso); 8–12 fL (otra revisión)</td><td><Cite id="patel-2005" also={['may-2019']} /></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <Callout kind="analogy" title="Comprobación de coherencia (orden de magnitud)">
+        Si se fabrican ~10⁸ megacariocitos al día y cada uno libera ~1000–3000 plaquetas, salen 10¹¹–3 × 10¹¹ plaquetas al día: el mismo orden que
+        la producción diaria estimada a partir de la masa y la vida (10¹¹). Y con la ley de Little: 10¹¹/día × ~10 días ≈ 10¹², repartidas entre la sangre
+        (2/3) y el bazo (1/3). Ver la «fábrica» del <Link to="/m/hemograma#produccion">módulo de hemograma</Link>.
+      </Callout>
+      <Callout kind="warning" title="Ojo: cifras que varían según la fuente">
+        Los apuntes del curso dan en una diapositiva una vida de ~10 días y en otra de 7–10; la cifra de «5–7 días» que aparece junto a la trombopoyesis es
+        la <b>duración del proceso</b> de producción, no la vida de la plaqueta. Gránulos: los apuntes dan 40–80 gránulos α y 4–6 densos; las revisiones,
+        50–80 y 3–8 <Cite id="blair-2009" also={['sharda-2018']} />. VPM: 6–10 fL en los apuntes; ~8–12 fL en una revisión, que insiste en que depende
+        del analizador <Cite id="may-2019" />. Para el examen, usa las cifras del curso.
+      </Callout>
+      <h3 id="estructura">Estructura: un fragmento muy organizado</h3>
+      <p>
+        Aunque no tiene núcleo, la plaqueta conserva un citoesqueleto, mitocondrias y tres tipos de gránulos que heredó del megacariocito, más dos
+        sistemas de membranas internas <Cite id="patel-2005" also={['blair-2009', 'sharda-2018', 'gerrard-1978']} />:
+      </p>
+      <Diagram title="Anatomía de la plaqueta humana" sub="Esquema propio de un corte de plaqueta en reposo. Haz clic en cada estructura." tag="Esquema"
+        foot={<>Gránulos <Cite id="blair-2009" also={['sharda-2018']} />; SCA y banda marginal <Cite id="patel-2005" also={['sharda-2018']} />; STD <Cite id="gerrard-1978" />; GPIIb/IIIa <Cite id="bennett-2005" />.</>}>
+        <PlateletAnatomy />
+      </Diagram>
+      <div className="table-wrap">
+        <table className="data">
+          <thead><tr><th>Estructura</th><th>Cuántos / cómo</th><th>Contenido o función</th></tr></thead>
+          <tbody>
+            <tr><td><T id="granulos-alfa"><b>Gránulos α</b></T></td><td>50–80 por plaqueta, 200–500 nm (curso: 40–80); ~10 % del volumen</td><td>Fibrinógeno, factor de von Willebrand, fibronectina, PF4, factores de coagulación y de crecimiento; P-selectina en la membrana <Cite id="blair-2009" /></td></tr>
+            <tr><td><T id="granulos-densos"><b>Gránulos densos (δ)</b></T></td><td>3–8 por plaqueta (curso: 4–6, 200–300 nm)</td><td>ADP, ATP, serotonina, Ca²⁺, polifosfato <Cite id="sharda-2018" /></td></tr>
+            <tr><td><b>Lisosomas</b></td><td>1–3 por plaqueta</td><td>Hidrolasas ácidas <Cite id="sharda-2018" /></td></tr>
+            <tr><td><T id="sistema-canalicular-abierto"><b>Sistema canalicular abierto</b></T></td><td>Invaginaciones de la membrana, abiertas al exterior</td><td>Reserva de membrana (×2–3 de superficie) y vía de salida de los gránulos <Cite id="sharda-2018" also={['patel-2005']} /></td></tr>
+            <tr><td><T id="sistema-tubular-denso"><b>Sistema tubular denso</b></T></td><td>Retículo endoplasmático liso, cerrado</td><td>Depósito de Ca²⁺ y síntesis de prostaglandinas y tromboxano A2 <Cite id="gerrard-1978" also={['millington-2021']} /></td></tr>
+            <tr><td><b>Banda marginal</b></td><td>Haz de microtúbulos de 8–12 vueltas</td><td>Mantiene la forma de disco <Cite id="patel-2005" /></td></tr>
+            <tr><td><T id="gp-ib-ix-v"><b>GPIb-IX-V</b></T></td><td>Glucoproteína de membrana</td><td>Une el vWF del subendotelio: adhesión <Cite id="yun-2016" /></td></tr>
+            <tr><td><T id="gp-iib-iiia"><b>GPIIb/IIIa</b></T> (αIIbβ3)</td><td>~80 000 copias en reposo</td><td>Activada, une fibrinógeno: agregación <Cite id="bennett-2005" /></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <Callout kind="analogy" title="Analogía: SCA frente a STD">
+        El <b>sistema canalicular abierto</b> es como un puerto expuesto a la red: está conectado con el exterior y por él salen los paquetes (los
+        gránulos). El <b>sistema tubular denso</b> es memoria interna: no tiene salida, guarda Ca²⁺ y fabrica tromboxano. Una forma de recordarlos: «abierto»
+        hacia fuera, «denso» hacia dentro.
+      </Callout>
+      <h3 id="funcion-basica">Función básica: adhesión, activación y agregación</h3>
+      <p>
+        La función de la plaqueta es formar el <b>tapón plaquetario</b> (hemostasia primaria) y ofrecer la superficie sobre la que trabaja la coagulación.
+        Se entiende bien como una máquina de estados en la que cada paso usa una de las estructuras de arriba <Cite id="yun-2016" also={['millington-2021', 'bennett-2005']} />:
+      </p>
+      <Diagram title="La plaqueta en acción" sub="Esquema propio. Avanza paso a paso: reposo → adhesión → activación → agregación → superficie procoagulante." tag="Esquema">
+        <PlateletFunction />
+      </Diagram>
+      <Callout kind="analogy" title="Analogía: realimentación positiva con freno externo">
+        La activación es un bucle de realimentación <b>positiva</b>: cada plaqueta activada libera ADP y TXA2, que activan a sus vecinas. Un bucle así
+        «explota» si nada lo limita; el freno lo ponen el endotelio sano (prostaciclina, óxido nítrico) y el hecho de que el colágeno solo está expuesto
+        donde hay lesión. La coagulación, la fibrinólisis y los fármacos antiplaquetarios están en el módulo de <Link to="/m/hemostasia">hemostasia</Link>.
       </Callout>
 
       <Sec id="regulacion-moderna" />
@@ -234,6 +321,10 @@ export default function M10() {
       </Callout>
 
       <Sec id="clinica" />
+      <p className="small muted">
+        La función humana de la plaqueta se explicó en la sección anterior y la hemostasia completa está en el <Link to="/m/hemostasia">módulo de hemostasia</Link>.
+        Esta sección conserva el contenido veterinario de la versión original de la guía.
+      </p>
       <h3 id="funcion">Para qué sirve una plaqueta</h3>
       <p>
         La <T id="hemostasia" /> se divide en tres fases: <b>primaria</b> (las plaquetas forman el tapón inicial en la pared dañada),
@@ -339,7 +430,7 @@ export default function M10() {
       />
       <Callout kind="exam" title="Cómo identificar el estadio">
         <ol style={{ margin: 0 }}>
-          <li>¿Fragmento pequeño (2–4 µm), sin núcleo y granular? → plaqueta.</li>
+          <li>¿Fragmento pequeño (2–3 µm en humanos), sin núcleo y granular? → plaqueta.</li>
           <li>¿Célula gigante (la más grande del frotis), núcleo multilobulado en racimo, citoplasma rosado granular? → megacariocito.</li>
           <li>¿Grande (~45 µm), núcleo con 2–4 lóbulos que parecen núcleos separados, citoplasma que pierde el azul? → promegacariocito.</li>
           <li>¿15–25 µm, un núcleo arriñonado no lobulado, citoplasma basófilo? → megacarioblasto.</li>

@@ -99,6 +99,24 @@ export const review: ModuleReview = {
       answer: 1,
       explain: 'CMP en inglés = progenitor mieloide común ≈ UFC-GEMM. En el capítulo, en cambio, CMP significa «célula madre pluripotente».',
     },
+    {
+      q: '(Curso) ¿Qué porcentaje aproximado de las células de la médula ósea son células troncales, según los apuntes del curso?',
+      options: ['≈ 90 %', '≈ 0,5 %', '0,01–0,1 %', '≈ 25 %'],
+      answer: 2,
+      explain: 'Troncales 0,01–0,1 %, progenitoras ≈ 0,5 % y precursoras ≈ 90 %. En humanos, las CD34⁺ (troncales + progenitoras) son el 1–3 % de la MO y las CD34⁺ CD38⁻, el 1–10 % de ellas.',
+    },
+    {
+      q: '(Curso) ¿Qué marcador distingue a las progenitoras (comprometidas) de las troncales?',
+      options: ['CD34', 'CD38: las progenitoras son CD34⁺ CD38⁺ y las troncales CD34⁺ CD38⁻', 'CD45', 'CD71'],
+      answer: 1,
+      explain: 'Ambas son CD34⁺. CD38 aparece al comprometerse. Las troncales además son CD90⁺, CD117⁺ (c-Kit) y CD133⁺.',
+    },
+    {
+      q: '(Curso) Un precursor eritroide se reconoce por el marcador…',
+      options: ['CD33', 'CD71 (receptor de la transferrina)', 'CD19', 'CD3'],
+      answer: 1,
+      explain: 'Mieloides CD33⁺, eritroides CD71⁺ (captan hierro); linfocitos T CD3⁺, B CD19⁺ CD20⁺.',
+    },
   ],
   cards: [
     { id: 'm1-1', module: 1, front: 'Definición de hematopoyesis y sus etapas', back: 'Formación de los elementos formes de la sangre. Etapa prenatal y etapa posnatal (esta, principalmente en la MO).' },
@@ -116,5 +134,8 @@ export const review: ModuleReview = {
     { id: 'm1-13', module: 1, front: '(Ampliación) Till y McCulloch (1961): ¿qué observaron?', back: 'Al inyectar médula en ratones irradiados aparecían nódulos en el bazo en número proporcional a las células inyectadas: las CFU-S. En 1963 se demostró que cada nódulo es un clon.' },
     { id: 'm1-14', module: 1, front: '(Ampliación) CD34: ¿marca a las células madre?', back: 'En humanos, CD34 marca células madre y progenitores (solo una pequeña fracción de las CD34⁺ son HSC). En el ratón adulto, las HSC más primitivas son CD34 bajas o negativas.' },
     { id: 'm1-15', module: 1, front: '(Ampliación) Equivalencias: UFC-MegE, UFC-GM, CML', back: 'UFC-MegE ≈ MEP; UFC-GM ≈ GMP; CML ≈ CLP. Las siglas inglesas definen poblaciones por marcadores; las UFC, por el tipo de colonia.' },
+    { id: 'm1-16', module: 1, front: '(Curso) Las tres poblaciones de la médula ósea', back: 'Troncales 0,01–0,1 % (CD34⁺ CD90⁺ CD117⁺ CD133⁺, CD38⁻; quiescentes, autorrenovables). Progenitoras ≈ 0,5 % (CD34⁺ CD38⁺; ya comprometidas). Precursoras ≈ 90 % (morfología reconocible; mieloides CD33⁺ ≈ 60 %, eritroides CD71⁺ ≈ 25 %, linfoides ≈ 15 %; CD45⁺ salvo eritroides maduros).' },
+    { id: 'm1-17', module: 1, front: '¿Cuántas células troncales hay en el ser humano?', back: 'CD34⁺ = 1–3 % de las células de la MO; de ellas, 1–10 % son CD34⁺ CD38⁻ (≈ 0,01–0,3 % de la MO). Células troncales funcionales: ≈ 11 000–22 000 por individuo (modelos).' },
+    { id: 'm1-18', module: 1, front: '¿Desde cuándo es hematopoyética la médula ósea humana?', back: 'Toma el relevo del hígado fetal hacia la semana 16 (los apuntes: a partir del 5.º mes) y sigue toda la vida.' },
   ],
 }

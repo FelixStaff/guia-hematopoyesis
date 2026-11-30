@@ -200,7 +200,7 @@ const DT = 0.02
 // · vida del eritrocito por especie (eClinPath, «Normal erythrocytes»): perro 110–120 d, gato 65–76, caballo 140–150, bovino ~160;
 // · TAU_E: la EPO tiene una vida media plasmática de 4–8 h (Souma et al. 2015) → constante de tiempo ≈ t½/ln 2 ≈ 0,35 d;
 // · EMAX: la EPO endógena multiplica por ~5 la producción de hemoglobina en ovejas anémicas (Freise et al. 2007).
-export const SPECIES_LIFESPAN = { perro: 115, gato: 70, caballo: 145, bovino: 160 } as const
+export const SPECIES_LIFESPAN = { humano: 120, perro: 115, gato: 70, caballo: 145, bovino: 160 } as const
 export type SimSpecies = keyof typeof SPECIES_LIFESPAN
 const TAU_E = 0.35   // días
 const EMAX = 5       // respuesta medular máxima ≈ 5 × la basal
@@ -242,7 +242,7 @@ export function EpoSimulator() {
   const [delay, setDelay] = useState(5)
   const [reserve, setReserve] = useState(true)
   const [scenario, setScenario] = useState<Scenario>('hemorrhage')
-  const [species, setSpecies] = useState<SimSpecies>('perro')
+  const [species, setSpecies] = useState<SimSpecies>('humano')
   const lifespan = SPECIES_LIFESPAN[species]
   const sim = useMemo(() => simulate({ gain, delay, reserve, scenario, lifespan }), [gain, delay, reserve, scenario, lifespan])
 
@@ -269,7 +269,7 @@ export function EpoSimulator() {
         <button className={`btn sm ${scenario === 'hemorrhage' ? 'on' : ''}`} onClick={() => setScenario('hemorrhage')}>🩸 Hemorragia aguda −30 % (día 5)</button>
         <button className={`btn sm ${scenario === 'altitude' ? 'on' : ''}`} onClick={() => setScenario('altitude')}>⛰ Hipoxia de altura (desde día 5)</button>
         <button className={`btn sm ${scenario === 'none' ? 'on' : ''}`} onClick={() => setScenario('none')}>Sin perturbación</button>
-        <button className="btn sm ghost" onClick={() => { setGain(7); setDelay(5); setReserve(true); setScenario('hemorrhage'); setSpecies('perro') }}>↺ Reset</button>
+        <button className="btn sm ghost" onClick={() => { setGain(7); setDelay(5); setReserve(true); setScenario('hemorrhage'); setSpecies('humano') }}>↺ Reset</button>
       </div>
       <div className="btn-row" style={{ marginBottom: 10 }}>
         <span className="small muted" style={{ alignSelf: 'center' }}>Especie (vida del eritrocito, L):</span>

@@ -90,6 +90,35 @@ export const review: ModuleReview = {
       answer: 1,
       explain: 'El molidustat es un inhibidor de HIF-prolil-hidroxilasa: estabiliza HIF y aumenta la EPO endógena (FDA 2023; Boegel et al. 2024).',
     },
+    {
+      q: '(Curso) ¿Cuál de estos es un factor de crecimiento «tardío» (específico de linaje)?',
+      options: ['FLT3L', 'IL-6', 'IL-5 (eosinófilos)', 'IL-11'],
+      answer: 2,
+      explain: 'Tardíos: G-CSF (neutrófilos), M-CSF (monocitos), IL-5 (eosinófilos), IL-3 (basófilos), SCF (mastocitos). FLT3L, IL-6 e IL-11 son tempranos (multilinaje).',
+    },
+    {
+      q: '(Curso) Además de TGF-β y TNF-α, los apuntes del curso citan como inhibidores de la hematopoyesis…',
+      options: ['EPO, TPO e IL-3', 'IFN, CCL3/MIP-1α e IL-2', 'G-CSF y M-CSF', 'SCF y FLT3L'],
+      answer: 1,
+      explain: 'Inhibidores del curso: TNF-α, TGF-β, IFN, CCL3/MIP-1α e IL-2. Frenan a las células troncales y los progenitores tempranos.',
+    },
+    {
+      q: '¿Cuál es la concentración plasmática basal de EPO en el adulto humano?',
+      options: ['≈ 6–32 UI/L (mU/mL)', '≈ 6–32 g/L', '≈ 1000 UI/L', 'No se detecta EPO en condiciones normales'],
+      answer: 0,
+      explain: 'La EPO basal es de 6–32 UI/L (≈ 10⁻¹¹ mol/L) y sube de forma exponencial cuando la Hb baja de ~125 g/L (Jelkmann 2011).',
+    },
+    {
+      q: '¿Por qué los factores «tempranos» actúan mejor combinados?',
+      options: [
+        'Porque se destruyen si están solos',
+        'Porque las células troncales y los progenitores tempranos necesitan varias señales; la sinergia más fuerte une un ligando de receptor tirosina cinasa (SCF, FLT3L) con una citocina de receptor tipo I',
+        'Porque comparten el mismo receptor',
+        'Porque inhiben la EPO',
+      ],
+      answer: 1,
+      explain: 'Metcalf (2008): las células troncales necesitan varias citocinas a la vez; la sinergia suele aparecer al combinar un receptor tirosina cinasa con uno sin actividad cinasa.',
+    },
   ],
   cards: [
     { id: 'm5-1', module: 5, front: '¿Quién secreta las citocinas hematopoyéticas en la MO?', back: 'Células reticulares (del compartimento vascular), reticulares adventicias, endoteliales, osteoblastos y células del endostio.' },
@@ -105,5 +134,9 @@ export const review: ModuleReview = {
     { id: 'm5-11', module: 5, front: 'Factor multilinaje vs. específico de linaje', back: 'Multilinaje (IL-3, GM-CSF) actúa arriba en el árbol, sobre varias ramas; específico (EPO, M-CSF, G-CSF) actúa sobre una sola rama.' },
     { id: 'm5-12', module: 5, front: '(Ampliación) Cascada molecular de la EPO', back: 'Hipoxia → PHD inactivas → HIF-2α estable → núcleo (con HIF-β) → gen EPO en células REP del riñón → EPO en plasma (t½ 4–8 h) → EPO-R en la UFC-E → JAK2–STAT5 → BCL-XL: la UFC-E no muere por apoptosis.' },
     { id: 'm5-13', module: 5, front: '(Ampliación) ¿Por qué la ERC causa anemia y cómo se trata?', back: 'Las células REP se transforman en miofibroblastos y dejan de producir EPO → anemia no regenerativa (hasta 65 % de los gatos con ERC). Tratamiento: EPO recombinante o darbepoetina (riesgo de anticuerpos y aplasia pura) o inhibidores de PHD (molidustat en gatos).' },
+    { id: 'm5-14', module: 5, front: '(Curso) Factores de crecimiento tempranos y tardíos', back: 'Tempranos (multilinaje; amplifican CMP y GMP; solos hacen poco): FLT3L, SCF, IL-3, GM-CSF, IL-6, IL-11, TPO (e IL-1). Tardíos (de linaje): G-CSF → neutrófilos, M-CSF → monocitos, IL-5 → eosinófilos, IL-3 → basófilos, SCF → mastocitos.' },
+    { id: 'm5-15', module: 5, front: '(Curso) ¿Quién produce GM-CSF, G-CSF, M-CSF, EPO y TPO?', back: 'GM-CSF: endotelio, T, fibroblastos, macrófagos, mastocitos. G-CSF: endotelio, monocitos/macrófagos (sube con la inflamación). M-CSF: endotelio, macrófagos, monocitos. EPO: riñón (~90 %) e hígado (~10 %). TPO: hígado.' },
+    { id: 'm5-16', module: 5, front: '(Curso) Inhibidores de la hematopoyesis', back: 'TNF-α, TGF-β, interferones, CCL3/MIP-1α e IL-2 (el capítulo solo da TGF-β y TNF-α).' },
+    { id: 'm5-17', module: 5, front: 'EPO y TPO en el plasma humano', back: 'EPO basal 6–32 UI/L; sube exponencialmente con Hb < ~125 g/L y puede multiplicarse por cientos. En la altura: pico a 1–2 días y meseta ~2× la de nivel del mar. TPO ≈ 13 ± 9 pg/mL (depende del método), regulada por la captación de c-Mpl.' },
   ],
 }

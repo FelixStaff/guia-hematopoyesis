@@ -1,3 +1,4 @@
+import { displayNumOf } from '../../content/modules'
 import { Lesson, Sec, Diagram, Cite } from '../../components/ui/Lesson'
 import { T } from '../../components/ui/Term'
 import { Callout, PdfQuote } from '../../components/ui/Callout'
@@ -5,6 +6,8 @@ import { Figure } from '../../components/ui/Figure'
 import { Tex } from '../../components/ui/Tex'
 import { CytokineExplorer, CytokineMatrix, EpoLoop, EpoSimulator, ProducersDiagram } from '../../components/diagrams/Regulation'
 import { EpoPathway } from '../../components/diagrams/EpoPathway'
+import { GrowthFactorLevels } from '../../components/diagrams/GrowthFactorLevels'
+import { Link } from 'react-router-dom'
 
 export default function M05() {
   return (
@@ -13,18 +16,18 @@ export default function M05() {
       objectives={[
         'Nombrar las células que secretan las citocinas reguladoras en la médula ósea.',
         'Recitar las 8 filas de la tabla de regulación: qué hace cada citocina y sobre qué células actúa.',
-        'Distinguir factores estimulantes de inhibidores, y factores multilinaje de factores específicos de linaje.',
+        'Distinguir factores estimulantes de inhibidores, y factores multilinaje («tempranos») de factores específicos de linaje («tardíos»), con quién produce cada uno.',
         'Explicar la eritropoyesis como un lazo de realimentación negativa controlado por la EPO.',
-        'Recorrer la cascada molecular de la EPO (PHD → HIF-2α → gen EPO → EPO-R/JAK2-STAT5) y relacionarla con la anemia de la enfermedad renal crónica y sus fármacos.',
+        'Recorrer la cascada molecular de la EPO (PHD → HIF-2α → gen EPO → EPO-R/JAK2-STAT5) y dar los valores humanos de EPO y TPO plasmáticas.',
         'Predecir, con el simulador, qué ocurre tras una hemorragia aguda o en la altura, y por qué existe la reserva de reticulocitos.',
       ]}
       summary={[
         <>Las <b>citocinas y factores de crecimiento</b> actúan sobre distintas líneas y estadios; las secretan las <b>células reticulares</b>, las <b>reticulares adventicias</b>, las <b>endoteliales</b>, los <b>osteoblastos</b> y las <b>células del endostio</b>.</>,
         <><b>Estimulantes</b>: M-CSF (monocitos), G-CSF (granulocitos; coestimula progenitores inmaduros), GM-CSF (UFC-GM → monocitos, neutrófilos, eosinófilos, basófilos), EPO (eritrocitos), TPO (megacariocitos; coestimula células madre; sinergia con EPO), IL-3 (serie mieloide y CMP).</>,
         <><b>Inhibidores</b>: TGF-β y TNF-α inhiben a los progenitores inmaduros pluripotenciales, pero estimulan a los maduros.</>,
-        <>Hay factores <b>multilinaje</b> (IL-3, GM-CSF, TPO sobre células madre) y factores <b>específicos de linaje</b> (EPO, M-CSF, G-CSF).</>,
-        <>La EPO forma un <b>lazo de realimentación negativa</b>: menos O₂ → más EPO → más eritrocitos → más O₂ → menos EPO. La reserva de reticulocitos cubre el retardo de varios días de la producción.</>,
-        <>(Ampliación) El sensor son las <b>prolil-hidroxilasas</b> (PHD), que con O₂ marcan a HIF-2α para su destrucción; en la hipoxia, HIF-2α activa el gen de la EPO en las <b>células REP</b> del riñón. La EPO actúa sobre la UFC-E vía <b>JAK2–STAT5</b> y, sobre todo, <b>impide su apoptosis</b>. La ERC destruye ese sensor-productor: de ahí su anemia no regenerativa, tratable con EPO recombinante o con inhibidores de PHD.</>,
+        <>Hay factores <b>multilinaje</b> o «tempranos» (FLT3L, SCF, IL-3, GM-CSF, IL-6, IL-11, TPO; solos hacen poco, en combinación amplifican a CMP y GMP) y factores <b>específicos de linaje</b> o «tardíos» (G-CSF → neutrófilos, M-CSF → monocitos, IL-5 → eosinófilos, IL-3 → basófilos, SCF → mastocitos, EPO → eritrocitos). Los apuntes del curso añaden como inhibidores el IFN, CCL3/MIP-1α y la IL-2.</>,
+        <>La EPO forma un <b>lazo de realimentación negativa</b>: menos O₂ → más EPO → más eritrocitos → más O₂ → menos EPO. En el ser humano la EPO basal es de 6–32 UI/L y sube de forma exponencial cuando la Hb baja de ~125 g/L. La reserva de reticulocitos cubre el retardo de varios días de la producción.</>,
+        <>(Ampliación) El sensor son las <b>prolil-hidroxilasas</b> (PHD), que con O₂ marcan a HIF-2α para su destrucción; en la hipoxia, HIF-2α activa el gen de la EPO en las <b>células REP</b> del riñón. La EPO actúa sobre la UFC-E vía <b>JAK2–STAT5</b> y, sobre todo, <b>impide su apoptosis</b>. Si el riñón pierde sus células productoras, falta EPO (la base fisiológica de la anemia de la enfermedad renal).</>,
       ]}
     >
       <p>
@@ -51,6 +54,13 @@ export default function M05() {
       <p>
         Fíjate en la expresión «<b>en diferentes líneas y estadios</b>»: una misma citocina puede actuar sobre varias células del
         árbol, y una misma célula puede recibir varias citocinas a la vez. El resultado depende de la <b>combinación</b>.
+      </p>
+      <p>
+        Los apuntes del curso precisan qué fabrica cada componente del microambiente: las células reticulares y el músculo liso vascular
+        secretan matriz (fibronectina, colágeno I y III, heparán sulfato, ácido hialurónico) e IL-1, IL-6, IL-7, IL-8 e IL-11; los
+        osteoblastos, IL-1, IL-6 y CXCL12 (SDF-1); los macrófagos, factores estimulantes de colonias; y los adipocitos de la médula amarilla
+        <b> inhiben</b> la hematopoyesis. Y una idea clave: <b>cada célula progenitora tiene receptores específicos</b> para los factores que la
+        regulan (los receptores y sus vías están en el módulo <Link to="/m/regulacion-genetica">Regulación genética</Link>).
       </p>
       <Callout kind="concept" title="Dos efectos posibles: proliferar o diferenciarse">
         Una citocina puede estimular (o inhibir) la <b>proliferación</b> (más divisiones → más células del mismo estadio) o la
@@ -95,6 +105,58 @@ export default function M05() {
         caption={<>Regulación molecular de la hematopoyesis (en azul, las primeras seis filas, estimulantes; en rojo, las dos últimas, inhibidores). Imagen original del capítulo.</>}
       />
 
+      <Sec id="niveles" />
+      <p>
+        La tabla del capítulo tiene ocho filas. Los apuntes del curso, siguiendo los textos de hematología de Medicina, ordenan los factores
+        de crecimiento en <b>dos niveles</b>:
+      </p>
+      <div className="grid-2">
+        <div className="card" style={{ borderLeft: '4px solid var(--l-stem)' }}>
+          <h4>1 · Factores tempranos (multilinaje)</h4>
+          <p><b>FLT3L, SCF, IL-3, GM-CSF, IL-6, IL-11, TPO</b> (y la IL-1). Actúan sobre varios linajes y amplifican a los progenitores multipotentes (CMP, GMP), pero <b>solos hacen poco</b>: necesitan combinarse.</p>
+        </div>
+        <div className="card" style={{ borderLeft: '4px solid var(--l-gran)' }}>
+          <h4>2 · Factores tardíos (específicos de linaje)</h4>
+          <p><b>G-CSF</b> → neutrófilos; <b>M-CSF</b> → monocitos y macrófagos; <b>IL-5</b> → eosinófilos; <b>IL-3</b> → basófilos; <b>SCF</b> → mastocitos (que maduran en los tejidos). Para los eritrocitos, la <b>EPO</b>; para las plaquetas, la <b>TPO</b>.</p>
+        </div>
+      </div>
+      <Diagram title="Factores de crecimiento tempranos y tardíos" sub="Modo 1: combina factores tempranos y observa la sinergia. Modo 2: cada factor tardío lleva un progenitor comprometido (CFU) a su célula madura." tag="Interactivo"
+        foot={<>Clasificación de los apuntes del curso. La regla de sinergia es de Metcalf: la combinación más potente une un ligando de receptor tirosina cinasa (SCF, FLT3L) con una citocina de receptor sin cinasa propia <Cite id="metcalf-2008" />.</>}>
+        <GrowthFactorLevels />
+      </Diagram>
+      <p>
+        Las fuentes confirman los puntos centrales: los progenitores tempranos necesitan <b>varias citocinas a la vez</b>; el SCF actúa sobre
+        células troncales y progenitores tempranos en combinación con otros factores y tiene una acción destacada sobre los <b>mastocitos</b>; la
+        IL-3 es multilinaje; y la <b>IL-5</b> es el principal regulador de la producción de <b>eosinófilos</b>. <Cite id="metcalf-2008" /> El
+        G-CSF es el principal regulador de la granulopoyesis fisiológica. <Cite id="summers-2010" />
+      </p>
+      <h3>Quién produce cada factor</h3>
+      <div className="table-wrap">
+        <table className="data">
+          <thead><tr><th>Factor</th><th>Productores (apuntes del curso)</th><th>Qué añaden las fuentes</th></tr></thead>
+          <tbody>
+            <tr><td><b>GM-CSF</b></td><td>Endotelio, linfocitos T, fibroblastos, macrófagos y mastocitos</td><td>Lo producen muchos tejidos y tipos celulares <Cite id="metcalf-2008" />; linfocitos T activados, macrófagos, endotelio y fibroblastos ante estímulos inflamatorios <Cite id="mehta-2015" /></td></tr>
+            <tr><td><b>G-CSF</b></td><td>Endotelio y monocitos; aumenta con la inflamación</td><td>Macrófagos, linfocitos T, endotelio y fibroblastos <Cite id="mehta-2015" />; en la infección sistémica (ratón), sobre todo el endotelio <Cite id="mitroulis-2018" /></td></tr>
+            <tr><td><b>M-CSF</b></td><td>Endotelio, macrófagos y monocitos</td><td>Circula en el plasma (lo producen muchos tejidos) o se presenta en la superficie de las células del estroma <Cite id="metcalf-2008" /></td></tr>
+            <tr><td><b>EPO</b></td><td>Riñón (90 %) e hígado (10 %); actúa con la IL-3</td><td>Fibroblastos intersticiales de la corteza renal; el hígado aporta casi toda la EPO extrarrenal <Cite id="jelkmann-2011" also={['haase-2013']} /></td></tr>
+            <tr><td><b>TPO</b></td><td>Endotelio hepático y parénquima; actúa con IL-3, IL-6 e IL-11</td><td>Sobre todo el hígado (también riñón y médula); su nivel lo regula la captación por el receptor c-Mpl de plaquetas y megacariocitos <Cite id="kaushansky-2005" also={['hoffmeister-2016']} /></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p className="small muted">
+        En la infección, los macrófagos liberan IL-1 y TNF-α, que estimulan al endotelio y a los fibroblastos a producir G-CSF, GM-CSF y M-CSF (apuntes del curso; coincide con <Cite id="mehta-2015" />).
+      </p>
+      <h3>Inhibidores</h3>
+      <p>
+        El capítulo nombra dos: <b>TGF-β</b> y <b>TNF-α</b>, que frenan a los progenitores inmaduros. Los apuntes del curso añaden los
+        <b> interferones</b> (IFN), la quimiocina <b>CCL3/MIP-1α</b> y la <b>IL-2</b>. Todos tienen en común que frenan la proliferación de las
+        células troncales y los progenitores tempranos, en coherencia con la idea de proteger la reserva en reposo (módulo 4).
+      </p>
+      <Callout kind="warning" title="Ojo: los inhibidores del curso no están en la tabla del capítulo">
+        Si te preguntan por «los inhibidores de la hematopoyesis», da la lista completa del curso: <b>TNF-α, TGF-β, IFN, CCL3/MIP-1α e IL-2</b>.
+        La tabla del capítulo (filas rojas) solo incluye TGF-β y TNF-α.
+      </Callout>
+
       <Sec id="red" />
       <p>
         Selecciona una citocina para ver sobre qué células del árbol actúa. Así se ve de un vistazo si es un factor <b>de raíz</b>
@@ -129,10 +191,17 @@ export default function M05() {
       <Callout kind="extra" title="Dato extra: dónde se fabrican fuera de la MO">
         <ul style={{ margin: 0 }}>
           <li>
+            <b>Valores humanos.</b> La EPO plasmática basal del adulto es de <b>6–32 UI/L</b> (≈ 10⁻¹¹ mol/L) y sube de forma exponencial cuando la
+            hemoglobina baja de ~125 g/L <Cite id="jelkmann-2011" />; en la hipoxia intensa puede multiplicarse por varios cientos <Cite id="haase-2013" />.
+            La TPO plasmática de 100 adultos sanos fue de <b>12,8 ± 9,0 pg/mL</b> con un inmunoensayo automatizado (los valores dependen mucho del
+            método) <Cite id="nishikawa-2022" />.
+          </li>
+          <li>
             <b>EPO</b>: sobre todo en el <b>riñón</b>, en células de tipo fibroblasto del intersticio peritubular (llamadas <b>células REP</b>,
             de <i>renal erythropoietin-producing</i>) de la corteza profunda y la médula externa; no la fabrican los túbulos ni el endotelio.
             Detectan la falta de O₂ mediante el factor de transcripción <b><T id="hif">HIF</T></b> (concretamente HIF-2). El hígado es
             el productor principal en el feto; en el adulto aporta EPO sobre todo cuando la hipoxia es intensa. <Cite id="haase-2013" also={['souma-2015']} />
+            Los apuntes del curso lo cuantifican como <b>90 % riñón y 10 % hígado</b>; las revisiones consultadas dicen «sobre todo renal» sin dar un porcentaje.
           </li>
           <li>
             <b>TPO</b>: los <b>hepatocitos</b>. El modelo clásico dice que la producen a ritmo constante y que su concentración libre la
@@ -184,8 +253,14 @@ export default function M05() {
         </ul>
         <p>Comprueba ambos efectos en el simulador.</p>
       </Callout>
+      <Callout kind="extra" title="Dato extra: la EPO en la altura (humano)">
+        Al subir a gran altura, la EPO plasmática alcanza su máximo en <b>1–2 días</b> y después baja hasta una meseta de aproximadamente el
+        <b> doble</b> del valor a nivel del mar, mientras la masa eritrocitaria va aumentando <Cite id="jelkmann-2011" />. Es lo que reproduce
+        el escenario «hipoxia de altura» del simulador. Los apuntes del curso citan, como causas de hipoxia que estimulan la EPO, la altitud,
+        las enfermedades pulmonares y la insuficiencia cardíaca.
+      </Callout>
       <Callout kind="key" title="Por qué existe la reserva de reticulocitos">
-        El retardo de días es inevitable (son las divisiones y la maduración del módulo 6). La médula lo compensa con la{' '}
+        El retardo de días es inevitable (son las divisiones y la maduración del módulo {displayNumOf(6)}). La médula lo compensa con la{' '}
         <b>reserva de reticulocitos</b> ya casi terminados, que libera de inmediato en las hemorragias agudas. Es una respuesta rápida
         de capacidad limitada que «cubre el hueco» hasta que llega la respuesta lenta pero sostenida de la EPO.
       </Callout>
@@ -193,7 +268,7 @@ export default function M05() {
       <Sec id="epo-molecular" />
       <p>
         El lazo anterior tiene un «sensor de O₂» que el capítulo no describe. Hoy se conoce con detalle a nivel molecular (lo que valió
-        el Premio Nobel de Medicina de 2019 a sus descubridores) y es la base de varios fármacos veterinarios. Se puede leer como un{' '}
+        el Premio Nobel de Medicina de 2019 a sus descubridores) y es la base de varios fármacos humanos y veterinarios. Se puede leer como un{' '}
         <b>pipeline</b> de seis etapas, de la célula renal a la médula ósea: <Cite id="haase-2013" also={['souma-2015', 'barminko-2016']} />
       </p>
       <Diagram title="Circuito molecular de la EPO: del sensor de O₂ al progenitor eritroide" sub="Esquema propio. Arriba, la célula REP del riñón; abajo, la llegada de la EPO a la UFC-E de la médula. Cambia de escenario con los botones." tag="Ampliación">
@@ -241,7 +316,13 @@ export default function M05() {
           UFC-E y, sin EPO suficiente, muchas se descartan por apoptosis. Subir la EPO equivale a relajar el umbral del filtro.
         </p>
       </Callout>
-      <Callout kind="ampliacion" title="Clínica veterinaria: la anemia de la enfermedad renal crónica y sus fármacos">
+      <Callout kind="warning" title="Ojo: ¿HIF-1 o HIF-2?">
+        Los apuntes del curso dicen que la hipoxia activa <b>HIF-1</b>, que estimula la EPO. Es la forma en que se descubrió (en cultivos
+        celulares) y la que aparece en muchos textos. Pero en el riñón y en el hígado del organismo, el factor que controla el gen de la EPO es
+        sobre todo <b>HIF-2α</b> <Cite id="haase-2013" />. En el examen, «HIF» o «factor inducible por hipoxia» es correcto; si piden precisión,
+        HIF-2α.
+      </Callout>
+      <Callout kind="veterinaria" title="En veterinaria: la anemia de la enfermedad renal crónica y sus fármacos">
         <p>
           En la <b>enfermedad renal crónica (ERC)</b>, las células REP se transforman en miofibroblastos que forman cicatriz y pierden la
           capacidad de producir EPO <Cite id="souma-2015" />. El resultado es una <b>anemia no regenerativa</b>, muy frecuente en el gato
@@ -268,7 +349,7 @@ export default function M05() {
         Fabricar más eritrocitos exige más hierro. HIF-2 también aumenta la absorción intestinal de hierro y, por otro lado, los
         eritroblastos estimulados por la EPO secretan <b>eritroferrona</b>, que reduce la <T id="hepcidina" /> del hígado. Con menos
         hepcidina queda activa la <T id="ferroportina" />, el «exportador» que deja salir el hierro de los enterocitos y de los
-        macrófagos hacia la sangre. <Cite id="haase-2013" also={['coffey-ganz-2018']} /> El módulo 6 retoma este punto.
+        macrófagos hacia la sangre. <Cite id="haase-2013" also={['coffey-ganz-2018']} /> El módulo {displayNumOf(6)} retoma este punto.
       </Callout>
 
       <Sec id="simulador" />
@@ -294,7 +375,7 @@ f(E) &= \frac{E_{\max}\,E}{E_{\max}-1+E}
         <li><Tex>{'E'}</Tex>: la EPO tiende a <Tex>{'e^{gd}'}</Tex>, es decir, crece <b>exponencialmente</b> con la hipoxia (ganancia <Tex>{'g'}</Tex>), con una constante de tiempo <Tex>{String.raw`\tau_E \approx 0{,}35`}</Tex> días (≈ 8 h).</li>
         <li><Tex>{'f(E)'}</Tex>: la respuesta medular es <b>saturable</b> (como mucho <Tex>{String.raw`E_{\max}=5`}</Tex> veces la basal) y <Tex>{'f(1)=1'}</Tex>.</li>
         <li><Tex>{String.raw`P_1\to P_2\to P_3`}</Tex>: precursores en maduración; tres compartimentos en serie con <Tex>{String.raw`k = 3/\tau`}</Tex> dan un <b>retardo</b> medio <Tex>{String.raw`\tau`}</Tex> (distribución de Erlang).</li>
-        <li><Tex>{'H'}</Tex>: recibe los eritrocitos nuevos y la reserva liberada (<Tex>{String.raw`\rho = cR\max(0, d-\varepsilon)`}</Tex>) y pierde los envejecidos (<Tex>{'H/L'}</Tex>, donde <Tex>{'L'}</Tex> es la vida del eritrocito: 115 días en el perro por defecto).</li>
+        <li><Tex>{'H'}</Tex>: recibe los eritrocitos nuevos y la reserva liberada (<Tex>{String.raw`\rho = cR\max(0, d-\varepsilon)`}</Tex>) y pierde los envejecidos (<Tex>{'H/L'}</Tex>, donde <Tex>{'L'}</Tex> es la vida del eritrocito: 120 días en el ser humano por defecto).</li>
         <li><Tex>{'R'}</Tex>: reserva medular de reticulocitos, que se vacía con la hipoxia y se recarga lentamente. Con <Tex>{'p_0 = 1/L'}</Tex>, el estado <Tex>{'H = E = 1'}</Tex> es estacionario.</li>
       </ul>
       <Diagram title="Simulador: hemorragia, altura y recuperación" sub="Modelo conceptual. Arriba, la masa eritrocitaria y la reserva; abajo, la EPO en escala logarítmica. La línea roja vertical marca la perturbación (día 5)." tag="Simulación">
@@ -309,7 +390,7 @@ f(E) &= \frac{E_{\max}\,E}{E_{\max}-1+E}
               <tr><td><Tex>{'g'}</Tex> (ganancia)</td><td>7</td><td>Con un déficit del 30 % la EPO sube ≈ 7×, y con uno del 60 %, ≈ 66×. Las fuentes describen aumentos de cientos a ~1000 veces en la anemia grave, así que el orden de magnitud es razonable. <Cite id="souma-2015" also={['haase-2013']} /></td></tr>
               <tr><td><Tex>{String.raw`E_{\max}`}</Tex></td><td>5</td><td>En ovejas flebotomizadas, la EPO endógena multiplica por ~5 la producción de hemoglobina (función saturable de tipo Hill o Emax). <Cite id="freise-2007" /></td></tr>
               <tr><td><Tex>{String.raw`\tau`}</Tex> (retardo de maduración)</td><td>5 días</td><td>El precursor eritroide hace hasta 5 divisiones en ~5 días <Cite id="usask-eritro" />. Los reticulocitos suben a los 2–4 días y llegan al pico a los ~7–10 días <Cite id="usask-anemia" />. En el modelo, la producción nueva llega al pico ~9 días después de la hemorragia (en ovejas, el pico de reticulocitos se observó al día 8 <Cite id="neelakantan-2009" />).</td></tr>
-              <tr><td><Tex>{'L'}</Tex> (vida del eritrocito)</td><td>perro 115 · gato 70 · caballo 145 · bovino 160 días</td><td>Perro 110–120, gato 65–76, caballo 140–150, bovino ~160 días. <Cite id="eclinpath-normal" /></td></tr>
+              <tr><td><Tex>{'L'}</Tex> (vida del eritrocito)</td><td>humano 120 · perro 115 · gato 70 · caballo 145 · bovino 160 días</td><td>Humano: hasta 120 días <Cite id="openstax-18-3" />. Perro 110–120, gato 65–76, caballo 140–150, bovino ~160 días <Cite id="eclinpath-normal" />.</td></tr>
             </tbody>
           </table>
         </div>
@@ -332,7 +413,7 @@ f(E) &= \frac{E_{\max}\,E}{E_{\max}-1+E}
           <li><b>Retardo largo + ganancia alta</b> (τ = 10, g = 14): la masa sobrepasa 1 y oscila. El retardo desestabiliza el control.</li>
           <li><b>Ganancia baja</b> (g = 2): la recuperación es lenta, porque el sistema responde poco a la hipoxia.</li>
           <li><b>Altura</b>: para compensar el 20 % menos de O₂ del aire haría falta una masa de 1,25, pero el modelo se estabiliza en ≈ 1,21 y la EPO se queda algo por encima de 1. Es el error en estado estacionario de un control proporcional.</li>
-          <li><b>Especies</b>: repite la hemorragia con gato, perro, caballo y bovino. ¿Por qué tarda más la especie con eritrocitos más longevos? (Pista: compara <Tex>{'p_0 = 1/L'}</Tex>.)</li>
+          <li><b>Especies</b>: repite la hemorragia con el humano, el gato, el perro, el caballo y el bovino. ¿Por qué tarda más la especie con eritrocitos más longevos? (Pista: compara <Tex>{'p_0 = 1/L'}</Tex>.)</li>
         </ol>
       </Callout>
     </Lesson>

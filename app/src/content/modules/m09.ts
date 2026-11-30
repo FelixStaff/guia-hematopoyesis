@@ -85,6 +85,24 @@ export const review: ModuleReview = {
       answer: 1,
       explain: 'En los rumiantes representan el 15–60 % de los linfocitos circulantes; en el cerdo también son prominentes. En el ratón son ~1 % de los timocitos.',
     },
+    {
+      q: '¿Qué forma el pre-BCR de la célula pre-B?',
+      options: ['Cadena pesada μ + cadena ligera sustituta (VpreB + λ5)', 'Cadena κ + cadena λ', 'IgM + IgD', 'TCR β + pre-Tα'],
+      answer: 0,
+      explain: 'La cadena μ recién reordenada se acopla a la cadena ligera sustituta. Su señal provoca expansión clonal y exclusión alélica; después se reordena la cadena ligera.',
+    },
+    {
+      q: 'Una célula B inmadura reconoce con fuerza un antígeno propio en la MO. ¿Cuál es su primera opción para sobrevivir?',
+      options: ['Cambiar de clase a IgG', 'Editar el receptor (reordenar otra cadena ligera)', 'Convertirse en célula plasmática', 'Migrar al timo'],
+      answer: 1,
+      explain: 'Tolerancia central B: edición del receptor; si falla, deleción (apoptosis); ante autoantígenos débiles, anergia. Más del 85 % de las B inmaduras no sale de la MO.',
+    },
+    {
+      q: '¿Qué miden los TREC en la sangre?',
+      options: ['La producción de anticuerpos', 'La salida reciente de linfocitos T desde el timo', 'El número de NK', 'La actividad de la MO eritroide'],
+      answer: 1,
+      explain: 'Son círculos de ADN escindidos al reordenar el TCR; no se replican y se diluyen con las divisiones. Bajan con la involución del timo, que en el humano es de ≈ 3 %/año hasta la mediana edad y ≈ 1 %/año después.',
+    },
   ],
   cards: [
     { id: 'm9-1', module: 9, front: 'Ramas de la linfopoyesis (Fig. 11)', back: 'PL (UFC-L) → CMLT → NK, y pro-T → pre-T → linfocito T; PL → CMLB → pro-B → pre-B → linfocito B → (en los tejidos) célula plasmática.' },
@@ -102,5 +120,9 @@ export const review: ModuleReview = {
     { id: 'm9-13', module: 9, front: '(Ampliación) Etapas DN → DP → SP', back: 'DN (CD4⁻CD8⁻, zona subcapsular, prueba del pre-TCR) → DP (CD4⁺CD8⁺, corteza, selección positiva) → SP (CD4⁺ o CD8⁺, médula, selección negativa).' },
     { id: 'm9-14', module: 9, front: '(Ampliación) ¿Cómo muere la mayoría de los timocitos?', back: '«Por abandono»: su receptor no reconoce el MHC propio y no recibe señal de supervivencia. En el ratón muere ~98 % y sobrevive ~2 % de los DP.' },
     { id: 'm9-15', module: 9, front: '(Ampliación) Placa de Peyer ileal de los rumiantes', back: 'Órgano linfoide primario de los linfocitos B en ovinos y bovinos; involuciona hacia la adolescencia. Las placas yeyunales persisten como órganos secundarios.' },
+    { id: 'm9-16', module: 9, front: 'Linfopoyesis B humana (etapas)', back: 'CLP → pro-B (CD34⁺ CD10⁺ CD19⁺ TdT⁺; reordena IgH: D→J y V→DJ) → pre-B (pre-BCR = μ + VpreB/λ5; expansión y exclusión alélica; reordena κ/λ) → B inmadura (IgM; tolerancia central) → B transicional (bazo) → B madura naive (IgM⁺ IgD⁺).' },
+    { id: 'm9-17', module: 9, front: 'Tolerancia central B', back: 'Si el BCR de la B inmadura reconoce lo propio con fuerza: edición del receptor (otra cadena ligera) → si falla, deleción (apoptosis). Ante autoantígenos débiles: anergia. > 85 % de las B inmaduras muere en la MO.' },
+    { id: 'm9-18', module: 9, front: 'Timo humano: tiempos e involución', back: 'Colonización desde la semana 7 posfecundación; T maduros salen desde las semanas 14–16. Involución desde antes de la pubertad: ≈ 3 %/año hasta la mediana edad y ≈ 1 %/año después; sigue produciendo en el adulto. TREC = medida de la producción tímica.' },
+    { id: 'm9-19', module: 9, front: 'Treg y NK humanas', back: 'Treg: FOXP3⁺ CD25 alto, se forman en la médula del timo; frenan la autoinmunidad (sin FOXP3: IPEX). NK ≈ 15 % de los linfocitos: CD56dim CD16⁺ (citotóxicas, mayoría en sangre) y CD56bright (citocinas, ganglios).' },
   ],
 }

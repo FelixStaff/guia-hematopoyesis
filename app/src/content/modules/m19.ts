@@ -1,0 +1,120 @@
+import type { ModuleReview } from '../types'
+
+export const review: ModuleReview = {
+  module: 19,
+  quiz: [
+    {
+      q: '¿Cuál de estas funciones del sistema inmunitario depende sobre todo de las NK y de los linfocitos T CD8⁺?',
+      options: ['Rechazo de injertos por anticuerpos naturales', 'Inmunovigilancia tumoral', 'Barrera química de la piel', 'Opsonización por C3b'],
+      answer: 1,
+      explain: 'La inmunovigilancia tumoral consiste en reconocer y destruir células propias transformadas: las NK detectan la pérdida de MHC I y las señales de estrés, y los T CD8⁺ reconocen péptidos tumorales en MHC I.',
+    },
+    {
+      q: '¿Qué par de órganos son los órganos linfoides primarios en el ser humano?',
+      options: ['Ganglios y bazo', 'Médula ósea y timo', 'Timo y bazo', 'Amígdalas y placas de Peyer'],
+      answer: 1,
+      explain: 'En los primarios se producen y seleccionan los linfocitos (MO → B; timo → T) y se establece la tolerancia central. Ganglios, bazo y MALT (amígdalas, placas de Peyer) son secundarios.',
+    },
+    {
+      q: 'En el ganglio linfático, los linfocitos vírgenes que llegan por la sangre entran a través de…',
+      options: ['Los vasos linfáticos aferentes', 'El seno subcapsular', 'Las vénulas de endotelio alto (HEV) de la paracorteza', 'Los cordones medulares'],
+      answer: 2,
+      explain: 'Las HEV, con su endotelio cúbico, expresan adresinas para la L-selectina y presentan CCL21. Los aferentes traen la linfa (y las dendríticas) desde los tejidos, no los linfocitos de la sangre.',
+    },
+    {
+      q: '¿Qué es la PALS del bazo?',
+      options: ['Los folículos de linfocitos B con centro germinal', 'Una vaina de linfocitos T alrededor de la arteriola central', 'Los cordones de la pulpa roja', 'La zona donde se eliminan los eritrocitos viejos'],
+      answer: 1,
+      explain: 'La vaina linfoide periarteriolar (PALS) es la zona T de la pulpa blanca, equivalente a la paracorteza del ganglio. Los B forman folículos a un lado; los eritrocitos viejos se eliminan en la pulpa roja.',
+    },
+    {
+      q: 'Un eritrocito envejecido y rígido queda retenido en el bazo porque…',
+      options: [
+        'Las HEV lo capturan con selectinas',
+        'No puede deformarse para atravesar las hendiduras de los sinusoides de la pulpa roja y lo fagocitan los macrófagos',
+        'La PALS lo lisa con perforinas',
+        'El complemento forma el MAC en su membrana',
+      ],
+      answer: 1,
+      explain: 'En la pulpa roja la sangre pasa por los cordones (circulación abierta) y debe volver a los sinusoides a través de hendiduras estrechas; los eritrocitos poco deformables se atascan y los macrófagos los fagocitan.',
+    },
+    {
+      q: '¿Qué tienen en común las vías clásica, de las lectinas y alternativa del complemento?',
+      options: ['Todas necesitan anticuerpos', 'Todas empiezan con C1q', 'Todas convergen en una C3 convertasa que corta C3', 'Todas terminan sin formar el MAC'],
+      answer: 2,
+      explain: 'Cada vía tiene un iniciador distinto (C1q + anticuerpo; MBL o ficolinas; C3 espontáneo), pero todas generan una C3 convertasa; el corte de C3 en C3a y C3b es el punto común.',
+    },
+    {
+      q: '¿Cuál es la secuencia correcta de la extravasación leucocitaria?',
+      options: [
+        'Adhesión firme → rodamiento → diapédesis → activación → quimiotaxis',
+        'Rodamiento (selectinas) → activación (quimiocinas) → adhesión firme (integrinas–ICAM-1) → diapédesis → quimiotaxis',
+        'Quimiotaxis → diapédesis → rodamiento → adhesión',
+        'Activación → rodamiento → quimiotaxis → adhesión → diapédesis',
+      ],
+      answer: 1,
+      explain: 'Las selectinas producen uniones débiles (rodamiento); las quimiocinas del endotelio activan las integrinas; LFA-1 y Mac-1 se unen a ICAM-1 (adhesión firme); el leucocito cruza el endotelio (diapédesis) y sigue el gradiente en el tejido (quimiotaxis).',
+    },
+    {
+      q: 'La proteína C reactiva (PCR)…',
+      options: [
+        'La producen las células plasmáticas y es un anticuerpo',
+        'Es una proteína de fase aguda hepática inducida por la IL-6 que opsoniza y activa C1q',
+        'Es un receptor tipo Toll del endosoma',
+        'Disminuye durante la inflamación aguda, como la albúmina',
+      ],
+      answer: 1,
+      explain: 'La PCR es de fase aguda positiva: el hepatocito la produce sobre todo por la IL-6, se une a la fosfocolina microbiana, opsoniza y activa la vía clásica (C1q). Sube cientos de veces en 1–3 días.',
+    },
+    {
+      q: 'En una segunda exposición al mismo antígeno, la respuesta de anticuerpos…',
+      options: [
+        'Es igual de lenta, pero de IgM',
+        'Aparece antes, es mucho mayor y predomina la IgG',
+        'Solo produce IgE',
+        'No existe, porque la tolerancia la bloquea',
+      ],
+      answer: 1,
+      explain: 'Los linfocitos de memoria son más numerosos y se activan con facilidad: casi no hay retraso, el pico es mucho mayor y es sobre todo de IgG de alta afinidad (el cambio de clase y la maduración de la afinidad ya ocurrieron).',
+    },
+    {
+      q: '¿Qué inmunoglobulina atraviesa la placenta y cuál predomina en las secreciones de las mucosas?',
+      options: ['IgM y IgE', 'IgG e IgA', 'IgA e IgG', 'IgD e IgM'],
+      answer: 1,
+      explain: 'La IgG atraviesa la placenta gracias al receptor FcRn; la IgA secretora (dímero con cadena J y componente secretor) protege las mucosas y está en saliva, lágrimas y leche.',
+    },
+    {
+      q: 'Una célula infectada por un virus presenta péptidos virales a…',
+      options: ['Los T CD4⁺, en MHC II', 'Los T CD8⁺, en MHC I', 'Los linfocitos B, en MHC I', 'Los neutrófilos, en MHC II'],
+      answer: 1,
+      explain: 'Las proteínas sintetizadas en el citosol (endógenas) se degradan en el proteasoma, entran al RE por TAP y se cargan en MHC I, que reconocen los T CD8⁺ citotóxicos.',
+    },
+    {
+      q: 'Durante el cambio de clase de IgM a IgG en un linfocito B…',
+      options: [
+        'Cambia la región variable y, por tanto, la especificidad',
+        'Cambia la región constante de la cadena pesada y se conserva la especificidad',
+        'Cambian las cadenas ligeras de κ a λ',
+        'El linfocito B se convierte en un T CD4⁺',
+      ],
+      answer: 1,
+      explain: 'La recombinación de cambio de clase (enzima AID, en el centro germinal, con ayuda T y citocinas) sustituye la región constante (μ → γ) sin tocar la región variable: el anticuerpo reconoce lo mismo, pero con otras funciones.',
+    },
+  ],
+  cards: [
+    { id: 'm19-funciones', module: 19, front: 'Las cuatro funciones del sistema inmunitario', back: 'Defensa contra infecciones; inmunovigilancia tumoral (NK, T CD8⁺); rechazo de injertos (HLA ajeno); daño por inflamación descontrolada (alergia, autoinmunidad).' },
+    { id: 'm19-grupos-celulas', module: 19, front: 'Grupos funcionales de células inmunitarias', back: 'Fagocitos (neutrófilos, monocitos/macrófagos); otros granulocitos y mastocitos (eosinófilos, basófilos, mastocitos); APC (dendríticas, macrófagos, B); linfocitos (T, B, NK).' },
+    { id: 'm19-organos', module: 19, front: 'Órganos linfoides primarios frente a secundarios', back: 'Primarios: MO (B) y timo (T): producción, selección y tolerancia central. Secundarios: ganglios (linfa), bazo (sangre) y MALT (amígdalas, placas de Peyer): encuentro con el antígeno.' },
+    { id: 'm19-ganglio', module: 19, front: 'Zonas del ganglio linfático y su contenido', back: 'Aferentes → seno subcapsular → corteza (folículos B, centros germinales) → paracorteza (T, HEV, dendríticas) → médula (plasmáticas, senos) → eferente en el hilio.' },
+    { id: 'm19-bazo', module: 19, front: 'Pulpa roja y pulpa blanca', back: 'Roja: cordones + sinusoides abiertos; retira eritrocitos viejos y recicla hierro. Blanca: PALS (T) alrededor de la arteriola central y folículos (B). Zona marginal: respuesta rápida a bacterias encapsuladas.' },
+    { id: 'm19-pamp-damp', module: 19, front: 'PAMP, MAMP y DAMP', back: 'PAMP/MAMP: moléculas conservadas de microbios (LPS, flagelina, ARNdc, CpG). DAMP: moléculas propias liberadas por daño (ATP, HMGB1, urato). Las reconocen los PRR: TLR, NLR, RLR, lectinas tipo C.' },
+    { id: 'm19-barreras', module: 19, front: 'Barreras de la primera línea', back: 'Físicas: piel, mucosas, moco, cilios, flujos. Químicas: pH ácido, lisozima, defensinas. Biológicas: microbiota normal.' },
+    { id: 'm19-complemento', module: 19, front: 'Efectos del complemento y quién los produce', back: 'Opsonización: C3b. Inflamación: anafilotoxinas C3a y C5a (C5a también quimiotaxis). Lisis: MAC (C5b-9). Las tres vías convergen en la C3 convertasa.' },
+    { id: 'm19-inflamacion', module: 19, front: 'Cambios vasculares de la inflamación aguda', back: '↑ aporte sanguíneo (vasodilatación: rubor, calor), ↑ permeabilidad capilar (edema: tumor) y ↑ migración de leucocitos al tejido. Más dolor y pérdida de función.' },
+    { id: 'm19-fiebre', module: 19, front: '¿Cómo se produce la fiebre?', back: 'IL-1, TNF-α e IL-6 (pirógenos endógenos) → PGE2 en el hipotálamo (COX-2) → sube el punto de ajuste → vasoconstricción y escalofríos hasta la nueva temperatura.' },
+    { id: 'm19-extravasacion', module: 19, front: 'Pasos y moléculas de la extravasación', back: 'Rodamiento (selectinas P/E ↔ sialil-Lewis X), activación (quimiocinas → integrinas de alta afinidad), adhesión firme (LFA-1/Mac-1 ↔ ICAM-1), diapédesis (PECAM-1), quimiotaxis (C5a, IL-8, LTB4, fMLP).' },
+    { id: 'm19-adaptativa', module: 19, front: 'Características de la inmunidad adaptativa', back: 'Especificidad, diversidad, selección y expansión clonal, memoria y tolerancia. Humoral (B, anticuerpos) y celular (T).' },
+    { id: 'm19-igs', module: 19, front: 'Las cinco clases de Ig en una línea cada una', back: 'IgM: pentámero, primera, mejor activadora del complemento. IgG: la más abundante, secundaria, atraviesa la placenta. IgA: dímero de mucosas y leche. IgE: mastocitos, alergia y helmintos. IgD: BCR del B virgen.' },
+    { id: 'm19-mhc', module: 19, front: 'MHC I frente a MHC II', back: 'MHC I: todas las nucleadas; péptido endógeno (proteasoma → TAP → RE) → T CD8⁺ → perforinas y granzimas. MHC II: APC; péptido exógeno (endosoma, Ii/CLIP, HLA-DM) → T CD4⁺ → citocinas, ayuda a B y macrófagos.' },
+  ],
+}

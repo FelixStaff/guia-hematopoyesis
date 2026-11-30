@@ -1,15 +1,15 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { GLOSSARY } from '../../content/glossary'
-import { MODULES } from '../../content/modules'
+import { MODULES, displayNum } from '../../content/modules'
 
 interface Item { kind: string; title: string; sub: string; to: string; hay: string }
 
 const norm = (s: string) => s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '')
 
 const INDEX: Item[] = [
-  ...MODULES.map((m) => ({ kind: 'Módulo', title: `${m.num}. ${m.title}`, sub: m.subtitle, to: `/m/${m.slug}`, hay: norm(`${m.title} ${m.subtitle}`) })),
-  ...MODULES.flatMap((m) => m.sections.map((s) => ({ kind: 'Sección', title: s.title, sub: `Módulo ${m.num} · ${m.short}`, to: `/m/${m.slug}#${s.id}`, hay: norm(`${s.title} ${m.short}`) }))),
+  ...MODULES.map((m) => ({ kind: 'Módulo', title: `${displayNum(m)}. ${m.title}`, sub: m.subtitle, to: `/m/${m.slug}`, hay: norm(`${m.title} ${m.subtitle}`) })),
+  ...MODULES.flatMap((m) => m.sections.map((s) => ({ kind: 'Sección', title: s.title, sub: `Módulo ${displayNum(m)} · ${m.short}`, to: `/m/${m.slug}#${s.id}`, hay: norm(`${s.title} ${m.short}`) }))),
   ...GLOSSARY.map((g) => ({ kind: 'Glosario', title: g.term + (g.full ? ` — ${g.full}` : ''), sub: g.def, to: `/glosario#${g.id}`, hay: norm(`${g.term} ${g.full ?? ''} ${(g.aliases ?? []).join(' ')} ${g.def}`) })),
   { kind: 'Página', title: 'Mapa general', sub: 'Todo el capítulo en un diagrama', to: '/mapa', hay: 'mapa general conceptual' },
   { kind: 'Página', title: 'Tarjetas de repaso', sub: 'Repetición espaciada (Leitner)', to: '/repaso', hay: 'tarjetas flashcards repaso leitner' },

@@ -1,0 +1,151 @@
+import type { ModuleReview } from '../types'
+
+export const review: ModuleReview = {
+  module: 17,
+  quiz: [
+    {
+      q: 'Con flujo rápido (cizalla alta), ¿qué permite que la plaqueta se ancle al colágeno subendotelial?',
+      options: [
+        'La GPIIb/IIIa uniendo fibrinógeno',
+        'El vWF, que hace de puente entre el colágeno y el complejo GPIb-IX-V',
+        'El factor tisular uniendo al factor VIIa',
+        'La trombina actuando sobre PAR-1',
+      ],
+      answer: 1,
+      explain: 'A cizalla alta la plaqueta no puede unirse directamente al colágeno: el vWF se despliega sobre él y captura el GPIb-IX-V. Después GPVI y GPIa/IIa fijan la plaqueta y GPVI manda la señal de activación.',
+    },
+    {
+      q: '¿Qué gránulo plaquetario contiene ADP, ATP, Ca²⁺ y serotonina?',
+      options: ['Los gránulos α', 'Los gránulos densos (δ)', 'Los lisosomas', 'El sistema tubular denso'],
+      answer: 1,
+      explain: 'Los densos (δ, 4–6 por plaqueta) guardan ADP, ATP, Ca²⁺ y serotonina. Los α (40–80) guardan vWF, fibrinógeno, factor V, fibronectina y PF4.',
+    },
+    {
+      q: 'Un paciente tiene déficit aislado de factor VIII. ¿Qué patrón de laboratorio esperas?',
+      options: [
+        'TP alargado y TTPa normal',
+        'TP normal y TTPa alargado',
+        'TP y TTPa alargados',
+        'TP y TTPa normales',
+      ],
+      answer: 1,
+      explain: 'El VIII es el cofactor de la tenasa, en la rama intrínseca: alarga el TTPa y deja el TP normal. Es la hemofilia A (la B es por déficit de IX, con el mismo patrón).',
+    },
+    {
+      q: 'El déficit de factor XIII produce sangrado, pero el TP y el TTPa son normales. ¿Por qué?',
+      options: [
+        'Porque el XIII no participa en la hemostasia',
+        'Porque el XIII actúa después de que se forme el coágulo: lo entrecruza; las pruebas miden solo el tiempo hasta que aparece la fibrina',
+        'Porque el XIII solo interviene en la fibrinólisis',
+        'Porque el citrato del tubo inactiva al XIII',
+      ],
+      answer: 1,
+      explain: 'El TP y el TTPa cronometran la aparición del coágulo. El XIIIa actúa después, dando enlaces covalentes γ–γ: sin él, el coágulo se forma a tiempo pero no aguanta.',
+    },
+    {
+      q: '¿Cuál es el argumento más fuerte en contra de la cascada clásica como modelo de lo que ocurre in vivo?',
+      options: [
+        'Que el factor tisular no existe en el cuerpo humano',
+        'Que quien carece de factor XII no sangra, aunque su TTPa sea muy largo, y quien carece de VIII o IX sangra mucho aunque la vía extrínseca esté intacta',
+        'Que la trombina no corta el fibrinógeno',
+        'Que el calcio no interviene en la coagulación',
+      ],
+      answer: 1,
+      explain: 'Si fueran dos vías paralelas y redundantes, el déficit de XII debería sangrar y la hemofilia no. El modelo celular lo resuelve: una sola vía de iniciación (FT) y la rama «intrínseca» como amplificador sobre la plaqueta.',
+    },
+    {
+      q: 'En el modelo celular, ¿qué ocurre en la fase de amplificación?',
+      options: [
+        'Se produce el estallido de trombina que convierte el fibrinógeno en fibrina',
+        'Las trazas de trombina activan la plaqueta (PAR) y los cofactores V, VIII y el factor XI sobre su superficie',
+        'El TFPI bloquea el complejo FT–VIIa',
+        'La plasmina degrada la fibrina',
+      ],
+      answer: 1,
+      explain: 'La iniciación (sobre la célula con FT) solo genera trazas de trombina; esa trombina prepara la plataforma plaquetaria y sus cofactores. El estallido llega en la propagación, con la tenasa y la protrombinasa montadas.',
+    },
+    {
+      q: '¿Para qué sirve exactamente la γ-carboxilación dependiente de vitamina K?',
+      options: [
+        'Para que el zimógeno se convierta en enzima activa',
+        'Para crear un dominio Gla muy negativo que, con Ca²⁺ de puente, ancla el factor a la fosfatidilserina de la plaqueta activada',
+        'Para que el factor pueda ser degradado por la plasmina',
+        'Para que el factor atraviese la membrana del hepatocito',
+      ],
+      answer: 1,
+      explain: 'No enciende la enzima: la localiza. Sin Gla el factor circula libre y la reacción, que depende de concentrarse en la membrana de la lesión, se vuelve insignificante.',
+    },
+    {
+      q: '¿Cuáles son los factores dependientes de vitamina K?',
+      options: [
+        'I, V, VIII y XIII',
+        'II, VII, IX, X y las proteínas C y S',
+        'XII, XI, precalicreína y cininógeno',
+        'III, IV y VIII',
+      ],
+      answer: 1,
+      explain: '«1972» (X, IX, VII, II) más la proteína C y la proteína S. La vitamina K hace falta tanto para procoagulantes como para anticoagulantes, por eso la warfarina baja también los frenos.',
+    },
+    {
+      q: 'Las pruebas de coagulación se toman en tubo de citrato (tapón celeste) y no en EDTA porque…',
+      options: [
+        'El citrato activa el factor XII',
+        'El citrato quela el Ca²⁺ de forma reversible, así que en el laboratorio se puede devolver el calcio y dejar que la cascada funcione',
+        'El EDTA destruye el fibrinógeno',
+        'El citrato conserva mejor las plaquetas',
+      ],
+      answer: 1,
+      explain: 'Se extrae 9:1 sangre:citrato, se centrifuga, se añade el reactivo (tromboplastina completa para el TP, activador + fosfolípidos para el TTPa) y se recalcifica cronometrando.',
+    },
+    {
+      q: '¿Cómo frena la vía de la proteína C a la coagulación?',
+      options: [
+        'La trombina unida a la trombomodulina activa la proteína C, que con la proteína S inactiva los cofactores Va y VIIIa',
+        'La proteína C inhibe directamente la trombina formando un complejo covalente',
+        'La proteína C bloquea el complejo FT–VIIa',
+        'La proteína C degrada la fibrina ya formada',
+      ],
+      answer: 0,
+      explain: 'Es realimentación negativa pura: la propia trombina, al encontrarse con endotelio sano, ordena destruir los cofactores que la están produciendo. Quien atrapa a la trombina y al Xa es la antitrombina; quien apaga la iniciación es el TFPI.',
+    },
+    {
+      q: '¿Por qué la fibrinólisis ocurre dentro del coágulo y no por todo el plasma?',
+      options: [
+        'Porque la plasmina solo se sintetiza dentro del coágulo',
+        'Porque el plasminógeno y el tPA se fijan a las lisinas de la fibrina y solo ahí se activan con eficacia, y la plasmina unida a la fibrina está protegida de la α2-antiplasmina',
+        'Porque el PAI-1 solo existe dentro del coágulo',
+        'Porque la plasmina no puede degradar el fibrinógeno',
+      ],
+      answer: 1,
+      explain: 'El sustrato es a la vez el cofactor de su propia destrucción. La plasmina que se escapa al plasma la neutraliza la α2-antiplasmina en segundos; el TAFI, además, recorta esas lisinas y frena el proceso.',
+    },
+    {
+      q: '¿Cuál es la diferencia mecanística entre la heparina no fraccionada y una heparina de bajo peso molecular?',
+      options: [
+        'La HBPM inhibe directamente el factor Xa sin necesitar antitrombina',
+        'La HNF, por ser de cadena larga, puede unir a la vez la antitrombina y la trombina (anti-IIa y anti-Xa); la HBPM, de cadena corta, solo acerca la antitrombina al Xa',
+        'La HNF actúa sobre la VKOR y la HBPM sobre la antitrombina',
+        'La HBPM bloquea el receptor P2Y₁₂ de la plaqueta',
+      ],
+      answer: 1,
+      explain: 'Ninguna de las dos anticoagula por sí misma: ambas catalizan a la antitrombina. Inhibir la trombina exige una cadena larga que haga de andamio; inhibir el Xa, no. Por eso la HNF se vigila con TTPa y la HBPM con actividad anti-Xa si hace falta.',
+    },
+  ],
+  cards: [
+    { id: 'm17-fases', module: 17, front: 'Las tres fases de la hemostasia', back: 'Primaria (vasoconstricción + tapón plaquetario, segundos), secundaria (cascada → fibrina, minutos) y fibrinólisis (plasmina, horas-días). Empiezan a la vez y se solapan: la plaqueta activada es la plataforma de la cascada.' },
+    { id: 'm17-primaria', module: 17, front: 'Secuencia de la hemostasia primaria', back: '1) Vasoconstricción (endotelina, TXA₂, serotonina). 2) Adhesión: vWF entre colágeno y GPIb-IX-V; GPVI y GPIa/IIa unen colágeno. 3) Activación: forma, fosfatidilserina, gránulos α y δ, TXA₂. 4) Agregación: GPIIb/IIIa + fibrinógeno.' },
+    { id: 'm17-receptores', module: 17, front: 'Receptor ↔ ligando de la plaqueta', back: 'GPIb-IX-V ↔ vWF; GPVI y GPIa/IIa ↔ colágeno; P2Y₁₂ y P2Y₁ ↔ ADP; TP ↔ tromboxano A₂; PAR-1/PAR-4 ↔ trombina; GPIIb/IIIa ↔ fibrinógeno (y vWF).' },
+    { id: 'm17-granulos', module: 17, front: 'Gránulos α frente a gránulos densos (δ)', back: 'α (40–80/plaqueta): vWF, fibrinógeno, factor V, fibronectina, PF4, P-selectina. δ o densos (4–6): ADP, ATP, Ca²⁺, serotonina.' },
+    { id: 'm17-vias', module: 17, front: 'Las tres vías de la cascada clásica', back: 'Extrínseca: FT (III) + VIIa, rápida, la dispara la lesión. Intrínseca o de contacto: XII → XI → IX + VIIIa (tenasa), amplificadora. Común: X + Va (protrombinasa) → II → trombina → fibrina → XIIIa.' },
+    { id: 'm17-complejos', module: 17, front: 'Tenasa y protrombinasa', back: 'Tenasa = IXa + VIIIa + Ca²⁺ sobre fosfolípidos → activa el X. Protrombinasa = Xa + Va + Ca²⁺ sobre fosfatidilserina → protrombina a trombina. En ambos, la proteasa corta y el cofactor acelera (hasta ~10⁵ veces).' },
+    { id: 'm17-trombina', module: 17, front: 'Funciones de la trombina', back: 'Fibrinógeno → fibrina; activa XIII; reactiva V, VIII y XI (realimentación +); activa plaquetas por PAR; y unida a trombomodulina activa la proteína C (anticoagulante) y el TAFI (antifibrinolítico).' },
+    { id: 'm17-fibrina', module: 17, front: 'De fibrinógeno a fibrina entrecruzada', back: 'Fibrinógeno 340 kDa, ~45 nm, regiones D–E–D. La trombina corta los fibrinopéptidos A y B del dominio E → quedan expuestos «pomos» que encajan en los «huecos» de los dominios D → protofibrillas medio escalonadas → fibras. El XIIIa forma enlaces covalentes γ–γ.' },
+    { id: 'm17-celular', module: 17, front: 'Modelo celular de la coagulación (3 fases)', back: 'Iniciación sobre la célula con factor tisular (trazas de trombina, frenadas por TFPI y antitrombina); amplificación sobre la plaqueta (activa plaqueta, V, VIII y XI); propagación sobre la plaqueta activada (tenasa + protrombinasa → estallido de trombina).' },
+    { id: 'm17-vitk', module: 17, front: 'Vitamina K: qué hace y en quién', back: 'La GGCX carboxila glutamatos → dominio Gla (muy negativo) → Ca²⁺ → fosfatidilserina de la plaqueta activada. Dependientes: II, VII, IX, X («1972») + proteínas C y S. La vitamina se oxida a epóxido y la VKOR la recicla; la warfarina inhibe la VKOR.' },
+    { id: 'm17-pruebas', module: 17, front: 'TP frente a TTPa', back: 'TP (11–13,5 s): tromboplastina + Ca²⁺; mide extrínseca + común (VII, X, V, II, I); es el del INR y la warfarina. TTPa (25–35 s; apuntes 25–30): activador de contacto + fosfolípidos + Ca²⁺; mide intrínseca + común (XII, XI, IX, VIII, X, V, II, I); vigila la heparina no fraccionada.' },
+    { id: 'm17-patron', module: 17, front: 'Cómo razonar un patrón TP/TTPa', back: 'Solo TP ↑ → factor VII. Solo TTPa ↑ → XII, XI, IX o VIII (hemofilias). Ambos ↑ → vía común (X, V, II, fibrinógeno) o fallo global. Ambos normales con sangrado → factor XIII, plaquetas o vWF.' },
+    { id: 'm17-frenos', module: 17, front: 'Los cuatro frenos naturales', back: 'Antitrombina (serpina; IIa, Xa, IXa, XIa, XIIa; acelerada ~1 000× por el heparán sulfato/heparina); TFPI (Xa y FT–VIIa: apaga la iniciación); proteína C activada + proteína S vía trombomodulina (destruye Va y VIIIa); prostaciclina y NO (frenan la plaqueta).' },
+    { id: 'm17-fibrinolisis', module: 17, front: 'Fibrinólisis: actores e inhibidores', back: 'Plasminógeno → plasmina por tPA (endotelio, solo eficaz sobre la fibrina) o uPA (extravascular). Inhibidores: PAI-1 y PAI-2 (sobre los activadores), α2-antiplasmina (sobre la plasmina libre) y TAFI (quita las lisinas de la fibrina). Producto característico: dímero D.' },
+    { id: 'm17-farmacos', module: 17, front: 'Dianas de los antitrombóticos', back: 'Warfarina → VKOR (INR). Heparinas → antitrombina (HNF: IIa y Xa, TTPa; HBPM: sobre todo Xa). ACOD → Xa (rivaroxabán, apixabán) o IIa (dabigatrán, argatrobán). Aspirina → COX-1/TXA₂. Clopidogrel y ticagrelor → P2Y₁₂. Abciximab y tirofibán → GPIIb/IIIa. Dipiridamol y cilostazol → fosfodiesterasa (↑AMPc). Vorapaxar → PAR-1.' },
+  ],
+}

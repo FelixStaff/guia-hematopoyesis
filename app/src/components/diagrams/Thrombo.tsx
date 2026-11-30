@@ -15,8 +15,8 @@ export function ThromboOriginChain() {
     { label: 'UFC-Meg', sub: 'megacariocítica', spec: CELLS.progenitor.spec, r: 24 },
     { label: 'Megacarioblasto', sub: '15–25 µm', spec: CELLS.megacarioblasto.spec, r: 28 },
     { label: 'Promegacariocito', sub: '≈ 45 µm', spec: CELLS.promegacariocito.spec, r: 36 },
-    { label: 'Megacariocito', sub: '100–200 µm', spec: CELLS.megacariocito.spec, r: 46, f: ['TPO'] },
-    { label: 'Plaquetas', sub: '2–4 µm', spec: CELLS.plaqueta.spec, r: 7 },
+    { label: 'Megacariocito', sub: '50–100 µm (PDF: 100–200)', spec: CELLS.megacariocito.spec, r: 46, f: ['TPO'] },
+    { label: 'Plaquetas', sub: '2–3 µm', spec: CELLS.plaqueta.spec, r: 7 },
   ]
   const W = 940, H = 210
   const xs = [55, 180, 305, 430, 565, 715, 870]
@@ -107,7 +107,7 @@ export function EndomitosisExplorer() {
       </div>
       <Tex block>{String.raw`P_k = 2n \cdot 2^{k} \quad\Longrightarrow\quad \log_2\!\frac{P_k}{n} = k + 1, \qquad V_k \propto P_k \;\Rightarrow\; d_k \approx d_0 \cdot 2^{k/3}`}</Tex>
       <p className="small muted">
-        La relación V ∝ ADN es una primera aproximación: el megacariocito maduro (100–200 µm) es más grande de lo que predice, porque
+        La relación V ∝ ADN es una primera aproximación: el megacariocito maduro (50–100 µm en humanos; 100–200 µm en el PDF) es más grande de lo que predice, porque
         su citoplasma sigue creciendo y llenándose de gránulos durante la maduración, después de terminar las endomitosis.
       </p>
     </div>
@@ -172,7 +172,7 @@ export function MegaAnatomy() {
     <div>
       <div className="seg" style={{ marginBottom: 10 }}>
         <button className={which === 'pro' ? 'on' : ''} onClick={() => setWhich('pro')}>Promegacariocito (~45 µm)</button>
-        <button className={which === 'mega' ? 'on' : ''} onClick={() => setWhich('mega')}>Megacariocito (100–200 µm)</button>
+        <button className={which === 'mega' ? 'on' : ''} onClick={() => setWhich('mega')}>Megacariocito (50–100 µm; PDF: 100–200)</button>
       </div>
       <svg viewBox={`0 0 ${W} ${H}`} style={{ width: '100%' }}>
         {which === 'pro' ? (
@@ -310,12 +310,12 @@ export function PlateletFormation() {
 export function ThromboScale() {
   const [zoom, setZoom] = useState<'todo' | 'pequeñas'>('todo')
   const items = [
-    { id: 'plaqueta', name: 'Plaqueta', um: 3 },
-    { id: 'eritrocito', name: 'Eritrocito (perro)', um: 7 },
-    { id: 'neutrofilo', name: 'Neutrófilo', um: 13 },
+    { id: 'plaqueta', name: 'Plaqueta', um: 2.5 },
+    { id: 'eritrocito', name: 'Eritrocito', um: 7.8 },
+    { id: 'neutrofilo', name: 'Neutrófilo', um: 11 },
     { id: 'megacarioblasto', name: 'Megacarioblasto', um: 20 },
     { id: 'promegacariocito', name: 'Promegacariocito', um: 45 },
-    { id: 'megacariocito', name: 'Megacariocito', um: 150 },
+    { id: 'megacariocito', name: 'Megacariocito', um: 75 },
   ]
   const shown = zoom === 'todo' ? items : items.slice(0, 4)
   const maxUm = Math.max(...shown.map((i) => i.um))
@@ -351,7 +351,7 @@ export function ThromboScale() {
           <text x={(bar * pxPerUm) / 2} y={-6} textAnchor="middle" fontSize={11} className="svg-text">{bar} µm</text>
         </g>
       </svg>
-      <p className="small muted">Valores medios (megacariocito: punto medio del rango 100–200 µm del PDF). Un megacariocito puede tener el diámetro de ~20 eritrocitos en fila.</p>
+      <p className="small muted">Valores medios humanos (megacariocito: punto medio de 50–100 µm; el PDF veterinario da 100–200 µm). Megacarioblasto y promegacariocito: tamaños del PDF, dentro de los rangos humanos. Un megacariocito humano mide lo que ~10 eritrocitos en fila (~20 con la cifra del PDF).</p>
     </div>
   )
 }

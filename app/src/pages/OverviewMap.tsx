@@ -107,7 +107,7 @@ export default function OverviewMap() {
       </section>
 
       <section className="diagram">
-        <div className="diagram-head"><div><div className="dh-title">3 · Las cinco «-poyesis», estadio por estadio</div><p>Radio dibujado en escala de raíz cuadrada del diámetro real, para que quepan a la vez el megacariocito (100–200 µm) y las plaquetas (2–4 µm). Patrón común: la célula se achica (salvo el megacariocito), el núcleo se condensa y la basofilia baja.</p></div><span className="diagram-tag">Mapa</span></div>
+        <div className="diagram-head"><div><div className="dh-title">3 · Las cinco «-poyesis», estadio por estadio</div><p>Radio dibujado en escala de raíz cuadrada del diámetro real, para que quepan a la vez el megacariocito (50–100 µm en humanos; 100–200 µm en el PDF) y las plaquetas (2–3 µm). Patrón común: la célula se achica (salvo el megacariocito), el núcleo se condensa y la basofilia baja.</p></div><span className="diagram-tag">Mapa</span></div>
         <div className="diagram-body">
           <StageStrip stages={ERYTHRO} color="var(--l-ery)" title="Eritropoyesis" slug="eritropoyesis" mod={6} start="UFC-E" end="sangre" />
           <StageStrip stages={GRANULO} color="var(--l-gran)" title="Granulopoyesis" slug="granulopoyesis" mod={7} start="UFC-G" end="sangre → tejido" />

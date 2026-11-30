@@ -1,7 +1,7 @@
 import { Link } from 'react-router-dom'
 import { ExternalLink } from 'lucide-react'
 import { SOURCES_BY_MODULE } from '../components/ui/Lesson'
-import { MODULES } from '../content/modules'
+import { MODULES, displayNum } from '../content/modules'
 import { Callout } from '../components/ui/Callout'
 
 /** Todas las fuentes externas consultadas, agrupadas por módulo. */
@@ -26,7 +26,7 @@ export default function Sources() {
         if (!list.length) return null
         return (
           <section key={m.num}>
-            <h2 style={{ fontSize: '1.3rem' }}><Link to={`/m/${m.slug}`}>Módulo {m.num} · {m.short}</Link></h2>
+            <h2 style={{ fontSize: '1.3rem' }}><Link to={`/m/${m.slug}`}>Módulo {displayNum(m)} · {m.short}</Link></h2>
             <ol className="sources-list">
               {list.map((s, i) => (
                 <li key={s.id}>
