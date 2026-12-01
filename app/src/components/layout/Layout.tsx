@@ -54,7 +54,7 @@ export function Layout({ children }: { children: ReactNode }) {
               {[m].map((m) => (
                 <NavLink key={m.slug} to={`/m/${m.slug}`} className={({ isActive }) => `nav-item ${isActive ? 'active' : ''} ${done.includes(m.num) ? 'done' : ''}`}>
                   <span className="nav-num">{done.includes(m.num) ? '✓' : displayNum(m)}</span>
-                  <span className="nav-text">{m.short}<small>{m.minutes} min · {m.pdfPages.includes('Medicina') ? 'medicina' : m.pdfPages.startsWith('—') ? 'extra' : `pág. ${m.pdfPages}`}</small></span>
+                  <span className="nav-text">{m.short}<small>{m.week ? `Sem. ${m.week} · ` : ''}{m.minutes} min · {m.pdfPages.includes('Medicina') ? 'medicina' : m.pdfPages.startsWith('—') ? 'extra' : `pág. ${m.pdfPages}`}</small></span>
                 </NavLink>
               ))}
             </div>

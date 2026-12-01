@@ -4,6 +4,7 @@ import { T } from '../../components/ui/Term'
 import { Callout } from '../../components/ui/Callout'
 import { Tex } from '../../components/ui/Tex'
 import { GlobinSwitch, HbStructure, HemePipeline, O2Modulators } from '../../components/diagrams/Hemoglobin'
+import { O2Curve } from '../../components/diagrams/Prenatal'
 
 export default function M13() {
   return (
@@ -188,11 +189,27 @@ export default function M13() {
         <li><Tex>{'P_{50}'}</Tex> (<T id="p50" />): pO₂ con la mitad de los sitios ocupados. En el adulto, <b>≈ 26–27 mmHg</b> a pH 7,4 y 37 °C. <Cite id="statpearls-o2" /></li>
         <li><Tex>n</Tex>, coeficiente de Hill: <b>≈ 2,7–2,8</b> para la HbA. Mide la cooperatividad (1 = ninguna; 4 = máximo teórico para cuatro sitios). <Cite id="jakubowski-o2" /></li>
       </ul>
+      <p>
+        <b>Más afinidad = <Tex>{'P_{50}'}</Tex> menor = curva desplazada a la izquierda.</b> Es lo que distingue a las hemoglobinas
+        prenatales de la materna: la HbF tiene una P₅₀ de ~19 mmHg frente a ~27 de la HbA, así que a la pO₂ baja de la placenta se carga
+        más que la sangre materna y el O₂ pasa hacia el feto (la causa molecular, el 2,3-BPG, está en la sección siguiente). <Cite id="statpearls-co2" />
+      </p>
+      <Diagram title="Madre frente a feto: Hb embrionaria, fetal y adulta en el mismo gráfico" sub="Esquema propio. Desliza la pO₂ y compara cuánto O₂ carga cada hemoglobina en la placenta (~20–40 mmHg) y en el pulmón. Aquí cambia la hemoglobina; en el diagrama de la sección siguiente cambian los moduladores." tag="Interactivo">
+        <O2Curve />
+      </Diagram>
+      <Callout kind="veterinaria" title="En veterinaria: el botón «Vaca»">
+        El botón «Vaca» del diagrama usa P₅₀ medidas en vacas gestantes: 24,8 mmHg en la sangre fetal frente a 35,5 mmHg en la materna
+        (Comline y Silver, 1974) <Cite id="comline1974" />. En los rumiantes la diferencia se debe a una Hb fetal propia, porque el 2,3-DPG casi no modifica su
+        afinidad; en la yegua y la cerda depende sobre todo de un 2,3-DPG más bajo en el eritrocito fetal. El detalle por especie, con sus
+        fuentes, está en <Link to="/m/hematopoyesis-prenatal#hemoglobinas">Hematopoyesis prenatal</Link>.
+      </Callout>
       <Callout kind="analogy" title="Para matemáticos: es una regresión logística en ln p">
         <p>
           Con <Tex>{String.raw`u = \ln p`}</Tex>, la ecuación de Hill es exactamente <Tex>{String.raw`S = \sigma\big(n\,(u - \ln P_{50})\big)`}</Tex>, con
           <Tex>{String.raw`\sigma(z) = 1/(1+e^{-z})`}</Tex>. El coeficiente <Tex>n</Tex> es la pendiente y <Tex>{String.raw`\ln P_{50}`}</Tex>, el umbral.
           Los moduladores (pH, 2,3-BPG, temperatura) solo <b>trasladan el umbral</b>: cambian <Tex>{'P_{50}'}</Tex> sin cambiar mucho <Tex>n</Tex>.
+          Lo mismo separa la HbF de la HbA: un umbral más bajo (como bajar el sesgo de una neurona logística). Como la placenta cae en la
+          parte empinada, esa pequeña diferencia de <Tex>{'P_{50}'}</Tex> da una gran diferencia de saturación, y ese gradiente mueve el O₂ de la madre al feto.
         </p>
         <p>
           La <b>sensibilidad</b> es la derivada <Tex>{String.raw`\frac{dS}{dp} = \frac{n}{p}\,S\,(1-S)`}</Tex>, cuyo máximo está en
@@ -243,8 +260,10 @@ export default function M13() {
       <Callout kind="concept" title="Por qué la HbF une menos 2,3-BPG">
         En la cadena γ, la <b>His143</b> de la β está sustituida por una <b>serina</b>, sin carga positiva: el bolsillo del 2,3-BPG (cargado
         negativamente) pierde un punto de anclaje. <Cite id="ucsb-hbf" /> Con menos 2,3-BPG unido, la HbF queda más en R: tiene <b>más afinidad</b> (P₅₀
-        ~19 mmHg frente a ~27 de la HbA) y puede tomar O₂ de la sangre materna en la placenta. <Cite id="statpearls-co2" /> La consecuencia fisiológica
-        se explica con la curva del módulo <Link to="/m/hematopoyesis-prenatal">Hematopoyesis prenatal</Link>; prueba el botón «HbF» del diagrama.
+        ~19 mmHg frente a ~27 de la HbA) y puede tomar O₂ de la sangre materna en la placenta. <Cite id="statpearls-co2" /> Su consecuencia en la
+        placenta es la que viste en el diagrama «Madre frente a feto» de la sección anterior; aquí puedes activar el botón «HbF» para
+        moverla con los moduladores. Cuándo se fabrica cada hemoglobina está en{' '}
+        <Link to="/m/hematopoyesis-prenatal#hemoglobinas">Hematopoyesis prenatal</Link>.
       </Callout>
       <Callout kind="warning" title="Ojo: cifras que varían según la fuente (CO₂)">
         Los apuntes del curso dicen que la hemoglobina transporta <b>~23 %</b> del CO₂, y OpenStax da <b>23–24 %</b> como carbaminohemoglobina. <Cite id="openstax-hb" /> Otros

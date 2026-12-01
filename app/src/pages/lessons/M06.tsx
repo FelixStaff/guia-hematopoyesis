@@ -21,16 +21,16 @@ export default function M06() {
         'Reconocer cada estadio en un frotis de médula ósea (Fig. 6) y distinguir reticulocito y eritrocito en sangre (Fig. 7).',
         'Describir la expulsión del núcleo, el papel del macrófago del islote eritroide y en qué se parece y se diferencia de la mitosis y la apoptosis.',
         'Explicar la función de la reserva de reticulocitos y usar su recuento (0,5–2,5 % en el adulto) como indicador de la actividad eritropoyética.',
-        'En veterinaria: distinguir una anemia regenerativa de una no regenerativa y saber por qué el caballo es un caso especial.',
+        'Usar el recuento de reticulocitos como medida de la producción medular: sube cuando la médula responde a una pérdida de eritrocitos, con un retardo de días.',
       ]}
       summary={[
         <>Camino: <b>célula troncal → (progenitor megacariocítico-eritroide) → BFU-E → CFU-E → proeritroblasto → eritroblasto (normoblasto) basófilo → policromatófilo → ortocromático → reticulocito → eritrocito</b>. El capítulo llama UFC-GEMM, CMHem-E y UFC-E a los progenitores.</>,
         <>Humano: <b>~2 × 10¹¹ eritrocitos al día</b> (~2 millones por segundo); <b>5–7 días</b> del proeritroblasto al reticulocito en la MO; el reticulocito madura <b>1–2 días</b> en la sangre y es el <b>0,5–2,5 %</b> de los eritrocitos. Fases: <b>compromiso</b>, <b>expansión</b> (EPO, sobre la CFU-E) y <b>maduración terminal</b>. GATA-1 dirige la diferenciación eritroide.</>,
-        <>Tres tendencias simultáneas: <b>el tamaño baja</b> (20–25 → 16–18 → 12–15 → 10–15 µm), <b>el núcleo se achica, se condensa y se expulsa</b>, y <b>los ribosomas bajan mientras la hemoglobina se acumula</b> (azul → gris-violeta → rosa).</>,
+        <>Tres tendencias simultáneas: <b>el tamaño baja</b> (humano: 14–19 → 12–15 → 10–15 → 8–12 µm; capítulo: 20–25 → 16–18 → 12–15 → 10–15), <b>el núcleo se achica, se condensa y se expulsa</b>, y <b>los ribosomas bajan mientras la hemoglobina se acumula</b> (azul → gris-violeta → rosa).</>,
         <>Los nombres describen el color del citoplasma: <i>basófilo</i> (ARN), <i>policromatófilo</i> (ARN + Hb), <i>ortocromático</i> (Hb, el color "correcto" del eritrocito).</>,
         <>El núcleo picnótico se expulsa con un halo de citoplasma y lo fagocita el <b>macrófago del islote eritroide</b>. La condensación usa piezas de la mitosis (láminas, histonas) y de la apoptosis (caspasa 3), pero es un proceso distinto.</>,
         <><b>Reticulocito</b>: sin núcleo, con algunos ribosomas y mitocondrias; madura en sangre en <b>24–48 h</b>. Hay una reserva medular permanente que se libera en las hemorragias agudas. Su recuento es el indicador por excelencia de la actividad eritropoyética.</>,
-        <>(En veterinaria) Una anemia es <b>regenerativa</b> si la médula responde con reticulocitosis, visible a los <b>3–4 días</b> y con pico a los ~7–10. En el perro se cuentan todos los reticulocitos, en el gato solo los <b>agregados</b>, y en el <b>caballo</b> no sirven (se usan el VCM, el RDW y la evolución del hematocrito).</>,
+        <>El recuento de reticulocitos <b>mide la producción medular</b>: si la médula responde a una pérdida de eritrocitos, los reticulocitos suben, pero con un <b>retardo de días</b> (la EPO sube en horas). (En veterinaria, eso define la anemia <b>regenerativa</b>; en el gato solo cuentan los reticulocitos agregados y en el caballo el recuento no sirve).</>,
       ]}
     >
       <p>
@@ -111,7 +111,7 @@ export default function M06() {
       <div className="grid-3">
         <div className="card"><h4>1 · Compromiso eritroide</h4><p>Célula troncal → MEP → <b>BFU-E</b> → <b>CFU-E</b>. Las células aún no se reconocen al microscopio (parecen linfocitos pequeños).</p></div>
         <div className="card"><h4>2 · Expansión</h4><p>Multiplicación masiva y rápida de la CFU-E y los primeros precursores. Es la fase que depende de la <b>EPO</b>: sin ella, las CFU-E mueren por apoptosis.</p></div>
-        <div className="card"><h4>3 · Maduración terminal</h4><p>Proeritroblasto → … → reticulocito: unas 4 divisiones, síntesis de hemoglobina, condensación del núcleo y <b>enucleación</b>.</p></div>
+        <div className="card"><h4>3 · Maduración terminal</h4><p>Proeritroblasto → … → reticulocito: 4–5 divisiones, síntesis de hemoglobina, condensación del núcleo y <b>enucleación</b>.</p></div>
       </div>
       <h3>La eritropoyesis humana en cifras</h3>
       <div className="table-wrap">
@@ -120,7 +120,7 @@ export default function M06() {
           <tbody>
             <tr><td>Producción diaria</td><td><b>~2 × 10¹¹ eritrocitos/día</b> (≈ 2 millones por segundo)</td><td><Cite id="dzierzak-2013" also={['openstax-eritro']} /></td></tr>
             <tr><td>Del proeritroblasto al reticulocito (en la MO)</td><td><b>~5–7 días</b></td><td>apuntes del curso; <Cite id="pathout-eritro" /></td></tr>
-            <tr><td>Divisiones de la maduración terminal</td><td>~4 (de 1 proeritroblasto, hasta ~16 eritrocitos)</td><td><Cite id="pathout-eritro" also={['barminko-2016']} /></td></tr>
+            <tr><td>Divisiones de la maduración terminal</td><td>4–5 (de 1 proeritroblasto, ~16–32 eritrocitos)</td><td><Cite id="pathout-eritro" also={['barminko-2016']} /></td></tr>
             <tr><td>Maduración del reticulocito en la sangre</td><td><b>1–2 días</b></td><td><Cite id="statpearls-reti" also={['openstax-eritro']} /></td></tr>
             <tr><td>Reticulocitos en sangre</td><td><b>0,5–2,5 %</b> de los eritrocitos</td><td><Cite id="statpearls-reti" /></td></tr>
             <tr><td>Vida del eritrocito</td><td>~120 días</td><td><Cite id="openstax-eritro" /></td></tr>
@@ -148,7 +148,7 @@ export default function M06() {
       </PdfQuote>
       <p>Este párrafo resume todo el proceso. Contiene tres tendencias que ocurren al mismo tiempo:</p>
       <div className="grid-3">
-        <div className="card"><h4>1 · El tamaño baja</h4><p>20–25 µm → 16–18 → 12–15 → 10–15 → eritrocito (7–8 µm en el humano <Cite id="openstax-eritro" />; ≈ 7 µm en el perro <Cite id="adili-2016" />). Cada división reparte el citoplasma entre dos hijas.</p></div>
+        <div className="card"><h4>1 · El tamaño baja</h4><p>Humano: 14–19 µm → 12–15 → 10–15 → 8–12 → eritrocito de 7–8 µm <Cite id="openstax-eritro" /> (capítulo veterinario: 20–25 → 16–18 → 12–15 → 10–15; eritrocito del perro ≈ 7 µm <Cite id="adili-2016" />). Cada división reparte el citoplasma entre dos hijas.</p></div>
         <div className="card"><h4>2 · El núcleo se apaga</h4><p>Pasa de grande y laxo, con nucléolos, a pequeño y denso, y al final <b>picnótico</b>, hasta que es expulsado. Un núcleo condensado ya no transcribe genes.</p></div>
         <div className="card"><h4>3 · Los ribosomas se cambian por hemoglobina</h4><p>Los ribosomas (ARN, que se tiñe de azul) fabrican hemoglobina (que se tiñe de rosa). Al final la fábrica se desmonta y queda solo el producto.</p></div>
       </div>
@@ -213,7 +213,7 @@ export default function M06() {
 
       <h3 id="proeritroblasto">Proeritroblasto (pronormoblasto)</h3>
       <p>
-        Es el <b>primer precursor reconocible al microscopio</b> de la serie roja. Células <b>grandes y ovaladas</b> (<b>20 a 25 µm</b>). Su núcleo es <b>grande, central y con uno o dos <T id="nucleolo">nucléolos</T></b>. El
+        Es el <b>primer precursor reconocible al microscopio</b> de la serie roja. Células <b>grandes y ovaladas</b> (<b>14–19 µm</b> en el humano; el capítulo da 20–25 µm). Su núcleo es <b>grande, central y con uno o dos <T id="nucleolo">nucléolos</T></b>. El
         citoplasma es <b>moderadamente basófilo</b>. Después de una división mitótica se diferencian a eritroblastos basófilos.
       </p>
       <p className="small muted">
@@ -222,7 +222,7 @@ export default function M06() {
 
       <h3 id="basofilo">Eritroblasto basófilo (normoblasto basófilo)</h3>
       <p>
-        Células más pequeñas (<b>16–18 µm</b>), con un núcleo de menor tamaño y <b>más denso</b>, <b>sin nucléolo evidente</b>. El
+        Células más pequeñas (<b>12–15 µm</b> en el humano; capítulo: 16–18 µm), con un núcleo de menor tamaño y <b>más denso</b>, <b>sin nucléolo evidente</b>. El
         citoplasma es <b>intensamente basófilo</b>, excepto en un área pálida donde se encuentra el <b>complejo de Golgi</b> (flecha delgada de la Fig. 6B).
       </p>
       <p className="small muted">
@@ -232,14 +232,14 @@ export default function M06() {
 
       <h3 id="policromatofilo">Eritroblasto policromatófilo (policromático)</h3>
       <p>
-        Son más pequeños (<b>12–15 µm</b>). En su citoplasma se observan <b>áreas basófilas y otras acidófilas</b> (policromatofilia): la
+        Son más pequeños (<b>10–15 µm</b> en el humano; capítulo: 12–15 µm). En su citoplasma se observan <b>áreas basófilas y otras acidófilas</b> (policromatofilia): la
         basofilia se debe a la abundante cantidad de polirribosomas y la acidofilia al depósito de hemoglobina. El tamaño del núcleo
         disminuye y este ocupa, aproximadamente, <b>la mitad del volumen celular</b>.
       </p>
 
       <h3 id="ortocromatico">Eritroblasto ortocromático o normoblasto</h3>
       <p>
-        Los policromatófilos se dividen y se diferencian a eritroblastos ortocromáticos o <T id="eritroblasto-ortocromatico">normoblastos</T> (<b>10–15 µm</b>), con
+        Los policromatófilos se dividen y se diferencian a eritroblastos ortocromáticos o <T id="eritroblasto-ortocromatico">normoblastos</T> (<b>8–12 µm</b> en el humano; capítulo: 10–15 µm), con
         <b> citoplasma acidófilo</b> y <b>núcleo pequeño, <T id="picnosis">picnótico</T> y excéntrico</b> (flecha gruesa de la Fig. 6D). Este
         núcleo se expulsa rodeado por un halo de citoplasma y es fagocitado por el macrófago que se encuentra en el islote eritroide (Fig. 3).
       </p>
@@ -287,16 +287,14 @@ export default function M06() {
         se desmontan.
       </p>
       <Callout kind="ampliacion" title="De dónde sale el hierro: hepcidina y ferroportina">
-        <p>
-          El hierro sale a la sangre (desde el intestino, el hígado y los macrófagos que reciclan los eritrocitos viejos) a través de un único
-          «exportador», la <T id="ferroportina" />. La <T id="hepcidina" />, una hormona del hígado, se une a la ferroportina y provoca su
-          degradación: <b>más hepcidina = menos hierro disponible</b>. <Cite id="haase-2013" also={['coffey-ganz-2018']} />
+        El hierro sale a la sangre por un único exportador, la <T id="ferroportina" />, y la <T id="hepcidina" /> del hígado lo cierra: <b>más
+        hepcidina = menos hierro disponible</b>; la <b>eritroferrona</b> de los eritroblastos estimulados por la EPO la baja para que llegue más
+        hierro a la médula <Cite id="haase-2013" also={['coffey-ganz-2018']} />. El circuito completo está en{' '}
+        <Link to="/m/hierro-b12-folato#hepcidina">Hierro: la hepcidina</Link>.
+        <p className="small muted" style={{ margin: '6px 0 0' }}>
+          En veterinaria: la hepcidina alta contribuye a la anemia de la enfermedad renal crónica del gato <Cite id="vaden-2025" />, y la falta
+          de hierro (en perros y gatos, casi siempre por pérdidas crónicas de sangre) da eritrocitos microcíticos e hipocrómicos <Cite id="usask-ferropenia" />.
         </p>
-        <ul style={{ marginBottom: 0 }}>
-          <li><b>Cuando hace falta producir más eritrocitos</b>, los eritroblastos estimulados por la EPO secretan <b>eritroferrona</b>, que reduce la hepcidina y libera el hierro. <Cite id="coffey-ganz-2018" /></li>
-          <li><b>En la inflamación</b> la hepcidina sube y el hierro queda «secuestrado»: contribuye a la anemia de la inflamación (y, en veterinaria, a la anemia de la enfermedad renal crónica del gato). <Cite id="vaden-2025" /></li>
-          <li>Si falta hierro, la célula fabrica menos hemoglobina por célula y sigue dividiéndose: salen eritrocitos <b>más pequeños y pálidos</b> (microcíticos e hipocrómicos), el signo típico de la ferropenia (en perros y gatos suele deberse a pérdidas crónicas de sangre). <Cite id="usask-ferropenia" /></li>
-        </ul>
       </Callout>
       <Callout kind="key" title="Para saber más">
         La estructura de la hemoglobina, las ocho enzimas del hemo (con la ALAS2 regulada por el hierro), los genes de globina y la curva del O₂ están
@@ -374,7 +372,7 @@ export default function M06() {
       <Callout kind="analogy">
         La reserva de reticulocitos funciona como un <b>buffer precargado</b> o un <i>warm pool</i> de instancias: la producción desde cero
         (de UFC-E a reticulocito) tarda días, así que el sistema mantiene un stock casi terminado para absorber picos de demanda
-        inmediatos mientras la fábrica (estimulada por la EPO, módulo 5) aumenta su capacidad.
+        inmediatos mientras la fábrica (estimulada por la EPO; ver <Link to="/m/regulacion#epo-lazo">Regulación</Link>) aumenta su capacidad.
       </Callout>
       <Callout kind="key" title="En el humano">
         El reticulocito madura en la sangre en <b>1–2 días</b> (coincide con las 24–48 h del capítulo) y representa el <b>0,5–2,5 %</b> de los
@@ -382,12 +380,10 @@ export default function M06() {
         produjo en los últimos días: por eso el recuento de reticulocitos es <b>el indicador por excelencia de la actividad eritropoyética</b>. Su
         corrección por el hematocrito se ve en <Link to="/m/hemograma">Valores e índices del hemograma humano</Link>.
       </Callout>
-      <Callout kind="extra" title="Dato extra: cómo se ven y se cuentan los reticulocitos">
-        Para contarlos se usan <b>tinciones supravitales</b> (sobre células vivas, antes de fijar), como el <b>azul de metileno nuevo</b>{' '}
-        o el azul de cresil brillante: tiñen el ARN ribosómico residual, que precipita en forma de gránulos o de una red («retículo», de
-        ahí el nombre). En el frotis con Giemsa o Wright, esas mismas células se ven como <b>policromatófilos</b> (azul-violeta). <Cite id="burton-lalande" also={['eclinpath-regen']} /> Hoy
-        los analizadores automáticos los cuentan con colorantes fluorescentes de ARN.
-      </Callout>
+      <p>
+        Se cuentan con una <b>tinción supravital</b> que precipita su ARN residual en forma de red («retículo»); en el frotis con Giemsa se ven
+        como policromatófilos. La técnica está en <Link to="/m/hemograma#reticulocitos">Biometría hemática: reticulocitos</Link>.
+      </p>
       <Callout kind="veterinaria" title="En veterinaria: los reticulocitos según la especie">
         <p style={{ marginBottom: 0 }}>
           El recuento indica si una anemia es <b>regenerativa</b> (la MO responde) o <b>no regenerativa</b>, y hay grandes diferencias
@@ -398,17 +394,16 @@ export default function M06() {
           analizadores automáticos sí se detecta una liberación pequeña en caballos muy anémicos o tratados con EPO. <Cite id="cooper-2005" />)
         </p>
       </Callout>
-      <Callout kind="extra" title="Dato extra: cuánto vive un eritrocito">
-        <p>
-          La vida de un eritrocito en circulación (no confundir con una «vida media» en sentido estadístico: los eritrocitos mueren
-          sobre todo por envejecimiento, no al azar) es de unos <b>120 días en el humano</b> <Cite id="openstax-eritro" /> y depende de la especie
-          (las demás filas son especies veterinarias y de laboratorio):
-        </p>
+      <p>
+        Una vez en la sangre, el eritrocito humano vive <b>~120 días</b> <Cite id="openstax-eritro" /> y lo retiran sobre todo los macrófagos
+        (destrucción extravascular). Cómo envejece, qué señales marcan su retirada y qué ocurre con su hemo están en{' '}
+        <Link to="/m/fisiologia-eritrocito#envejecimiento">Fisiología del eritrocito: envejecimiento y eliminación</Link>.
+      </p>
+      <Callout kind="veterinaria" title="En veterinaria: cuánto vive un eritrocito según la especie">
         <div className="table-wrap">
           <table className="data">
             <thead><tr><th>Especie</th><th>Vida del eritrocito</th><th>Fuente</th></tr></thead>
             <tbody>
-              <tr><td><b>Humano</b></td><td><b>~120 días</b></td><td><Cite id="openstax-eritro" /></td></tr>
               <tr><td>Perro</td><td>110–120 días</td><td><Cite id="eclinpath-normal" also={['miglio-2023']} /></td></tr>
               <tr><td>Gato</td><td>65–76 días</td><td><Cite id="eclinpath-normal" /></td></tr>
               <tr><td>Caballo</td><td>140–150 días (hasta 155–160 según el estudio)</td><td><Cite id="eclinpath-normal" also={['lumsden-1975', 'miglio-2023']} /></td></tr>
@@ -422,10 +417,8 @@ export default function M06() {
           </table>
         </div>
         <p style={{ marginBottom: 0 }}>
-          Al final de su vida, los macrófagos (sobre todo los del bazo) los retiran de la circulación; en el animal sano, solo ~1 % se
-          destruye dentro de los vasos. <Cite id="msd-rbc" /> Los apuntes del curso, para el humano, dan ~90 % de destrucción extravascular y
-          ~10 % intravascular: ambas fuentes coinciden en que la vía principal es el macrófago, pero difieren en la fracción intravascular. Ver{' '}
-          <Link to="/m/fisiologia-eritrocito">Fisiología del eritrocito</Link>.
+          En el animal sano, solo ~1 % de los eritrocitos se destruye dentro de los vasos <Cite id="msd-rbc" />; los apuntes del curso, para el
+          humano, dan ~10 % intravascular.
         </p>
       </Callout>
 
@@ -452,7 +445,7 @@ export default function M06() {
           Tras una hemorragia o una crisis hemolítica, la reticulocitosis tarda <b>3–4 días</b> en hacerse evidente y llega al pico a los
           ~<b>7–10 días</b>, según la especie. Si se mide demasiado pronto, una anemia que sí será regenerativa parece no regenerativa: a veces
           hay que repetir el hemograma a los pocos días. <Cite id="msd-anemia" also={['usask-anemia', 'eclinpath-regen']} /> Es el mismo retardo que
-          modela el simulador del módulo 5.
+          modela el simulador del <Link to="/m/regulacion#simulador">módulo de regulación</Link>.
         </p>
       </Callout>
       <Diagram title="En veterinaria: cronología de la respuesta regenerativa tras una hemorragia aguda" sub="Esquema propio con datos de varias fuentes (la curva de EPO procede de ovejas). La banda clara es el periodo en que se detecta el cambio; la oscura, el pico." tag="Ampliación">

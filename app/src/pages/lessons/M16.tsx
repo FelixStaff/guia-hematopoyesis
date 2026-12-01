@@ -31,8 +31,11 @@ export default function M16() {
       ]}
     >
       <p>
-        Todos los módulos anteriores describen la fábrica. Este describe el <b>producto</b>: qué hay en la sangre de un adulto sano, cuánto se produce
-        cada día y cómo se mide. En México el análisis se llama <b><T id="biometria-hematica">biometría hemática</T> (BH)</b>; en otros países,
+        Los módulos anteriores describen la fábrica de eritrocitos; aquí se mide el <b>producto</b> completo: qué hay en la sangre de un adulto
+        sano, cuánto se produce cada día y cómo se mide. Para los leucocitos y las plaquetas te basta la tabla del{' '}
+        <Link to="/m/kit-de-supervivencia#celulas-maduras">kit de supervivencia</Link>; se estudian a fondo en{' '}
+        <Link to="/m/granulopoyesis">granulopoyesis</Link>, <Link to="/m/monocitopoyesis">monocitopoyesis</Link> y{' '}
+        <Link to="/m/trombopoyesis">trombopoyesis</Link>. En México el análisis se llama <b><T id="biometria-hematica">biometría hemática</T> (BH)</b>; en otros países,
         <i> hemograma</i>, y en inglés, <i>complete blood count</i> (CBC). Es el estudio de laboratorio que más se pide. Aquí se estudia como
         fisiología: qué significa cada número y de dónde sale. La interpretación clínica queda para cursos posteriores, salvo el algoritmo de
         lectura que el curso incluye y que se explica al final desde sus mecanismos.
@@ -72,7 +75,7 @@ export default function M16() {
         <p style={{ marginBottom: 0 }}>
           Y lo medido: ~5 × 10¹² eritrocitos/L × 5 L ≈ 2,5 × 10¹³. Coinciden. Si las células mueren al azar (salida exponencial con semivida
           {' '}<Tex>{String.raw`t_{1/2}`}</Tex>), el tiempo medio es <Tex>{String.raw`\tau = t_{1/2}/\ln 2`}</Tex>; si mueren por edad (eritrocitos),
-          {' '}<Tex>\tau</Tex> es directamente la vida. Es la misma ecuación de estado estacionario del <Link to="/m/kit-de-supervivencia">módulo 0</Link>.
+          {' '}<Tex>\tau</Tex> es directamente la vida. Es la misma ecuación de estado estacionario del <Link to="/m/kit-de-supervivencia">kit de supervivencia</Link>.
         </p>
       </Callout>
       <Diagram title="La fábrica de sangre en cifras" sub="Arriba: producción, permanencia y masa de cada línea (escala logarítmica). Abajo: qué pasa con la masa si la producción cambia de golpe." tag="Modelo"
@@ -84,11 +87,10 @@ export default function M16() {
         horas; si se duplica la de eritrocitos, la masa eritrocitaria tarda <b>meses</b> en llegar al nuevo equilibrio, porque los eritrocitos
         viejos siguen vivos. Por eso la masa de eritrocitos es tan estable (un amortiguador lento) y la de neutrófilos tan cambiante.
       </Callout>
-      <Callout kind="warning" title="Ojo: la vida media del neutrófilo se ha discutido">
-        La estimación clásica es una semivida en sangre de ~7 h (6–8 h) <Cite id="summers-2010" />. Un estudio de 2010 con agua deuterada propuso
-        ~3,7 días, pero un nuevo análisis con marcaje isotópico la situó en ≈ 19 h, menos de un día <Cite id="lahoz-2016" />. El botón del diagrama
-        permite comparar las dos cifras de horas: ninguna cambia el orden de magnitud de la masa. Los apuntes del curso dan «menos de 12 h en sangre
-        y 1–2 días en los tejidos».
+      <Callout kind="warning" title="Ojo: la vida media del neutrófilo">
+        Curso: <b>&lt; 12 h en sangre y 1–2 días en los tejidos</b>; el botón del diagrama compara la semivida clásica de ~7 h <Cite id="summers-2010" />
+        con las ≈ 19 h de un análisis más reciente <Cite id="lahoz-2016" />, y ninguna cambia el orden de magnitud de la masa. Por qué las cifras
+        difieren se explica en <Link to="/m/granulopoyesis#cinetica">la granulopoyesis humana en cifras</Link>.
       </Callout>
 
       <Sec id="serie-roja" />
@@ -238,13 +240,19 @@ export default function M16() {
         {' '}<Tex>{String.raw`x_1`}</Tex>, cambian <i>todos</i> los <Tex>{String.raw`p_i`}</Tex> (el «efecto de cierre»). Un descenso aislado de
         neutrófilos hace subir el porcentaje de linfocitos aunque no haya ni un linfocito más: una linfocitosis <b>relativa</b>, no absoluta.
       </p>
-      <Diagram title="Porcentaje frente a cantidad" sub="Mueve los neutrófilos o los linfocitos absolutos y observa cómo cambian los porcentajes de todos los tipos.">
+      <Diagram title="Porcentaje frente a cantidad" sub="Mueve los recuentos absolutos (o elige un escenario) y observa cómo cambian los porcentajes de todos los tipos, aunque no hayan cambiado." tag="Interactivo">
         <DifferentialDemo />
       </Diagram>
       <Callout kind="analogy" title="Analogía: cuota de mercado frente a ventas">
         Si una empresa mantiene sus ventas y la competencia se hunde, su cuota de mercado sube sin haber vendido más. El porcentaje de un tipo
         celular es su «cuota»; el recuento absoluto son sus «ventas». Para saber si la médula fabrica más (o el tejido consume más) de un tipo, hay que
         mirar las ventas: <Tex>{String.raw`x_i = p_i\times\text{leucocitos totales}`}</Tex>.
+      </Callout>
+      <Callout kind="key" title="Se profundiza en…">
+        Aquí basta saber leer la fórmula. Qué hace cada leucocito y qué situaciones suelen elevar cada tipo se estudia en{' '}
+        <Link to="/m/granulopoyesis#variantes">granulopoyesis</Link> (neutrófilos, eosinófilos y basófilos),{' '}
+        <Link to="/m/monocitopoyesis">monocitopoyesis</Link> y <Link to="/m/linfopoyesis">linfopoyesis</Link>; las plaquetas, en{' '}
+        <Link to="/m/trombopoyesis">trombopoyesis</Link>.
       </Callout>
 
       <Sec id="plaquetas" />
@@ -254,12 +262,17 @@ export default function M16() {
         así que el recuento ve solo dos tercios de la masa (de ahí el +1/3 del diagrama de la fábrica).
       </p>
       <p>
-        El <T id="vpm">VPM</T> (volumen plaquetario medio) sale del mismo histograma de impedancia que el VCM, en la región por debajo de ~20 fL.
+        El <T id="vpm">VPM</T> (volumen plaquetario medio) es el <b>tamaño medio de las plaquetas</b>: la media del histograma de volúmenes que el
+        analizador obtiene por impedancia, igual que el VCM, pero en la región por debajo de ~20 fL.
       </p>
       <Callout kind="warning" title="Ojo: cifras que varían según la fuente">
         Los apuntes del curso dan un VPM de <b>6–10 fL</b>; una revisión de 2019 da «habitualmente ~8–12 fL» y subraya que depende del analizador{' '}
-        <Cite id="may-2019" />. Para el examen, 6–10 fL. La biología de la plaqueta está en <Link to="/m/trombopoyesis#plaqueta-humana">trombopoyesis</Link>
-        {' '}y su función en <Link to="/m/hemostasia">hemostasia</Link>.
+        <Cite id="may-2019" />. Para el examen, 6–10 fL.
+      </Callout>
+      <Callout kind="key" title="Se profundiza en…">
+        Cómo se forman las plaquetas a partir del megacariocito y cómo es su estructura, en{' '}
+        <Link to="/m/trombopoyesis#plaqueta-humana">trombopoyesis</Link>; qué hacen al taponar una herida, en{' '}
+        <Link to="/m/hemostasia">hemostasia</Link>.
       </Callout>
 
       <Sec id="variacion" />

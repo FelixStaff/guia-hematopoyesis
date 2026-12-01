@@ -59,7 +59,7 @@ export const review: ModuleReview = {
       q: '¿Cuál de estas células es la más grande?',
       options: ['Neutrófilo', 'Eritrocito', 'Megacariocito', 'Linfocito pequeño'],
       answer: 2,
-      explain: 'El megacariocito mide 100–200 µm (dato del capítulo); un eritrocito ≈ 7 µm y un neutrófilo ≈ 12–15 µm.',
+      explain: 'El megacariocito humano mide 50–100 µm (capítulo veterinario: 100–200); un eritrocito ≈ 7,5–8 µm y un neutrófilo 10–12 µm.',
     },
     {
       q: '¿Qué significa el prefijo «meta-» en «metamielocito»?',
@@ -104,7 +104,7 @@ export const review: ModuleReview = {
     { id: 'm0-9', module: 0, front: 'Mitosis, G0, endomitosis, apoptosis', back: 'Mitosis: división en dos. G0: reposo fuera del ciclo. Endomitosis: replica el ADN sin dividirse (ploidía ×2). Apoptosis: muerte programada (caspasas).' },
     { id: 'm0-10', module: 0, front: '¿Qué es una citocina?', back: 'Proteína señalizadora secretada por una célula que actúa sobre los receptores de otras células; puede estimular o inhibir la proliferación y la diferenciación.' },
     { id: 'm0-11', module: 0, front: '-blasto, -cito, -poyesis, -filo', back: '-blasto: célula inmadura. -cito: célula. -poyesis: formación. -filo: afín a.' },
-    { id: 'm0-12', module: 0, front: 'Tamaños de referencia', back: 'Plaqueta 2–4 µm · eritrocito ≈ 7 µm · linfocito pequeño 7–9 µm · neutrófilo 12–15 µm · monocito 15–20 µm · megacariocito 100–200 µm.' },
+    { id: 'm0-12', module: 0, front: 'Tamaños de referencia', back: 'Plaqueta 2–3 µm · eritrocito 7,5–8 (curso 7,8) · linfocito pequeño 6–9 · neutrófilo 10–12 · monocito 12–20 · megacariocito 50–100 (capítulo: 100–200).' },
     { id: 'm00-h1', module: 0, front: 'La sangre humana en cifras', back: '~5 L (≈ 8 % del peso; H 5–6 L, M 4–5 L); 55 % plasma / 45 % elementos formes; pH 7,35–7,45; ~290 mOsm/kg; ~38 °C; ~5 veces más viscosa que el agua.' },
     { id: 'm00-h2', module: 0, front: 'Composición del plasma', back: 'Agua ~92 %; proteínas ~7 % (albúmina ~54–60 %, globulinas ~38 %, fibrinógeno ~7 %); otros solutos ~1 %. Casi todas las proteínas, del hígado (salvo las inmunoglobulinas).' },
     { id: 'm00-h3', module: 0, front: 'Plasma frente a suero', back: 'Plasma: sangre anticoagulada sin células (con fibrinógeno). Suero: líquido tras la coagulación, sin fibrinógeno ni factores consumidos; SÍ tiene albúmina y globulinas.' },

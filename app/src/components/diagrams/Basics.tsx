@@ -9,89 +9,133 @@ import { MODULES, displayNum, displayNumOf } from '../../content/modules'
 import { CELLS, LINEAGE_COLOR } from '../../content/cells'
 import { CellGlyph, CellIcon } from './CellGlyph'
 
-/* ───────────────────────── Mapa conceptual del capítulo ───────────────────────── */
+/* ───────────────────────── Mapa conceptual de la guía ───────────────────────── */
 
-// Posiciones indexadas por `num` (interno y estable). Columnas: fundamentos → órgano → desarrollo y regulación →
-// linajes (morfología del capítulo) → módulos de Medicina que profundizan cada linaje → medida y síntesis.
+// Posiciones indexadas por `num` (interno y estable). Las columnas siguen el orden de lectura:
+// fundamentos → órgano y desarrollo → regulación → eritrocito → biometría → leucocitos e inmunidad → plaquetas,
+// hemostasia, transfusión y cierre.
+const MAP_COLS = [88, 264, 440, 616, 792, 968, 1144]
 const MAP_POS: Record<number, [number, number]> = {
-  0: [100, 80], 1: [100, 230],
-  2: [295, 80], 3: [295, 230],
-  4: [490, 120], 5: [490, 260], 12: [490, 400],
-  6: [685, 55], 7: [685, 200], 8: [685, 272], 9: [685, 344], 10: [685, 470],
-  13: [880, 40], 14: [880, 108], 15: [880, 176], 19: [880, 330], 17: [880, 445], 18: [880, 513],
-  16: [1070, 176], 11: [1070, 330],
+  0: [MAP_COLS[0], 70], 1: [MAP_COLS[0], 162],
+  2: [MAP_COLS[1], 70], 3: [MAP_COLS[1], 162], 4: [MAP_COLS[1], 254],
+  5: [MAP_COLS[2], 254], 12: [MAP_COLS[2], 346],
+  6: [MAP_COLS[3], 70], 13: [MAP_COLS[3], 162], 14: [MAP_COLS[3], 254], 15: [MAP_COLS[3], 346],
+  16: [MAP_COLS[4], 208],
+  7: [MAP_COLS[5], 70], 8: [MAP_COLS[5], 162], 9: [MAP_COLS[5], 254], 19: [MAP_COLS[5], 346],
+  10: [MAP_COLS[6], 70], 17: [MAP_COLS[6], 162], 18: [MAP_COLS[6], 346], 11: [MAP_COLS[6], 470],
 }
 const MAP_LABEL: Record<number, string> = {
-  0: 'Kit de supervivencia', 1: 'Células madre y UFC', 2: 'Médula ósea', 3: 'H. prenatal', 4: 'H. posnatal y linajes', 5: 'Citocinas',
-  12: 'Regulación genética', 6: 'Eritropoyesis', 7: 'Granulopoyesis', 8: 'Monocitopoyesis', 9: 'Linfopoyesis', 10: 'Trombopoyesis',
-  13: 'Hemoglobina', 14: 'Hierro, B12 y folato', 15: 'Fisiol. eritrocito', 16: 'Hemograma (BH)', 17: 'Hemostasia',
-  18: 'Grupos sanguíneos', 19: 'Sistema inmunitario', 11: 'Síntesis',
+  0: 'Kit de\nsupervivencia', 1: 'Células madre\ny UFC', 2: 'Médula ósea', 3: 'Hematopoyesis\nprenatal', 4: 'Posnatal y\nlinajes',
+  5: 'Citocinas', 12: 'Regulación\ngenética', 6: 'Eritropoyesis', 13: 'Hemoglobina', 14: 'Hierro, B12\ny folato',
+  15: 'Fisiología del\neritrocito', 16: 'Biometría\nhemática', 7: 'Granulopoyesis', 8: 'Monocitopoyesis', 9: 'Linfopoyesis',
+  19: 'Sistema\ninmunitario', 10: 'Trombopoyesis', 17: 'Hemostasia', 18: 'Grupos\nsanguíneos', 11: 'Síntesis',
 }
-const GROUP_COLOR: Record<string, string> = {
-  Fundamentos: 'var(--l-stem)', 'El órgano': 'var(--l-mono)', Desarrollo: 'var(--l-lymph)', 'El eritrocito': 'var(--l-ery)',
-  'Leucocitos y plaquetas': 'var(--l-gran)', 'Hemostasia y transfusión': 'var(--l-meg)', Cierre: 'var(--text-2)',
-}
-const MAP_EDGES: [number, number, string?][] = [
-  [0, 1], [1, 2], [1, 3], [2, 4], [3, 4], [4, 5], [5, 12], [4, 6], [4, 7], [4, 8], [4, 9], [4, 10],
-  [5, 6, 'reg'], [5, 7, 'reg'], [5, 8, 'reg'], [5, 9, 'reg'], [5, 10, 'reg'],
-  [6, 13], [6, 14], [6, 15], [7, 19], [8, 19], [9, 19], [10, 17], [15, 18],
-  [15, 16], [7, 16], [10, 16], [16, 11], [13, 11], [14, 11], [19, 11], [17, 11], [18, 11],
+const MAP_COL_TITLE: string[][] = [
+  ['Fundamentos'], ['Órgano y', 'desarrollo'], ['Regulación'], ['El eritrocito'], ['Biometría', 'hemática'],
+  ['Leucocitos', 'e inmunidad'], ['Plaquetas, transfusión', 'y cierre'],
 ]
+// Un color por cada `group` de content/modules.ts (en el orden de lectura).
+const GROUP_COLOR: Record<string, string> = {
+  Fundamentos: 'var(--l-stem)', 'El órgano y su desarrollo': 'var(--l-mono)', Regulación: 'var(--ok)',
+  'El eritrocito': 'var(--l-ery)', 'Biometría hemática': 'var(--info)', 'Leucocitos e inmunidad': 'var(--l-gran)',
+  'Plaquetas, hemostasia y transfusión': 'var(--l-meg)', Cierre: 'var(--text-2)',
+}
+// [antes, después, ruta, desplazamiento vertical en el origen, en el destino]. Sin ruta: columnas contiguas (o vertical
+// si son vecinos en la misma columna); 'arc' = misma columna saltando cajas (arco por la derecha);
+// 'top' / 'bottom' = por el carril superior o inferior.
+type MapRoute = 'arc' | 'top' | 'bottom'
+const MAP_EDGES: [number, number, MapRoute?, number?, number?][] = [
+  [0, 1], [1, 2], [2, 3], [3, 4], [4, 5], [5, 12], [12, 6],
+  [6, 13], [13, 14], [14, 15], [13, 16], [14, 16], [15, 16],
+  [16, 7], [7, 8], [4, 9, 'bottom'], [9, 19], [7, 19, 'arc', 0, -20], [8, 19, 'arc', 0, -8],
+  [4, 10, 'top'], [10, 17], [15, 18, 'bottom', 0, -14], [19, 18, undefined, 8, 8],
+  [19, 11, undefined, 22, 0], [18, 11], [17, 11, 'arc'],
+]
+const MAP_BW = 158, MAP_BH = 64, MAP_GAP = 176 - 158, LANE_TOP = 20, LANE_BOTTOM = 404
+
+/** Polilínea ortogonal con esquinas redondeadas. */
+function roundedPath(pts: [number, number][], r = 8) {
+  let d = `M${pts[0][0]} ${pts[0][1]}`
+  for (let i = 1; i < pts.length - 1; i++) {
+    const [px, py] = pts[i - 1], [x, y] = pts[i], [nx, ny] = pts[i + 1]
+    const l1 = Math.hypot(x - px, y - py), l2 = Math.hypot(nx - x, ny - y)
+    const k1 = Math.min(r, l1 / 2) / (l1 || 1), k2 = Math.min(r, l2 / 2) / (l2 || 1)
+    d += ` L${x - (x - px) * k1} ${y - (y - py) * k1} Q${x} ${y} ${x + (nx - x) * k2} ${y + (ny - y) * k2}`
+  }
+  const [lx, ly] = pts[pts.length - 1]
+  return d + ` L${lx} ${ly}`
+}
+
+function edgePath(a: number, b: number, route?: MapRoute, dyA = 0, dyB = 0) {
+  const [x1, y0] = MAP_POS[a]
+  const [x2, y3] = MAP_POS[b]
+  const y1 = y0 + dyA, y2 = y3 + dyB
+  const hw = MAP_BW / 2, hh = MAP_BH / 2
+  if (route === 'arc') {
+    const bulge = Math.min(13, 6 + Math.abs(y2 - y1) / 30)
+    return `M${x1 + hw} ${y1} C${x1 + hw + bulge} ${y1}, ${x2 + hw + bulge} ${y2}, ${x2 + hw} ${y2}`
+  }
+  if (route === 'top') {
+    const gx = x1 + hw + MAP_GAP / 2
+    return roundedPath([[x1 + hw, y1], [gx, y1], [gx, LANE_TOP], [x2, LANE_TOP], [x2, y3 - hh]])
+  }
+  if (route === 'bottom') {
+    const gx1 = x1 + hw + MAP_GAP / 2, gx2 = x2 - hw - MAP_GAP / 2
+    return roundedPath([[x1 + hw, y1], [gx1, y1], [gx1, LANE_BOTTOM], [gx2, LANE_BOTTOM], [gx2, y2], [x2 - hw, y2]])
+  }
+  if (Math.abs(x1 - x2) < 10) return `M${x1} ${y0 + hh} L${x2} ${y3 - hh}`
+  const sx = x1 + hw, ex = x2 - hw, mx = (sx + ex) / 2
+  return `M${sx} ${y1} C${mx} ${y1}, ${mx} ${y2}, ${ex} ${y2}`
+}
 
 export function ChapterMap() {
   const nav = useNavigate()
   const [hover, setHover] = useState<number | null>(null)
-  const W = 1165, H = 590, bw = 178, bh = 54
+  const W = 1250, H = 568, bw = MAP_BW, bh = MAP_BH
   const edgeOn = (a: number, b: number) => hover === null || hover === a || hover === b
   return (
     <div>
-      <svg viewBox={`0 0 ${W} ${H}`} style={{ width: '100%' }} role="img" aria-label="Mapa de la guía">
+      <svg viewBox={`0 0 ${W} ${H}`} style={{ width: '100%' }} role="img" aria-label="Mapa de la guía en el orden de lectura">
         <defs>
           <marker id="cm-arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
             <path d="M0 0L10 5L0 10z" fill="var(--text-3)" />
           </marker>
         </defs>
-        {[['Fundamentos', 100], ['Órgano y desarrollo', 295], ['Desarrollo y regulación', 490], ['Linajes (capítulo)', 685], ['Medicina: profundización', 880], ['Medida y repaso', 1070]].map(([t, x]) => (
-          <text key={t as string} x={x as number} y={H - 8} textAnchor="middle" fontSize={14} className="svg-muted">{t}</text>
+        {MAP_COL_TITLE.map((lines, i) => (
+          <text key={i} x={MAP_COLS[i]} y={H - (lines.length === 2 ? 28 : 10)} textAnchor="middle" fontSize={15} className="svg-muted">
+            {lines.map((l, j) => <tspan key={j} x={MAP_COLS[i]} dy={j === 0 ? 0 : 18}>{l}</tspan>)}
+          </text>
         ))}
-        {MAP_EDGES.map(([a, b, kind], k) => {
-          const [x1, y1] = MAP_POS[a]
-          const [x2, y2] = MAP_POS[b]
-          const vertical = Math.abs(x1 - x2) < 10
-          const sx = vertical ? x1 : x1 + bw / 2
-          const sy = vertical ? y1 + (y2 > y1 ? bh / 2 : -bh / 2) : y1
-          const ex = vertical ? x2 : x2 - bw / 2
-          const ey = vertical ? y2 - (y2 > y1 ? bh / 2 : -bh / 2) : y2
-          const mx = (sx + ex) / 2
-          const d = vertical ? `M${sx} ${sy} L${ex} ${ey}` : `M${sx} ${sy} C${mx} ${sy}, ${mx} ${ey}, ${ex} ${ey}`
-          return (
-            <path key={k} d={d} fill="none" stroke={kind === 'reg' ? 'var(--ok)' : 'var(--text-3)'}
-              strokeWidth={edgeOn(a, b) ? 1.6 : 1} strokeDasharray={kind === 'reg' ? '5 4' : undefined}
-              opacity={hover === null ? 0.55 : edgeOn(a, b) ? 0.95 : 0.12} markerEnd="url(#cm-arr)" />
-          )
-        })}
+        {MAP_EDGES.map(([a, b, route, dyA, dyB], k) => (
+          <path key={k} d={edgePath(a, b, route, dyA, dyB)} fill="none" stroke="var(--text-3)"
+            strokeWidth={edgeOn(a, b) ? 1.6 : 1}
+            opacity={hover === null ? 0.55 : edgeOn(a, b) ? 0.95 : 0.12} markerEnd="url(#cm-arr)" />
+        ))}
         {MODULES.map((m) => {
           if (!MAP_POS[m.num]) return null
           const [x, y] = MAP_POS[m.num]
           const w = bw
           const on = hover === null || hover === m.num || MAP_EDGES.some(([a, b]) => (a === hover && b === m.num) || (b === hover && a === m.num))
           const col = GROUP_COLOR[m.group] ?? 'var(--text-3)'
+          const lines = (MAP_LABEL[m.num] ?? m.short).split('\n')
           return (
             <g key={m.num} style={{ cursor: 'pointer' }} opacity={on ? 1 : 0.45}
               onMouseEnter={() => setHover(m.num)} onMouseLeave={() => setHover(null)} onClick={() => nav(`/m/${m.slug}`)}>
               <rect x={x - w / 2} y={y - bh / 2} width={w} height={bh} rx={10} fill="var(--bg-elev)" stroke={col} strokeWidth={hover === m.num ? 3 : 1.8} />
               <rect x={x - w / 2} y={y - bh / 2} width={6} height={bh} rx={3} fill={col} />
-              <text x={x - w / 2 + 14} y={y - 7} fontSize={13} fontWeight={700} fill={col} fontFamily="var(--font-mono)">{String(displayNum(m)).padStart(2, '0')}</text>
-              <text x={x - w / 2 + 14} y={y + 15} fontSize={15.5} className="svg-text" fontWeight={600}>{MAP_LABEL[m.num] ?? m.short}</text>
+              <text x={x - w / 2 + 14} y={y - 15} fontSize={13} fontWeight={700} fill={col} fontFamily="var(--font-mono)">{String(displayNum(m)).padStart(2, '0')}</text>
+              <text x={x - w / 2 + 14} y={lines.length === 1 ? y + 12 : y + 4} fontSize={16} className="svg-text" fontWeight={600}>
+                {lines.map((l, j) => <tspan key={j} x={x - w / 2 + 14} dy={j === 0 ? 0 : 18}>{l}</tspan>)}
+              </text>
             </g>
           )
         })}
-        <text x={490} y={462} textAnchor="middle" fontSize={14} fill="var(--ok)">- - - las citocinas regulan</text>
-        <text x={490} y={480} textAnchor="middle" fontSize={14} fill="var(--ok)">todos los linajes</text>
+        <text x={MAP_COLS[2]} y={432} textAnchor="middle" fontSize={14} fill="var(--ok)">la regulación actúa</text>
+        <text x={MAP_COLS[2]} y={450} textAnchor="middle" fontSize={14} fill="var(--ok)">sobre todos los linajes</text>
       </svg>
       <div className="legend-row" style={{ marginTop: 6 }}>
         {Object.entries(GROUP_COLOR).map(([g, c]) => <span key={g}><span className="swatch" style={{ background: c }} />{g}</span>)}
-        <span className="muted">· El número es el del orden de lectura. Pasa el ratón para ver conexiones; haz clic para abrir el módulo.</span>
+        <span className="muted">· Las columnas siguen el orden de lectura y el número es la posición en ese orden. Las flechas indican qué conviene saber antes. Pasa el ratón para ver conexiones; haz clic para abrir el módulo.</span>
       </div>
     </div>
   )

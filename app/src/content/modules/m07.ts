@@ -73,10 +73,10 @@ export const review: ModuleReview = {
       explain: 'Ambas reservas son aproximadamente iguales, pero como hay intercambio entre ellas pueden desigualarse.',
     },
     {
-      q: '¿Cuánto tiempo permanecen los granulocitos en el torrente sanguíneo?',
-      options: ['12–24 horas', '24–48 horas', '7 días', '120 días'],
-      answer: 0,
-      explain: 'Permanecen un breve período (12–24 h) y luego migran al tejido conectivo, donde actúan de unas horas a dos semanas.',
+      q: 'Según los apuntes del curso, ¿cuánto permanece el neutrófilo en la sangre?',
+      options: ['24–48 horas', 'Menos de 12 h (8–12 h); luego 1–2 días en el tejido', '7 días', '120 días'],
+      answer: 1,
+      explain: 'Curso: < 12 h en sangre (8–12 h) y 1–2 días en el tejido. El capítulo veterinario da 12–24 h en sangre y de horas a dos semanas en el tejido; la literatura humana, una t½ de ≈ 7 h (≈ 19 h con glucosa deuterada). Para el examen manda el curso.',
     },
     {
       q: '(Ampliación) Un gato muy nervioso durante la extracción tiene neutrofilia madura, sin bandas ni cambios tóxicos, y linfocitosis. ¿Cuál es la explicación más probable?',
@@ -131,10 +131,10 @@ export const review: ModuleReview = {
       explain: 'La NADPH oxidasa produce superóxido, que se transforma en H₂O₂; la MPO de los gránulos azurófilos oxida el Cl⁻ con ese H₂O₂ y forma HOCl.',
     },
     {
-      q: 'Un paciente pasa de 2,5 a 0,6 × 10³ linfocitos/µL y sus neutrófilos siguen en 4,4 × 10³/µL. ¿Qué pasa con el porcentaje de neutrófilos?',
-      options: ['No cambia', 'Baja', 'Sube (≈ 80 %) aunque el absoluto sea normal', 'Se vuelve negativo'],
-      answer: 2,
-      explain: 'Los porcentajes suman 100: si baja un tipo, los demás suben en porcentaje. Por eso el valor absoluto es el dato más confiable.',
+      q: 'Según los apuntes del curso, ¿qué población de leucocitos suele elevarse en las parasitosis por helmintos y en las reacciones alérgicas?',
+      options: ['Neutrófilos', 'Eosinófilos', 'Monocitos', 'Linfocitos'],
+      answer: 1,
+      explain: 'Los eosinófilos dependen de la IL-5 de los linfocitos Th2 y sus gránulos (MBP, ECP, EPO) son tóxicos para los helmintos. Los neutrófilos suben sobre todo en las infecciones bacterianas agudas; los monocitos, en las crónicas; los linfocitos, en las virales.',
     },
   ],
   cards: [
@@ -148,7 +148,7 @@ export const review: ModuleReview = {
     { id: 'm7-8', module: 7, front: 'Núcleo maduro de neutrófilo, eosinófilo y basófilo', back: 'Neutrófilo: 3–5 lóbulos. Eosinófilo: bilobulado. Basófilo: puede ser bilobulado.' },
     { id: 'm7-9', module: 7, front: 'Gránulos específicos y tinción', back: 'Neutrófilo: se tiñen débilmente. Eosinófilo: afinidad por colorantes ácidos. Basófilo: afinidad por colorantes básicos.' },
     { id: 'm7-10', module: 7, front: 'Reserva marginal vs. circulante', back: 'Marginal: reviste las paredes de capilares y vénulas. Circulante: en el centro del vaso, circula libremente. ≈ iguales, con intercambio.' },
-    { id: 'm7-11', module: 7, front: 'Tiempos de los granulocitos', back: 'Sangre: 12–24 h. Tejido conectivo: de unas pocas horas a dos semanas.' },
+    { id: 'm7-11', module: 7, front: 'Tiempos de los granulocitos', back: 'Curso: < 12 h en sangre y 1–2 d en tejido (capítulo: 12–24 h en sangre y de horas a 2 semanas en el tejido conectivo).' },
     { id: 'm7-12', module: 7, front: 'Ruta de salida de los granulocitos maduros', back: 'Compartimento hematopoyético → compartimento vascular → torrente sanguíneo (sobre todo neutrófilos segmentados).' },
     { id: 'm7-13', module: 7, front: 'Tendencia general de la granulopoyesis según el texto', back: 'Las células se hacen cada vez más pequeñas y el núcleo más denso (el texto añade: «proporcionalmente más grande»).' },
     { id: 'm7-14', module: 7, front: '(Ampliación) Pools de la granulopoyesis', back: 'Mitótico (mieloblasto → mielocito, ≈ 3 días) → posmitótico de maduración y reserva (metamielocito → segmentado, ≈ 3 días; perro 82 h) → sangre (circulante ⇄ marginal) → tejidos.' },

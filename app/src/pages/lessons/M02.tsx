@@ -1,3 +1,4 @@
+import { Link } from 'react-router-dom'
 import { Lesson, Sec, Diagram, Cite } from '../../components/ui/Lesson'
 import { T } from '../../components/ui/Term'
 import { Callout, PdfQuote } from '../../components/ui/Callout'
@@ -300,7 +301,7 @@ export default function M02() {
         El estroma es como la infraestructura o el <i>runtime</i> sobre el que corren los procesos: no produce el resultado final, pero
         sin él no hay ejecución. Las fibras reticulares son el «sistema de archivos» donde se apoyan las células; la fibronectina y la
         laminina, los <i>bindings</i> que las mantienen en su sitio; y las señales de las células reticulares son las variables de
-        entorno que deciden qué programa (linaje) ejecuta cada célula madre (sección siguiente; módulo 5, citocinas).
+        entorno que deciden qué programa (linaje) ejecuta cada célula madre (sección siguiente y <Link to="/m/regulacion">módulo de regulación</Link>).
       </Callout>
       <Callout kind="concept" title="Parénquima vs. estroma (vale para cualquier órgano)">
         Todos los órganos se describen así: el <b>parénquima</b> realiza la función propia (en el hígado, los hepatocitos; en la MO, las
@@ -345,7 +346,8 @@ export default function M02() {
       </div>
       <p>
         Las células reticulares que rodean los sinusoides son, además, la principal fuente de <T id="cxcl12" /> y <T id="scf" />, las dos
-        señales clave para retener y mantener a las CMHem (en el ratón, células CAR/LepR+) <Cite id="omatsu2023" />. Lo verás en la ampliación.
+        señales clave para retener y mantener a las CMHem (en el ratón, células CAR/LepR+) <Cite id="omatsu2023" />. Quiénes son y cómo
+        se descubrieron está en la ampliación <Link to="/m/medula-osea#nicho">«El nicho de la MO hoy»</Link>.
       </p>
       <h3 id="osteoblastos-adipocitos">Osteoblastos y adipocitos</h3>
       <ul>
@@ -365,11 +367,9 @@ export default function M02() {
         estimulantes de colonias</b> (CSF de macrófagos, granulocitos y monocitos) e IL-1, IL-3, IL-6 y TNF-α.
       </p>
       <Callout kind="warning" title="Ojo: el nicho endostal hoy">
-        La dicotomía «endostal frente a vascular» es la formulación clásica y la del curso. Las imágenes tridimensionales de la MO del ratón
-        muestran que la mayoría de las CMHem están junto a los <b>sinusoides</b>, y que los osteoblastos maduros probablemente no las
-        mantienen de forma directa, aunque sí producen factores que actúan en el nicho <Cite id="boulais2015" also={['acar2015']} />. Hoy se
-        habla de un nicho <b>perivascular</b> con dos variantes: <b>periarteriolar</b> (cerca del endostio; CMHem más quiescentes) y{' '}
-        <b>perisinusoidal</b> (en el centro de la MO). Lo verás en la ampliación «El nicho de la MO hoy».
+        La dicotomía «endostal frente a vascular» es la formulación clásica y la del curso, y es la que debes usar en el examen. Los estudios
+        en ratón la matizan (la mayoría de las CMHem son perivasculares): lo verás, sin repetir lo de aquí, en la ampliación{' '}
+        <Link to="/m/medula-osea#nicho">«El nicho de la MO hoy»</Link>.
       </Callout>
       <Callout kind="analogy" title="Analogía: un grafo bipartito células ↔ moléculas">
         El microambiente es un grafo bipartito: un conjunto de nodos son células (osteoblasto, célula reticular, endotelio…) y el otro,
@@ -532,9 +532,11 @@ export default function M02() {
 
       <Sec id="nicho" />
       <p>
-        El capítulo describe el estroma y, en la fase medular (módulo 3), menciona que las CMHem forman <T id="nicho">nichos</T> cerca del
-        endostio o de los vasos. En los últimos veinte años, sobre todo con ratones modificados genéticamente, se ha podido identificar qué
-        células forman ese nicho y qué señales usan. Esta sección resume esa visión moderna, apoyada sobre todo en estudios en
+        El capítulo describe el estroma y, en la fase medular (<Link to="/m/hematopoyesis-prenatal#medular">hematopoyesis prenatal</Link>),
+        menciona que las CMHem forman <T id="nicho">nichos</T> cerca del endostio o de los vasos. La sección{' '}
+        <Link to="/m/medula-osea#microambiente">«Microambiente medular»</Link> presentó el esquema del curso (nicho endostal y vascular, qué produce cada
+        célula). Esta sección lo complementa con la visión moderna: en los últimos veinte años, sobre todo con ratones modificados
+        genéticamente, se ha podido identificar qué células forman ese nicho y qué señales usan. Está apoyada sobre todo en estudios en
         <b> ratón</b>.
       </p>
       <Diagram title="El nicho de la MO y la movilización de las CMHem" sub="Esquema propio. Pasa el cursor sobre cada componente y cambia el estado (basal, G-CSF, antagonista de CXCR4)." tag="Ampliación">
@@ -543,15 +545,15 @@ export default function M02() {
       <h3 id="nicho-perivascular">Perivascular, más que endostal</h3>
       <ul>
         <li><b>El nicho clásico «endostal»</b> (junto a los osteoblastos del endostio) fue el primero que se propuso. Hoy se considera que los
-          osteoblastos maduros <b>no</b> regulan directamente a las CMHem, aunque sí sostienen a algunos progenitores linfoides{' '}
-          <Cite id="pinho2019" also={['omatsu2023']} />.</li>
+          osteoblastos maduros <b>no</b> regulan directamente a las CMHem, aunque sí sostienen a algunos progenitores linfoides y producen
+          factores que actúan en el nicho (ver la sección «Microambiente medular») <Cite id="pinho2019" also={['omatsu2023', 'boulais2015']} />.</li>
         <li><b>El nicho perivascular</b>: el SCF que necesitan las CMHem lo aportan sobre todo las células perivasculares y endoteliales, no los
           osteoblastos <Cite id="ding2012" />. Con imágenes tridimensionales de la MO completa del ratón, ~85 % de las CMHem estaban a menos de
           10 µm de un <b>sinusoide</b> y casi todas tocaban células LepR+/CXCL12 alto <Cite id="acar2015" />.</li>
         <li><b>Sinusoides frente a arteriolas</b>: otro grupo propuso que las CMHem más <b>quiescentes</b> se asocian a pequeñas
           <b> arteriolas</b>, rodeadas de pericitos NG2+ y más abundantes cerca del endostio <Cite id="kunisaki2013" />. La discrepancia sigue
-          abierta, así que la dicotomía «endostio frente a vasos» del capítulo puede reinterpretarse hoy como «arteriolas (cerca del
-          hueso) frente a sinusoides».</li>
+          abierta, así que la dicotomía «endostio frente a vasos» del capítulo puede reinterpretarse hoy como un nicho <b>perivascular</b> con
+          dos variantes: <b>periarteriolar</b> (cerca del hueso; CMHem más quiescentes) y <b>perisinusoidal</b> (en el centro de la MO).</li>
       </ul>
       <h3 id="nicho-otros">Otros vecinos que también regulan</h3>
       <div className="grid-3">

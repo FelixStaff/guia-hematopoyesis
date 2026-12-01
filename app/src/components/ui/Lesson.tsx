@@ -44,6 +44,7 @@ export function Lesson({ num, objectives, summary, intro, children }: Props) {
         <h1>{m.title}</h1>
         <p className="lead">{m.subtitle}</p>
         <div className="lesson-meta">
+          {m.week && <span className="chip" style={{ background: 'var(--accent-soft)', color: 'var(--accent)', borderColor: 'transparent' }}>Semana {m.week} del curso</span>}
           <span className="chip"><Clock size={13} /> ~{m.minutes} min</span>
           <span className="chip"><FileText size={13} /> {m.pdfPages.includes('Medicina') ? 'Medicina humana · fuentes externas' : `PDF: págs. ${m.pdfPages}`}</span>
           {isDone && <span className="chip" style={{ color: 'var(--ok)' }}><CheckCircle2 size={13} /> Completado</span>}

@@ -82,7 +82,7 @@ export default function M01() {
         'Distinguir las tres poblaciones de la médula ósea (troncales, progenitoras y precursoras) por su frecuencia, sus propiedades y sus marcadores CD.',
       ]}
       summary={[
-        <><b>Hematopoyesis</b> = formación de los elementos formes de la sangre; tiene una etapa <b>prenatal</b> y otra <b>posnatal</b> (esta, sobre todo en la <b>MO</b>). En el ser humano la MO toma el relevo del hígado fetal hacia la semana 16 (4.º–5.º mes) y es hematopoyética toda la vida; en los mamíferos domésticos, desde ≈ la mitad de la etapa fetal.</>,
+        <><b>Hematopoyesis</b> = formación de los elementos formes de la sangre; tiene una etapa <b>prenatal</b> y otra <b>posnatal</b> (esta, sobre todo en la <b>MO</b>). En el ser humano la MO se coloniza hacia la semana 11–12 posconcepción y es dominante después de la semana 20 (apuntes del curso: desde el 5.º mes); desde entonces es hematopoyética toda la vida; en los mamíferos domésticos, desde ≈ la mitad de la etapa fetal.</>,
         <>La <b>CMHem</b> reside en la MO; de ella salen las células madre <b>mieloides</b> (eritrocitos, plaquetas, monocitos, células dendríticas, granulocitos, mastocitos) y <b>linfoides</b> (linfocitos). La MO es además <b>órgano linfoide primario</b>: allí maduran y se seleccionan los linfocitos B en la mayoría de los mamíferos.</>,
         <>La CMHem es <b>escasa</b> y prolifera poco. Al dividirse, una hija sigue siendo CMHem (<b>autorrenovación</b>) y la otra se diferencia.</>,
         <>En las divisiones sucesivas la potencialidad <b>se restringe</b> hasta llegar a un único linaje. La primera diferenciación genera la CMP <b>linfoide</b> (→ células madre de linfocitos B y T) o la CMP <b>mieloide</b> (→ UFC).</>,
@@ -99,10 +99,10 @@ export default function M01() {
       <p>Desglosemos esta primera frase, que define todo el capítulo:</p>
       <ul>
         <li><T id="hematopoyesis" />: <i>hemato</i> (sangre) + <i>poyesis</i> (formación). Lo que se forma son los <T id="elementos-formes" />: eritrocitos, leucocitos y plaquetas.</li>
-        <li><b>Dos etapas</b>: <b>prenatal</b> (antes de nacer; pasa por varios órganos: saco vitelino, hígado, bazo y médula, <Link to="/m/hematopoyesis-prenatal">módulo 3</Link>) y <b>posnatal</b> (después del nacimiento, <Link to="/m/hematopoyesis-posnatal">módulo 4</Link>).</li>
+        <li><b>Dos etapas</b>: <b>prenatal</b> (antes de nacer; pasa por varios órganos: saco vitelino, hígado, bazo y médula, <Link to="/m/hematopoyesis-prenatal">módulo {displayNumOf(3)}</Link>) y <b>posnatal</b> (después del nacimiento, <Link to="/m/hematopoyesis-posnatal">módulo {displayNumOf(4)}</Link>).</li>
         <li>Posnatal = <b>principalmente en la médula ósea</b> (<T id="mo">MO</T>).</li>
-        <li>«Distintas poblaciones celulares»: no solo las células que se forman, sino también las que las sostienen y regulan (estroma, macrófagos, endotelio; <Link to="/m/medula-osea">módulo 2</Link>).</li>
-        <li>«Comunicación y adhesión celular»: las células se envían señales (citocinas, <Link to="/m/regulacion">módulo 5</Link>) y se adhieren a la matriz y a otras células del nicho.</li>
+        <li>«Distintas poblaciones celulares»: no solo las células que se forman, sino también las que las sostienen y regulan (estroma, macrófagos, endotelio; <Link to="/m/medula-osea">módulo {displayNumOf(2)}</Link>).</li>
+        <li>«Comunicación y adhesión celular»: las células se envían señales (citocinas, <Link to="/m/regulacion">módulo {displayNumOf(5)}</Link>) y se adhieren a la matriz y a otras células del nicho.</li>
       </ul>
       <PdfQuote page={188}>
         La médula ósea (MO) es un órgano contenido dentro de algunos huesos. En la mayoría de los mamíferos domésticos en la médula ósea ocurre la
@@ -116,9 +116,10 @@ export default function M01() {
       </Diagram>
       <ul>
         <li>
-          <b>¿Desde cuándo?</b> En el <b>ser humano</b>, la hematopoyesis pasa del hígado fetal a la médula ósea hacia la <b>semana 16</b> de
-          gestación <Cite id="giancotti-2019" />; los apuntes del curso dicen «a partir del 5.º mes». Desde entonces la MO es hematopoyética
-          durante toda la vida (en el niño, en casi todos los huesos; en el adulto, sobre todo en el esqueleto axial: <Link to="/m/hematopoyesis-posnatal">módulo 4</Link>).
+          <b>¿Desde cuándo?</b> En el <b>ser humano</b>, la médula ósea se coloniza hacia la <b>semana 11–12</b> posconcepción y pasa a ser el
+          sitio <b>dominante después de la semana 20</b>, cuando el hígado fetal cede el relevo (apuntes del curso: «desde el 5.º mes»; detalle
+          en la <Link to="/m/hematopoyesis-prenatal#calendario-humano">hematopoyesis prenatal</Link>) <Cite id="giancotti-2019" />. Desde entonces la MO es hematopoyética
+          durante toda la vida (en el niño, en casi todos los huesos; en el adulto, sobre todo en el esqueleto axial: <Link to="/m/hematopoyesis-posnatal">módulo {displayNumOf(4)}</Link>).
         </li>
         <li><b>¿Por qué allí?</b> Porque la MO es el <b>sitio de residencia</b> de las <T id="cmhem">CMHem</T> (el PDF escribe «CmHem»; en esta guía usamos CMHem).</li>
         <li><b>Línea mieloide</b>: eritrocitos, plaquetas, monocitos, <T id="celula-dendritica">células dendríticas</T>, granulocitos y <T id="mastocito">mastocitos</T>.</li>
@@ -152,7 +153,7 @@ export default function M01() {
       <div className="grid-3">
         <div className="card"><h4>Es el origen de todo</h4><p><b>Todas</b> las células sanguíneas derivan de ella: es la raíz del árbol de linajes.</p></div>
         <div className="card"><h4>Se autorrenueva</h4><p>En cada mitosis, una hija sigue siendo CMHem y la otra empieza a diferenciarse.</p></div>
-        <div className="card"><h4>Es escasa y lenta</h4><p>Hay <b>muy pocas</b> en la MO y su <b>índice de proliferación es bajo</b>; muchas están en reposo (<T id="g0" />, módulo 4).</p></div>
+        <div className="card"><h4>Es escasa y lenta</h4><p>Hay <b>muy pocas</b> en la MO y su <b>índice de proliferación es bajo</b>; muchas están en reposo (<T id="g0" />, módulo {displayNumOf(4)}).</p></div>
       </div>
       <Callout kind="warning" title="Ojo: la sigla «CMP» es ambigua">
         <ul style={{ margin: 0 }}>
@@ -267,7 +268,7 @@ export default function M01() {
         los programas alternativos. Si se elimina uno de esos «cerrojos» (Pax5 en las pro-B de ratón) o se fuerza la expresión de otro factor (C/EBPα en un
         linfocito B), la célula cambia de destino <Cite id="boller-2014" also={['xie-2004']} />. El mecanismo, y por qué la decisión tiene «memoria», está en el
         módulo <Link to="/m/regulacion-genetica">Regulación genética</Link>. Además, el modelo moderno describe la restricción como un proceso
-        gradual, no como saltos (<Link to="/m/hematopoyesis-posnatal">módulo 4</Link>).
+        gradual, no como saltos (<Link to="/m/hematopoyesis-posnatal">módulo {displayNumOf(4)}</Link>).
       </Callout>
 
       <Sec id="ufc" />
@@ -331,7 +332,7 @@ export default function M01() {
           <tbody>
             <tr><td><b>Troncales</b></td><td>0,01–0,1 %; CD34⁺ CD90⁺ CD117⁺ CD133⁺; quiescentes, autorrenovables</td><td>CD34⁺ CD38⁻ ≈ 1–10 % de las CD34⁺ <Cite id="bhatia-1997" />; HSC = Lin⁻ CD34⁺ CD38⁻ CD90⁺ CD45RA⁻ CD49f⁺ <Cite id="notta-2011" />; CD133 en las CD34 brillantes <Cite id="yin-1997" /></td></tr>
             <tr><td><b>Progenitoras</b></td><td>≈ 0,5 %; CD34⁺ CD38⁺; no autorrenovables, ya tienen linaje</td><td>Todas las CD34⁺ (troncales + progenitoras) suman el 1–3 % de las células de la MO <Cite id="darena-1996" />; CMP, GMP y MEP son CD34⁺ CD38⁺ <Cite id="manz-2002" /></td></tr>
-            <tr><td><b>Precursoras</b></td><td>≈ 90 %; reconocibles al microscopio; mieloides ≈ 60 % (CD33⁺), eritroides ≈ 25 % (CD71⁺), linfoides ≈ 15 %; todas CD45⁺ salvo los eritroides maduros</td><td>Son la mayoría de las células nucleadas de la MO; la proporción mieloide : eritroide se estudia en el <Link to="/m/medula-osea">módulo 2</Link></td></tr>
+            <tr><td><b>Precursoras</b></td><td>≈ 90 %; reconocibles al microscopio; mieloides ≈ 60 % (CD33⁺), eritroides ≈ 25 % (CD71⁺), linfoides ≈ 15 %; todas CD45⁺ salvo los eritroides maduros</td><td>Son la mayoría de las células nucleadas de la MO; la proporción mieloide : eritroide se estudia en el <Link to="/m/medula-osea">módulo {displayNumOf(2)}</Link></td></tr>
           </tbody>
         </table>
       </div>
@@ -442,7 +443,7 @@ export default function M01() {
         La bibliografía actual (en inglés) usa otra nomenclatura, y no es una simple traducción. Las siglas del capítulo (<b>UFC-…</b>) nacieron de los <b>ensayos de colonias</b>:
         definen a una célula por <i>lo que produce</i> en un cultivo. Las siglas modernas (<b>HSC, MPP, CMP, GMP, MEP, CLP</b>) definen <b>poblaciones aisladas por sus proteínas de
         superficie</b> con citometría de flujo, que después se comprueban con ensayos funcionales <Cite id="akashi-2000" also={['laurenti']} />. Por eso la equivalencia es aproximada:
-        una población definida por marcadores es una mezcla de células con potencialidades algo distintas (lo verás en el <Link to="/m/hematopoyesis-posnatal">módulo 4</Link>, sección «Más allá del árbol»).
+        una población definida por marcadores es una mezcla de células con potencialidades algo distintas (lo verás en el <Link to="/m/hematopoyesis-posnatal">módulo {displayNumOf(4)}</Link>, sección «Más allá del árbol»).
       </p>
       <div className="table-wrap">
         <table className="data">
@@ -472,7 +473,7 @@ export default function M01() {
         equivale aproximadamente a la <b>UFC-GEMM</b>. Si lees un artículo en inglés, traduce siempre CMP por «UFC-GEMM» y nunca por «CMHem».
       </Callout>
       <p>
-        Con estas piezas ya puedes leer el árbol completo de linajes del <Link to="/m/hematopoyesis-posnatal">módulo 4</Link>. Antes, el <Link to="/m/medula-osea">módulo 2</Link> describe
+        Con estas piezas ya puedes leer el árbol completo de linajes del <Link to="/m/hematopoyesis-posnatal">módulo {displayNumOf(4)}</Link>. Antes, el <Link to="/m/medula-osea">módulo {displayNumOf(2)}</Link> describe
         el órgano donde todo esto ocurre.
       </p>
     </Lesson>

@@ -228,7 +228,7 @@ export function O2Curve() {
       <div className="btn-row" style={{ marginBottom: 8 }}>
         <div className="seg">
           <button className={sp === 'humano' ? 'on' : ''} onClick={() => setSp('humano')}>Humano (embrionaria, fetal, adulta)</button>
-          <button className={sp === 'vaca' ? 'on' : ''} onClick={() => setSp('vaca')}>Vaca (sangre fetal vs. materna)</button>
+          <button className={sp === 'vaca' ? 'on' : ''} onClick={() => setSp('vaca')}>Vaca (veterinaria)</button>
         </div>
       </div>
       <svg viewBox={`0 0 ${W} ${H}`} style={{ width: '100%' }}>

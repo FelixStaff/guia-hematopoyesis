@@ -25,7 +25,7 @@ export default function M04() {
         'Asignar a cada progenitor su potencialidad (pluri-, multi-, bi- o unipotente).',
       ]}
       summary={[
-        <>Adulto humano: hematopoyesis en el <b>esqueleto axial</b> (cráneo, vértebras, esternón, pelvis y epífisis proximales de fémur y húmero); en el niño, en casi todos los huesos. Producción diaria ≈ <b>2 × 10¹¹ eritrocitos</b> (más de 2 millones por segundo), 0,5–1 × 10¹¹ neutrófilos y ≈ 10¹¹ plaquetas.</>,
+        <>Adulto humano: hematopoyesis en el <b>esqueleto axial</b> (cráneo, vértebras, esternón, pelvis y epífisis proximales de fémur y húmero); en el niño, en casi todos los huesos. Producción diaria ≈ <b>2 × 10¹¹ eritrocitos</b> (más de 2 millones por segundo), ≈ 10¹¹ neutrófilos (0,5–1 × 10¹¹) y ≈ 10¹¹ plaquetas.</>,
         <>Las <b>CMHem</b> son pocas frente a las demás células nucleadas de la MO, y muchas están en <b>G0</b>. Son las únicas que se <b>autorrenuevan</b>.</>,
         <>Al dividirse producen nuevas CMHem y células que se diferencian a dos linajes: <b>CML/PL</b> (linfoide) y <b>UFC-GEMM/PM</b> (mieloide). Ambas son multipotentes y <b>no se autorrenuevan</b>.</>,
         <><b>Rama linfoide</b>: CML → CMLT (sangre → timo → pro-T → pre-T → linfocito T; también NK) y CMLB (MO en el ser humano y la mayoría de los mamíferos; placa de Peyer ileal en rumiantes; bolsa de Fabricio en aves) → linfocito B → célula plasmática.</>,
@@ -35,7 +35,7 @@ export default function M04() {
     >
       <p>
         Este módulo es el <b>mapa</b> de toda la hematopoyesis posnatal. Los módulos de cada linaje (eritropoyesis, granulopoyesis, monocitopoyesis, linfopoyesis y trombopoyesis) hacen «zoom» en cada rama. Si te pierdes
-        en las siglas, vuelve aquí: el árbol interactivo de la sección 4.4 resume todo el capítulo. Recuerda que cada sigla subrayada
+        en las siglas, vuelve aquí: el árbol interactivo de este módulo resume toda la hematopoyesis. Recuerda que cada sigla subrayada
         muestra su definición al pasar el cursor.
       </p>
 
@@ -68,7 +68,7 @@ export default function M04() {
           <thead><tr><th>Célula (humano)</th><th>Producción diaria</th><th>Vida en circulación</th><th>Fuente</th></tr></thead>
           <tbody>
             <tr><td><b>Eritrocito</b></td><td>≈ 2 × 10¹¹ (≈ 2,4 × 10⁶ por segundo)</td><td>≈ 120 días</td><td><Cite id="dzierzak-2013" also={['openstax-18-3']} /></td></tr>
-            <tr><td><b>Neutrófilo</b></td><td>0,5–1 × 10¹¹; reserva medular ≈ 6 × 10¹¹ células</td><td>vida media en sangre de 6–8 h</td><td><Cite id="summers-2010" /></td></tr>
+            <tr><td><b>Neutrófilo</b></td><td>≈ 10¹¹ (0,5–1 × 10¹¹); reserva medular ≈ 4 × 10¹¹ células (≈ 5,6 × 10⁹/kg × 70 kg)</td><td>vida media en sangre de 6–8 h (curso: &lt; 12 h)</td><td><Cite id="summers-2010" /></td></tr>
             <tr><td><b>Plaqueta</b></td><td>≈ 1 × 10¹¹</td><td>≈ 10 días (7–10 según los apuntes del curso)</td><td><Cite id="kaushansky-2005" also={['openstax-18-4']} /></td></tr>
           </tbody>
         </table>
@@ -196,7 +196,7 @@ export default function M04() {
           «extender»). Cada paso hacia abajo <b>especializa</b> y <b>restringe</b>: nunca se vuelve hacia arriba.
         </p>
         <p>
-          Diferenciarse es recorrer el grafo de la raíz a una hoja. Cada célula intermedia es un estado; las citocinas (módulo 5) son las
+          Diferenciarse es recorrer el grafo de la raíz a una hoja. Cada célula intermedia es un estado; las citocinas (módulo {displayNumOf(5)}) son las
           entradas que influyen en qué arista se toma. Sería un DAG (y no un árbol estricto) si existieran caminos alternativos hacia un
           mismo destino; el capítulo, como la mayoría de los textos clásicos, lo presenta como un árbol. La investigación actual sugiere que
           la realidad se parece más a un DAG, o incluso a un continuo: lo verás en la sección 4.8.
@@ -282,10 +282,10 @@ export default function M04() {
           <thead><tr><th>Progenitor</th><th>Origina</th><th>Siguiente módulo</th></tr></thead>
           <tbody>
             <tr><td><T id="ufc-gemm" /></td><td>UFC-MegE + UFC-GM (colonias de <i>todas</i> las mieloides)</td><td>—</td></tr>
-            <tr><td><T id="ufc-mege" /></td><td>Linaje megacariocítico (→ plaquetas) + linaje eritroide (→ eritrocitos)</td><td>10 y 6</td></tr>
-            <tr><td><T id="ufc-gm" /></td><td>UFC granulocítica + UFC monocítica</td><td>7 y 8</td></tr>
-            <tr><td><T id="ufc-g">UFC de granulocitos</T></td><td>3 colonias → mieloblastos <b>basófilos</b>, <b>eosinófilos</b> y <b>neutrófilos</b></td><td>7</td></tr>
-            <tr><td><T id="ufc-m">UFC monocítica</T></td><td>Unipotente → <b>monoblastos</b> (precursores de los monocitos)</td><td>8</td></tr>
+            <tr><td><T id="ufc-mege" /></td><td>Linaje megacariocítico (→ plaquetas) + linaje eritroide (→ eritrocitos)</td><td><Link to="/m/eritropoyesis">{displayNumOf(6)}</Link> y <Link to="/m/trombopoyesis">{displayNumOf(10)}</Link></td></tr>
+            <tr><td><T id="ufc-gm" /></td><td>UFC granulocítica + UFC monocítica</td><td><Link to="/m/granulopoyesis">{displayNumOf(7)}</Link> y <Link to="/m/monocitopoyesis">{displayNumOf(8)}</Link></td></tr>
+            <tr><td><T id="ufc-g">UFC de granulocitos</T></td><td>3 colonias → mieloblastos <b>basófilos</b>, <b>eosinófilos</b> y <b>neutrófilos</b></td><td><Link to="/m/granulopoyesis">{displayNumOf(7)}</Link></td></tr>
+            <tr><td><T id="ufc-m">UFC monocítica</T></td><td>Unipotente → <b>monoblastos</b> (precursores de los monocitos)</td><td><Link to="/m/monocitopoyesis">{displayNumOf(8)}</Link></td></tr>
           </tbody>
         </table>
       </div>
@@ -301,7 +301,7 @@ export default function M04() {
           inmadura) y la <b>CFU-E</b> (colonias pequeñas, más madura y muy dependiente de la EPO); su equivalente en el capítulo es la CMHem-E → UFC-E.
         </p>
         <p style={{ marginBottom: 0 }}>
-          Qué factor de crecimiento actúa en cada nivel está en el <Link to="/m/regulacion">módulo 5</Link>; qué factor de transcripción decide
+          Qué factor de crecimiento actúa en cada nivel está en el <Link to="/m/regulacion">módulo {displayNumOf(5)}</Link>; qué factor de transcripción decide
           cada bifurcación, en el módulo <Link to="/m/regulacion-genetica">Regulación genética</Link>.
         </p>
       </Callout>
@@ -369,7 +369,7 @@ export default function M04() {
           <b>La «CMHem» no es una sola población.</b> Se distinguen las <b><T id="lt-hsc">LT-HSC</T></b> (de largo plazo: repueblan la médula de por vida y en trasplantes sucesivos),
           las <b>ST-HSC</b> (de corto plazo) y varios tipos de <b><T id="mpp">MPP</T></b> (progenitores multipotentes sin autorrenovación duradera), cada uno con sus marcadores
           <Cite id="laurenti" />. La «CMP o UFC-ML» de la Fig. 4 correspondería aproximadamente a las MPP. Las equivalencias están en la sección 1.9 del
-          <Link to="/m/celulas-madre">módulo 1</Link>.
+          <Link to="/m/celulas-madre">módulo {displayNumOf(1)}</Link>.
         </li>
         <li>
           <b>La primera bifurcación no es tan limpia.</b> El capítulo (y el modelo clásico) separa primero lo linfoide de lo mieloide. Pero en ratón se han descrito

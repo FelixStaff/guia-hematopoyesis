@@ -1,4 +1,5 @@
 // Diagramas del módulo «Sistema inmunitario» (3/4): complemento y extravasación leucocitaria.
+// La extravasación incluye el experimento de «quitar una pieza» (antes en NeutroFunction.tsx, módulo de granulopoyesis).
 
 import { useState, type ReactNode } from 'react'
 import { Pause, Play } from 'lucide-react'
@@ -152,22 +153,42 @@ const PHASES: { name: string; mol: string; text: ReactNode }[] = [
     text: <>En las vénulas poscapilares de la zona inflamada la sangre se enlentece (vasodilatación) y los leucocitos se desplazan desde el centro del vaso hacia la pared. Es la <b>reserva marginal</b> del módulo de granulopoyesis.</> },
   { name: 'Rodamiento', mol: 'Selectinas P y E (endotelio) · L-selectina (leucocito) ↔ ligandos glucídicos (sialil-Lewis X en PSGL-1)',
     text: <>El endotelio activado expone <b>selectinas</b>: la P en minutos (sale de los cuerpos de Weibel-Palade por la histamina o la trombina) y la E en horas (síntesis inducida por <b>TNF-α e IL-1</b>). Son uniones débiles que se forman y se rompen sin parar: el leucocito <b>rueda</b> sobre la pared.</> },
-  { name: 'Activación', mol: 'Quimiocinas (p. ej., CXCL8/IL-8) en el glucocáliz ↔ receptores acoplados a proteína G',
-    text: <>Mientras rueda, el leucocito «lee» las <b>quimiocinas</b> que el endotelio exhibe en su superficie. La señal viaja <b>de dentro afuera</b> y cambia la forma de sus <b>integrinas</b>: de plegadas (baja afinidad) a extendidas (alta afinidad).</> },
+  { name: 'Activación', mol: 'Quimiocinas (p. ej., CXCL8/IL-8) en el glucocáliz ↔ receptores acoplados a proteína G (en el neutrófilo, CXCR1 y sobre todo CXCR2)',
+    text: <>Mientras rueda, el leucocito «lee» las <b>quimiocinas</b> que el endotelio exhibe en su superficie. La señal viaja <b>de dentro afuera</b> y cambia la forma de sus <b>integrinas</b>: de plegadas (baja afinidad) a extendidas (alta afinidad). El neutrófilo lee la CXCL8 con <b>CXCR2</b>, el mismo receptor que usa para salir de la médula ósea.</> },
   { name: 'Adhesión firme', mol: 'Integrinas LFA-1 (CD11a/CD18) y Mac-1 (CD11b/CD18) ↔ ICAM-1 · VLA-4 ↔ VCAM-1',
     text: <>Las integrinas activadas se unen con fuerza a <b>ICAM-1</b> (y VCAM-1), cuya expresión aumentan TNF-α e IL-1. El leucocito se <b>detiene</b>, se aplana y repta (Mac-1) hasta una unión entre células endoteliales. Si faltan las integrinas β2 (deficiencia de adhesión leucocitaria de tipo I), los neutrófilos no salen del vaso.</> },
   { name: 'Diapédesis', mol: 'PECAM-1 (CD31), JAM, CD99 en las uniones endoteliales',
     text: <>El leucocito atraviesa el endotelio, sobre todo <b>entre</b> dos células (vía paracelular, ~90 % de los eventos en estudios <i>in vivo</i>) y a veces a través de una célula (transcelular); después cruza la membrana basal por zonas de menor densidad y entre los pericitos.</> },
-  { name: 'Quimiotaxis', mol: 'C5a, CXCL8, leucotrieno B4, péptidos bacterianos formilados (fMLP)',
+  { name: 'Quimiotaxis', mol: 'C5a, CXCL8, leucotrieno B4, péptidos bacterianos formilados (fMLP, que solo fabrican las bacterias)',
     text: <>Ya en el tejido, el leucocito se orienta y avanza a favor de un <b>gradiente</b> de quimioatrayentes, cuya concentración es máxima en el foco infeccioso. Allí fagocita, libera gránulos y amplifica la inflamación.</> },
 ]
+
+type KO = { sel: boolean; qui: boolean; int: boolean }
+const KO_LABEL: Record<keyof KO, string> = { sel: 'selectinas', qui: 'quimiocinas y quimioatrayentes', int: 'integrinas β2' }
+// guarda de cada transición: el par receptor–ligando que hace falta para ENTRAR en esa fase
+const NEED: (keyof KO | null)[] = [null, 'sel', 'qui', 'int', 'int', 'qui']
+const KO_NOTE: Record<keyof KO, string> = {
+  sel: 'Sin selectinas no hay captura: el leucocito pasa de largo arrastrado por el flujo.',
+  qui: 'Sin quimiocinas las integrinas siguen plegadas (baja afinidad): el leucocito rueda pero no se detiene.',
+  int: 'Sin integrinas β2 (como en la deficiencia de adhesión leucocitaria de tipo I) el leucocito rueda y se activa, pero no logra detenerse ni salir: los neutrófilos se acumulan en la sangre y no llegan al foco.',
+}
 
 export function ExtravasationDiagram() {
   const [playing, setPlaying] = useState(true)
   const [t, setT] = useClock(playing)
   const [fixed, setFixed] = useState<number | null>(null)
+  const [ko, setKo] = useState<KO>({ sel: false, qui: false, int: false })
 
-  const p = fixed != null ? fixed + 0.55 : (t * 0.55) % 6
+  // primera transición bloqueada por una pieza ausente (6 = ninguna)
+  let blockAt = 6
+  for (let k = 1; k <= 5; k++) { const n = NEED[k]; if (n && ko[n]) { blockAt = k; break } }
+  const maxPhase = blockAt - 1
+
+  const pRaw = fixed != null ? fixed + 0.55 : (t * 0.55) % 6
+  const wanted = Math.min(5, Math.floor(pRaw))
+  const blocked = wanted > maxPhase
+  const blockedBy = blockAt <= 5 ? NEED[blockAt]! : null
+  const p = blocked ? maxPhase + 0.999 : pRaw
   const phase = Math.min(5, Math.floor(p))
   const f = p - phase
 
@@ -180,7 +201,11 @@ export function ExtravasationDiagram() {
   else if (phase === 3) { x = 400 + f * 70; y = 135; sx = 1.2; sy = 0.78 }
   else if (phase === 4) { x = 470; y = 135 + f * 70; const d = Math.abs(y - 160); sx = d < 20 ? 0.55 + 0.45 * (d / 20) : 1; sy = 1 / Math.max(0.7, sx) }
   else { x = 470 + f * 170; y = 205 + f * 70 + Math.sin(f * 12) * 5 }
-  const integrinUp = phase >= 2 && !(phase === 2 && f < 0.5)
+  // sin selectinas: no hay captura, sigue con el flujo junto a la pared
+  if (blocked && blockAt === 1) { x = 140 + ((pRaw - 1) / 5) * 600; y = 112; rot = 0 }
+  // sin quimiocinas: sigue rodando sobre las selectinas
+  if (blocked && blockAt === 2) { x = 140 + ((pRaw - 1) / 5) * 600; y = 131; rot = pRaw * 300 }
+  const integrinUp = !ko.int && !ko.qui && phase >= 2 && !(phase === 2 && f < 0.5)
 
   // Eritrocitos que fluyen por el centro del vaso
   const rbcs = Array.from({ length: 9 }, (_, i) => ((t * 140 + i * 90) % 800) - 30)
@@ -210,7 +235,7 @@ export function ExtravasationDiagram() {
         {rbcs.map((rx, i) => <ellipse key={i} cx={rx} cy={60 + (i % 3) * 22} rx={11} ry={5} fill="#d23a4e" opacity={0.7} />)}
         {/* tejido */}
         <rect x={0} y={172} width={760} height={148} fill="#f3ece2" />
-        <rect x={0} y={172} width={760} height={148} fill="url(#ex-grad)" />
+        {!ko.qui && <rect x={0} y={172} width={760} height={148} fill="url(#ex-grad)" />}
         <text x={14} y={312} fontSize={12} fill={DARK} fontWeight={600}>TEJIDO (gradiente de quimioatrayentes)</text>
         {/* foco: bacterias */}
         {[[650, 280], [668, 270], [676, 290], [640, 296], [660, 300]].map(([bx, by], i) => (
@@ -224,12 +249,12 @@ export function ExtravasationDiagram() {
         <line x1={0} y1={171} x2={760} y2={171} stroke="#8a7766" strokeWidth={2} strokeDasharray="5 3" />
         <text x={752} y={186} fontSize={10.5} textAnchor="end" fill={DARK}>membrana basal</text>
         {/* selectinas */}
-        {Array.from({ length: 9 }).map((_, i) => {
+        {!ko.sel && Array.from({ length: 9 }).map((_, i) => {
           const sx0 = 130 + i * 24
           return <g key={i} opacity={phase === 1 ? 1 : 0.55}><line x1={sx0} y1={148} x2={sx0} y2={139} stroke="#8a3b9e" strokeWidth={2} /><circle cx={sx0} cy={137} r={3} fill="#8a3b9e" /></g>
         })}
         {/* quimiocinas */}
-        {Array.from({ length: 6 }).map((_, i) => (
+        {!ko.qui && Array.from({ length: 6 }).map((_, i) => (
           <circle key={i} cx={335 + i * 14} cy={144} r={3.2} fill="#e08a00" className={phase === 2 ? 'pulse' : undefined} />
         ))}
         {/* ICAM-1 */}
@@ -241,7 +266,7 @@ export function ExtravasationDiagram() {
           <CellGlyph spec={CELLS.neutrofilo.spec} cx={x} cy={y} r={R} seed={5} />
         </g>
         {/* integrinas del leucocito (dibujadas sin rotar) */}
-        {phase >= 1 && phase <= 3 && [-8, 0, 8].map((dx, i) => (
+        {!ko.int && phase >= 1 && phase <= 3 && [-8, 0, 8].map((dx, i) => (
           integrinUp
             ? <line key={i} x1={x + dx} y1={y + R * sy - 2} x2={x + dx} y2={y + R * sy + 6} stroke="#2f6fb7" strokeWidth={2.5} />
             : <path key={i} d={`M${x + dx} ${y + R - 2} l 4 4 l -4 2`} stroke="#2f6fb7" strokeWidth={2} fill="none" />
@@ -253,13 +278,32 @@ export function ExtravasationDiagram() {
           <text x={404} y={126} fontWeight={600} fill="#1d4f8f">ICAM-1</text>
           <text x={485} y={200} fontWeight={600}>unión endotelial</text>
         </g>
+        {blocked && blockedBy && (
+          <g>
+            <rect x={180} y={228} width={400} height={30} rx={8} fill="#fde2e2" stroke="#b42318" />
+            <text x={380} y={248} textAnchor="middle" fontSize={13} fontWeight={700} fill="#7a1010">
+              Bloqueado: sin {KO_LABEL[blockedBy]} no hay {PHASES[blockAt].name.toLowerCase()}
+            </text>
+          </g>
+        )}
       </svg>
       <div className="card" style={{ marginTop: 8 }}>
         <div className="muted small">Paso {phase} de 5</div>
         <h4 style={{ fontSize: '1.05rem' }}>{PHASES[phase].name}</h4>
         <p className="small" style={{ margin: '0 0 6px', color: 'var(--text-2)' }}><b>Moléculas:</b> {PHASES[phase].mol}</p>
         <p style={{ fontSize: '.92rem', margin: 0 }}>{PHASES[phase].text}</p>
+        {blocked && blockedBy && <p style={{ fontSize: '.92rem', margin: '6px 0 0', color: 'var(--bad)' }}><b>Pieza ausente:</b> {KO_NOTE[blockedBy]}</p>}
       </div>
+      <div className="btn-row" style={{ marginTop: 8 }}>
+        <span className="small muted">Quitar una pieza (experimento mental):</span>
+        {(Object.keys(KO_LABEL) as (keyof KO)[]).map((k) => (
+          <label key={k} className="check"><input type="checkbox" checked={ko[k]} onChange={(e) => setKo({ ...ko, [k]: e.target.checked })} /> sin {KO_LABEL[k]}</label>
+        ))}
+      </div>
+      <p className="muted small" style={{ marginTop: 6 }}>
+        Cada transición tiene una «guarda»: un par receptor–ligando que debe estar presente. Si falta, la célula se queda en el último estado
+        alcanzado. Esquema propio, simplificado.
+      </p>
     </div>
   )
 }

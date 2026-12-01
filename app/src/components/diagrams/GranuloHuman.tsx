@@ -1,7 +1,7 @@
 // Granulopoyesis humana en cifras (módulo 7, Medicina).
 // 1) Porcentaje de cada estadio granulocítico entre las células nucleadas de la MO: apuntes del curso frente a
 //    Parmentier et al. (2020, Ann Hematol; 236 donantes sanos de MO, recuento de 600 células).
-// 2) Cuenta diferencial: por qué el valor absoluto es más fiable que el porcentaje (datos composicionales).
+// (La cuenta diferencial interactiva vive ahora en Hemograma.tsx → DifferentialDemo, módulo de la biometría hemática.)
 
 import { useState } from 'react'
 
@@ -92,83 +92,6 @@ export function MarrowGranuloShare() {
           </p>
         </div>
       </div>
-    </div>
-  )
-}
-
-/* ───────────────────────── 2 · Cuenta diferencial: absoluto frente a porcentaje ───────────────────────── */
-
-const DIFF = [
-  { k: 'neu', name: 'Neutrófilos', base: 4.4, lo: 1.8, hi: 7.7, color: '#94607b', step: 0.1, max: 16 },
-  { k: 'lin', name: 'Linfocitos', base: 2.5, lo: 1.0, hi: 4.8, color: '#5b6fc7', step: 0.1, max: 8 },
-  { k: 'mon', name: 'Monocitos', base: 0.3, lo: null, hi: null, color: '#3f9f8f', step: 0.05, max: 2 },
-  { k: 'eos', name: 'Eosinófilos', base: 0.2, lo: null, hi: null, color: '#c94a2a', step: 0.05, max: 2 },
-  { k: 'bas', name: 'Basófilos', base: 0.05, lo: 0.003, hi: 0.1, color: '#4b3a8f', step: 0.01, max: 0.5 },
-] as const
-type DK = (typeof DIFF)[number]['k']
-const BASE = Object.fromEntries(DIFF.map((d) => [d.k, d.base])) as Record<DK, number>
-
-const SCEN: { label: string; v: Partial<Record<DK, number>>; note: string }[] = [
-  { label: 'Valores medios', v: {}, note: 'Valores medios del adulto según los apuntes del curso.' },
-  { label: 'Solo bajan los linfocitos', v: { lin: 0.6 }, note: 'Los neutrófilos no cambiaron (4,4 × 10³/µL, normal), pero su porcentaje sube a ~80 % porque el denominador encogió: una «neutrofilia relativa» que no es real.' },
-  { label: 'Solo suben los neutrófilos', v: { neu: 12 }, note: 'Los linfocitos siguen en 2,5 × 10³/µL (normal), pero su porcentaje cae a ~17 %: una «linfopenia relativa» que tampoco es real.' },
-]
-
-export function DifferentialCount() {
-  const [v, setV] = useState<Record<DK, number>>(BASE)
-  const [note, setNote] = useState(SCEN[0].note)
-  const total = DIFF.reduce((a, d) => a + v[d.k], 0)
-  const W = 820, H = 60
-  let acc = 0
-  return (
-    <div>
-      <div className="btn-row" style={{ marginBottom: 8 }}>
-        {SCEN.map((s) => (
-          <button key={s.label} className="btn sm" onClick={() => { setV({ ...BASE, ...s.v }); setNote(s.note) }}>{s.label}</button>
-        ))}
-      </div>
-      <svg viewBox={`0 0 ${W} ${H}`} style={{ width: '100%' }} role="img" aria-label="Composición porcentual de los leucocitos">
-        {DIFF.map((d) => {
-          const w = (v[d.k] / total) * (W - 20)
-          const x = 10 + acc
-          acc += w
-          return (
-            <g key={d.k}>
-              <rect x={x} y={8} width={Math.max(0, w - 1)} height={34} fill={d.color} />
-              {w > 60 && <text x={x + w / 2} y={30} textAnchor="middle" fontSize={12.5} fontWeight={700} fill="#fff" stroke="rgba(0,0,0,.4)" strokeWidth={3} paintOrder="stroke">{d.name.slice(0, 4)}. {((v[d.k] / total) * 100).toFixed(0)} %</text>}
-            </g>
-          )
-        })}
-        <text x={10} y={56} fontSize={11} className="svg-muted">Barra = 100 % de los leucocitos. Total: {total.toFixed(2).replace('.', ',')} × 10³/µL (referencia del curso: 4,5–11,0)</text>
-      </svg>
-      <div className="table-wrap" style={{ marginTop: 6 }}>
-        <table className="data">
-          <thead><tr><th>Tipo</th><th>Absoluto</th><th>%</th><th>Intervalo (curso)</th><th>¿Fuera de rango?</th></tr></thead>
-          <tbody>
-            {DIFF.map((d) => {
-              const out = d.lo !== null && d.hi !== null && (v[d.k] < d.lo || v[d.k] > d.hi)
-              return (
-                <tr key={d.k}>
-                  <td><span className="swatch" style={{ background: d.color }} /> {d.name}</td>
-                  <td>
-                    <input type="range" min={0} max={d.max} step={d.step} value={v[d.k]} onChange={(e) => setV({ ...v, [d.k]: +e.target.value })} style={{ width: 120, verticalAlign: 'middle' }} />{' '}
-                    <span className="mono">{v[d.k].toFixed(d.step < 0.05 ? 2 : d.step < 0.1 ? 2 : 1).replace('.', ',')}</span>
-                  </td>
-                  <td className="num">{((v[d.k] / total) * 100).toFixed(1).replace('.', ',')}</td>
-                  <td>{d.lo !== null && d.hi !== null ? `${String(d.lo).replace('.', ',')}–${String(d.hi).replace('.', ',')}` : '—'}</td>
-                  <td>{d.lo === null ? '—' : out ? <b style={{ color: 'var(--bad)' }}>sí</b> : 'no'}</td>
-                </tr>
-              )
-            })}
-          </tbody>
-        </table>
-      </div>
-      <p style={{ marginTop: 8, minHeight: 44 }}>{note}</p>
-      <p className="muted small">
-        Los porcentajes son <b>datos composicionales</b>: suman 100 por construcción, así que cambiar una sola variable mueve todas las demás.
-        El valor absoluto (= leucocitos totales × porcentaje) no tiene esa restricción. Recuentos e intervalos en × 10³/µL, según los apuntes del curso; varían según el
-        analizador y el laboratorio.
-      </p>
     </div>
   )
 }

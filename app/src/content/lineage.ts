@@ -56,7 +56,7 @@ export const LINEAGE_NODES: LNode[] = [
     desc: 'Aparece en el texto de la trombopoyesis (no en la Fig. 4): de ella derivan los megacarioblastos.' },
   { id: 'megacariocito', label: 'Megacariocito', full: 'Megacariocito', kind: 'progenitor', lineage: 'meg', potency: 'unipotente', selfRenew: false,
     children: ['plaqueta'], where: 'Médula ósea, junto al endotelio sinusoidal', module: 10, cellId: 'megacariocito', glossId: 'megacariocito',
-    desc: 'Célula gigante (100–200 µm), poliploide por endomitosis. No circula: fragmenta su citoplasma en proplaquetas hacia el sinusoide.' },
+    desc: 'Célula gigante (50–100 µm en el humano; capítulo: 100–200 µm), poliploide por endomitosis. No circula: fragmenta su citoplasma en proplaquetas hacia el sinusoide.' },
   { id: 'pl', label: 'PL / UFC-L', full: 'Progenitora linfoide (célula madre linfoide, CML)', aka: ['CML', 'PL', 'UFC-L'], kind: 'progenitor', lineage: 'lymph', potency: 'multipotente', selfRenew: false,
     children: ['cmlt', 'cmlb'], where: 'Médula ósea', module: 9, cellId: 'progenitor', glossId: 'pl',
     desc: 'Prolifera y origina las células madre unipotentes específicas de línea: CMLT y CMLB. No se autorrenueva.' },

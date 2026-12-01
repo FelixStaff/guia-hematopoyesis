@@ -131,7 +131,7 @@ export const review: ModuleReview = {
     { id: 'm4-14', module: 4, front: '(Ampliación) LT-HSC, ST-HSC, MPP', back: 'LT-HSC: repueblan de por vida y en trasplantes secundarios. ST-HSC: repoblación transitoria. MPP: multipotentes sin autorrenovación duradera; sostienen gran parte de la producción diaria.' },
     { id: 'm4-15', module: 4, front: '(Ampliación) ¿Cada cuánto se divide una CMHem?', back: 'Ratón: las durmientes ≈ cada 145 días (≈ 5 veces en la vida). Humanos: ≈ cada 40 semanas (estimación indirecta). Ante el estrés salen de G0 y luego vuelven al reposo.' },
     { id: 'm4-16', module: 4, front: 'Sitios de hematopoyesis en el ser humano', back: 'Niño: casi todos los huesos (hasta ~5 años, según el curso). Adulto: cráneo, pelvis, vértebras, esternón y epífisis proximales de fémur y húmero; la médula de los huesos largos se vuelve amarilla desde la adolescencia.' },
-    { id: 'm4-17', module: 4, front: 'Producción diaria humana', back: 'Eritrocitos ≈ 2 × 10¹¹/día (vida 120 d); neutrófilos 0,5–1 × 10¹¹/día (vida media en sangre 6–8 h); plaquetas ≈ 1 × 10¹¹/día (≈ 10 d).' },
+    { id: 'm4-17', module: 4, front: 'Producción diaria humana', back: 'Eritrocitos ≈ 2 × 10¹¹/día (vida 120 d); neutrófilos ≈ 10¹¹/día, 0,5–1 × 10¹¹ (vida media en sangre 6–8 h; curso: < 12 h); plaquetas ≈ 1 × 10¹¹/día (≈ 10 d).' },
     { id: 'm4-18', module: 4, front: 'BFU-E y CFU-E', back: 'Progenitores eritroides funcionales: BFU-E (más inmadura, colonias grandes «en estallido») → CFU-E (más madura, muy dependiente de la EPO) → proeritroblasto. Equivalen a la CMHem-E → UFC-E del capítulo.' },
   ],
 }

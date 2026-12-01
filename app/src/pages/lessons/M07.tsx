@@ -9,8 +9,8 @@ import { StageExplorer } from '../../components/diagrams/StageExplorer'
 import { CellIcon } from '../../components/diagrams/CellGlyph'
 import { GranuleDynamics, GranuloBranches, GranuloKinetics, NucleusEvolution, PoolSimulator, VesselPools } from '../../components/diagrams/Granulo'
 import { LeukogramPatterns, ToxicChange } from '../../components/diagrams/Leukogram'
-import { NeutrophilKilling, RecruitmentCascade } from '../../components/diagrams/NeutroFunction'
-import { DifferentialCount, MarrowGranuloShare } from '../../components/diagrams/GranuloHuman'
+import { NeutrophilKilling } from '../../components/diagrams/NeutroFunction'
+import { MarrowGranuloShare } from '../../components/diagrams/GranuloHuman'
 import { GRANULO } from '../../content/stages'
 import { CELLS } from '../../content/cells'
 
@@ -23,12 +23,12 @@ export default function M07() {
         'Ordenar los seis estadios de la granulopoyesis e indicar cuáles se dividen (alta o baja actividad mitótica) y cuáles no.',
         'Describir núcleo, nucléolos, citoplasma y gránulos de cada estadio, y explicar por qué el metamielocito es la primera célula que puede clasificarse.',
         'Diferenciar las tres ramas (neutrófilo, eosinófilo, basófilo) y explicar por qué el estadio en banda es difícil de ver en eosinófilos y basófilos.',
-        'Explicar las reservas marginal y circulante, y los tiempos en sangre (12–24 h) y en tejido (horas a 2 semanas).',
-        'Describir la granulopoyesis humana como un sistema de compartimentos (pool mitótico, pool posmitótico o de reserva, sangre, tejidos), con sus cifras: ≈ 10¹¹ neutrófilos al día, 10–14 días en la MO, t½ en sangre de horas y una reserva medular unas 8–9 veces mayor que la sangre.',
-        'Explicar cómo el G-CSF y el par CXCR4/CXCR2 controlan la salida de los neutrófilos de la MO, y distinguir factores de crecimiento tempranos y tardíos.',
-        'Recorrer la cascada de reclutamiento del neutrófilo (selectinas, integrinas β2/ICAM-1, diapédesis, quimiotaxis) y sus mecanismos de muerte microbiana (fagocitosis con opsoninas, estallido respiratorio, degranulación y NETs).',
+        'Explicar las reservas marginal y circulante, y los tiempos del neutrófilo: curso, < 12 h en sangre y 1–2 d en tejido (capítulo: 12–24 h y de horas a 2 semanas).',
+        'Describir la granulopoyesis humana como un sistema de compartimentos (pool mitótico, pool posmitótico o de reserva, sangre, tejidos), con sus cifras: ≈ 10¹¹ neutrófilos al día, ≈ 12–14 días en la MO, t½ en sangre de horas y una reserva medular unas 8–9 veces mayor que la sangre.',
+        'Explicar cómo el G-CSF y el par CXCR4/CXCR2 controlan la salida de los neutrófilos de la MO (los factores tempranos y tardíos se estudian en el módulo de regulación).',
+        'Resumir cómo sale el neutrófilo del vaso (selectinas, integrinas β2/ICAM-1, diapédesis, quimiotaxis; el detalle está en el módulo del sistema inmunitario) y describir sus mecanismos de muerte microbiana (fagocitosis con opsoninas, estallido respiratorio, degranulación y NETs).',
         'Describir las funciones básicas, los factores de crecimiento, los receptores y el contenido de los gránulos de eosinófilos y basófilos humanos.',
-        'Leer la cuenta diferencial del adulto y explicar por qué el valor absoluto es más fiable que el porcentaje.',
+        'Relacionar cada tipo de leucocito de la cuenta diferencial (vista en la biometría hemática) con las situaciones que suelen elevarlo.',
         'En veterinaria (ampliación): interpretar los patrones básicos del leucograma veterinario (adrenalina, corticoides, desviación a la izquierda regenerativa y degenerativa, cambios tóxicos).',
       ]}
       summary={[
@@ -36,10 +36,10 @@ export default function M07() {
         <>Secuencia: <b>mieloblasto → promielocito → mielocito → metamielocito → banda → segmentado</b>. Mieloblasto y promielocito: alta actividad mitótica; mielocito: baja; del metamielocito en adelante: <b>no proliferan</b>.</>,
         <>Gránulos: el mieloblasto no tiene; el promielocito tiene <b>primarios</b>; los <b>específicos</b> definen el tipo y hacen del <b>metamielocito</b> la primera célula clasificable (neutrófilo: se tiñen débilmente; eosinófilo: colorantes ácidos; basófilo: colorantes básicos).</>,
         <>Núcleo: esférico → invaginado → <b>arriñonado</b> (metamielocito) → <b>herradura</b> (banda) → <b>lobulado</b>: neutrófilo 3–5 lóbulos; eosinófilo bilobulado; basófilo puede serlo (por eso su banda es difícil de reconocer).</>,
-        <>En la sangre hay dos reservas casi iguales que intercambian células: <b>marginal</b> (pegada a la pared de capilares y vénulas) y <b>circulante</b> (centro del vaso). Permanecen <b>12–24 h</b> en sangre y luego actúan en el tejido conectivo de <b>horas a 2 semanas</b>.</>,
+        <>En la sangre hay dos reservas casi iguales que intercambian células: <b>marginal</b> (pegada a la pared de capilares y vénulas) y <b>circulante</b> (centro del vaso). Según el curso, el neutrófilo permanece <b>&lt; 12 h en sangre</b> y <b>1–2 días en el tejido</b> (capítulo: 12–24 h y de horas a 2 semanas).</>,
         <><b>Humano:</b> se producen ≈ <b>10¹¹ neutrófilos al día</b>; la mielopoyesis dura <b>≈ 12–14 días</b> (fase mitótica + fase posmitótica de 5–7 días); la MO guarda <b>8–9 veces</b> más neutrófilos que la sangre; t½ en sangre ≈ <b>7 h</b> (con otros métodos, hasta ≈ 19 h); marginal ≈ circulante. <b>G-CSF</b> y <b>CXCR2</b> los sacan de la MO; <b>CXCR4</b> los retiene.</>,
         <><b>Funciones del neutrófilo:</b> rodamiento (<b>selectinas</b>) → activación (IL-8) → adhesión firme (<b>integrinas β2–ICAM-1</b>) → <b>diapédesis</b> → <b>quimiotaxis</b> (IL-8, C5a, fMLP) → <b>fagocitosis</b> (opsoninas + receptores Fcγ y de complemento) → <b>estallido respiratorio</b> (NADPH oxidasa → O₂•⁻ → H₂O₂ → HOCl por la MPO), <b>degranulación</b> y <b>NETs</b>.</>,
-        <><b>Eosinófilo</b>: IL-5; MBP, ECP, EPO y EDN; helmintos y alergia. <b>Basófilo</b>: IL-3; FcεRI; histamina. <b>Cuenta diferencial</b> del adulto: neutrófilos ≈ 59 %, linfocitos ≈ 34 %, monocitos ≈ 4 %, eosinófilos ≈ 3 %, basófilos ≤ 1 %; manda el valor <b>absoluto</b>.</>,
+        <><b>Eosinófilo</b>: IL-5; MBP, ECP, EPO y EDN; helmintos y alergia. <b>Basófilo</b>: IL-3; FcεRI; histamina. La <b>cuenta diferencial</b> (neutrófilos ≈ 59 %, linfocitos ≈ 34 %…) se estudia en la biometría hemática; aquí, qué eleva cada tipo.</>,
       ]}
     >
       <p>
@@ -81,7 +81,7 @@ export default function M07() {
         <b>Neutrófilo</b>: los gránulos no tienen afinidad marcada ni por colorantes ácidos ni por básicos (se tiñen débilmente).
         <b> Eosinófilo</b>: los gránulos captan la <b>eosina</b>, un colorante ácido → rosa-anaranjado (<T id="acidofilia" />).
         <b> Basófilo</b>: los gránulos captan los colorantes <b>básicos</b> → azul-violeta oscuro (<T id="basofilia" />). Es la misma
-        lógica de color que viste en el módulo 0 y en la eritropoyesis, aplicada a los gránulos en lugar de a los ribosomas.
+        lógica de color que viste en el kit de supervivencia y en la eritropoyesis, aplicada a los gránulos en lugar de a los ribosomas.
       </Callout>
 
       <Sec id="secuencia" />
@@ -255,39 +255,32 @@ export default function M07() {
       <Sec id="funciones-neutrofilo" />
       <p>
         El neutrófilo maduro sale de la MO, circula unas horas y, si el tejido «pide ayuda», abandona el vaso. Ese paso no es una fuga pasiva:
-        es una secuencia ordenada de interacciones entre moléculas del endotelio y del leucocito, la <b>cascada de reclutamiento</b>
-        <Cite id="rosales2018" also={['janeway-extravasacion']} />. Es el mismo proceso que el curso llama <b>extravasación leucocitaria</b>
-        (rodamiento, adhesión, diapédesis y quimiotaxis); aquí lo vemos desde el neutrófilo, y el contexto inmunitario general está en el módulo
-        {' '}<Link to="/m/sistema-inmunitario">Sistema inmunitario: generalidades</Link>.
+        es la <b>extravasación leucocitaria</b> o cascada de reclutamiento <Cite id="rosales2018" also={['janeway-extravasacion']} />. Lo
+        esencial: los macrófagos del tejido liberan IL-1 y TNF-α, que activan el endotelio de la vénula; el neutrófilo <b>rueda</b> sobre las
+        selectinas E y P, se <b>activa</b> al leer la quimiocina IL-8 (CXCL8) con su receptor CXCR2, se <b>adhiere</b> con firmeza mediante las
+        integrinas β2 (LFA-1 y Mac-1) unidas a ICAM-1, cruza la pared (<T id="diapedesis" />) y avanza por <T id="quimiotaxis" /> hacia el foco,
+        guiado por IL-8, C5a y fMLP. El mecanismo completo, con su animación, la tabla de moléculas y el experimento de «quitar una pieza», está en{' '}
+        <Link to="/m/sistema-inmunitario#extravasacion">Sistema inmunitario: cómo llegan los leucocitos al tejido</Link>. Aquí seguimos con lo
+        propio del neutrófilo: qué hace al llegar.
       </p>
-      <Diagram title="La cascada de reclutamiento, paso a paso" sub="Esquema propio de una vénula poscapilar inflamada. Avanza por los pasos y prueba a quitar una pieza: cada transición necesita su par receptor–ligando." tag="Máquina de estados">
-        <RecruitmentCascade />
-      </Diagram>
-      <div className="table-wrap">
-        <table className="data">
-          <thead><tr><th>Paso</th><th>En el endotelio</th><th>En el neutrófilo</th><th>Resultado</th></tr></thead>
-          <tbody>
-            <tr><td>0 · Alarma</td><td>Se activa por IL-1 y TNF-α de los macrófagos del tejido</td><td>—</td><td>El vaso «se marca» como zona de inflamación</td></tr>
-            <tr><td>1 · Rodamiento</td><td><b><T id="selectina">Selectinas E y P</T></b></td><td>Ligandos glucídicos (sialil-Lewis X)</td><td>Uniones débiles y transitorias: la célula rueda</td></tr>
-            <tr><td>2 · Activación</td><td>Quimiocinas en la superficie (<b>IL-8/CXCL8</b>)</td><td>Receptores de quimiocinas (CXCR2, entre otros)</td><td>Las integrinas pasan a alta afinidad</td></tr>
-            <tr><td>3 · Adhesión firme</td><td><b><T id="icam-1">ICAM-1</T></b></td><td><b><T id="integrina">Integrinas β2</T></b>: LFA-1 (CD11a/CD18) y Mac-1 (CD11b/CD18)</td><td>Se detiene y repta</td></tr>
-            <tr><td>4 · <T id="diapedesis">Diapédesis</T></td><td>Uniones entre células endoteliales</td><td>Integrinas y otras moléculas de adhesión</td><td>Cruza la pared (sobre todo entre células)</td></tr>
-            <tr><td>5 · <T id="quimiotaxis">Quimiotaxis</T></td><td>—</td><td>Receptores para IL-8, <b>C5a</b> y <b>fMLP</b></td><td>Avanza por el gradiente hasta el foco</td></tr>
-          </tbody>
-        </table>
-      </div>
-      <Callout kind="analogy" title="Analogía: un protocolo con apretones de manos">
-        Cada paso es un <i>handshake</i> distinto: primero un contacto barato y reversible (selectinas: como un <code>ping</code>), después una
-        autenticación (las quimiocinas «firman» la petición y activan las integrinas) y solo entonces una conexión estable (integrina–ICAM-1). Este
-        diseño evita falsos positivos: un neutrófilo no sale de cualquier vaso, sino solo de los que exhiben a la vez selectinas, quimiocinas e
-        ICAM-1. (La falta congénita de integrinas β2 en humanos ilustra la guarda: los neutrófilos ruedan pero no pueden detenerse.)
-      </Callout>
 
       <h3 id="fagocitosis">Fagocitosis y muerte microbiana</h3>
       <p>
         En el foco, el neutrófilo reconoce mejor a los microorganismos que están <b><T id="opsonizacion">opsonizados</T></b>, es decir, cubiertos por moléculas del
-        huésped que funcionan como «etiquetas»: los anticuerpos <b>IgG</b> y los fragmentos del complemento <b>C3b/iC3b</b>. Los receptores
-        correspondientes son los <b>receptores Fcγ</b> (el FcγRIIIb es exclusivo del neutrófilo) y los <b>receptores de complemento</b> CR1 y CR3
+        huésped que funcionan como «etiquetas»: los anticuerpos <b>IgG</b> y los fragmentos del complemento <b>C3b/iC3b</b>. Tres términos que
+        el módulo del sistema inmunitario desarrolla más adelante:
+      </p>
+      <ul>
+        <li><b>Opsoninas</b>: moléculas del huésped que recubren al microbio y lo hacen «apetecible» para el fagocito (IgG, C3b/iC3b y también la proteína C reactiva).</li>
+        <li><b>Receptores Fc</b>: receptores del fagocito que se unen a la «cola» constante (fragmento Fc) de un <T id="anticuerpo" /> ya pegado al microbio; los
+          de la IgG se llaman Fcγ. Los <b>receptores de complemento</b> (CR1, CR3) hacen lo mismo con los fragmentos del <T id="complemento" /> (ver{' '}
+          <Link to="/m/sistema-inmunitario#complemento">complemento</Link>).</li>
+        <li><b><T id="tlr">Receptores tipo Toll</T></b> (TLR): receptores de la inmunidad innata que reconocen patrones fijos de los microbios (el LPS, la
+          flagelina) y «encienden» la célula (ver <Link to="/m/sistema-inmunitario#innata">inmunidad innata</Link>).</li>
+      </ul>
+      <p>
+        Los receptores
+        correspondientes son los <b><T id="receptor-fc">receptores Fcγ</T></b> (el FcγRIIIb es exclusivo del neutrófilo) y los <b>receptores de complemento</b> CR1 y CR3
         (CR3 = Mac-1, la misma integrina de la adhesión y el receptor fagocítico de complemento más eficiente) <Cite id="uribe2020" />. La
         membrana rodea la partícula y forma un <b>fagosoma</b>, que se fusiona con los gránulos y madura a fagolisosoma <Cite id="uribe2020" />.
         Dentro, el microorganismo enfrenta dos armas a la vez:
@@ -359,7 +352,7 @@ export default function M07() {
       </PdfQuote>
       <p>
         El recorrido es: <T id="compartimento-hematopoyetico" /> → <T id="compartimento-vascular" /> (atraviesan el endotelio del
-        <T id="sinusoide"> sinusoide</T>, módulo 2) → torrente sanguíneo. En la sangre se reparten en dos reservas:
+        <T id="sinusoide"> sinusoide</T>, módulo {displayNumOf(2)}) → torrente sanguíneo. En la sangre se reparten en dos reservas:
       </p>
       <ul>
         <li><T id="reserva-marginal" />: <b>reviste las paredes de capilares y vénulas</b> (las células están adheridas o «rodando» lentamente sobre el endotelio).</li>
@@ -503,21 +496,11 @@ export default function M07() {
       <Sec id="regulacion-salida" />
       <p>
         La granulopoyesis se regula en dos niveles: <b>cuántas</b> células se fabrican (factores de crecimiento sobre los progenitores) y
-        <b> cuándo salen</b> de la MO (señales de retención y de liberación). Los factores se estudian en detalle en el módulo
-        {' '}<Link to="/m/regulacion">Regulación: citocinas y factores de crecimiento</Link>; aquí va la versión breve que pide el curso.
+        <b> cuándo salen</b> de la MO (señales de retención y de liberación). Los factores <b>tempranos</b> (multilinaje: FLT3L, SCF, IL-3,
+        GM-CSF…) y <b>tardíos</b> (específicos de linaje: G-CSF para el neutrófilo, IL-5 para el eosinófilo, IL-3 para el basófilo) se estudian
+        en <Link to="/m/regulacion#niveles">Regulación: factores tempranos y tardíos</Link>. Aquí van los dos puntos propios del neutrófilo:
+        el lazo de la infección y la salida de la MO.
       </p>
-      <div className="grid-2">
-        <div className="card">
-          <h4>Factores tempranos (multilinaje)</h4>
-          <p className="small">Actúan sobre varios linajes y amplifican los progenitores mieloides comunes (CMP y GMP); por sí solos hacen poco:
-            <b> FLT3L, SCF, IL-3, GM-CSF, IL-6, IL-11 y TPO</b>.</p>
-        </div>
-        <div className="card">
-          <h4>Factores tardíos (específicos de linaje)</h4>
-          <p className="small"><b>G-CSF</b> → neutrófilos · <b>M-CSF</b> → monocitos/macrófagos · <b>IL-5</b> → eosinófilos · <b>IL-3</b> → basófilos ·
-            <b> SCF</b> → mastocitos.</p>
-        </div>
-      </div>
       <Callout kind="concept" title="Quién da la orden en una infección">
         <ol style={{ margin: 0 }}>
           <li>Los <b>macrófagos</b> del tejido (y los propios neutrófilos, a través de sus receptores tipo Toll) detectan al microorganismo y liberan
@@ -599,43 +582,12 @@ export default function M07() {
 
       <Sec id="cuenta-diferencial" />
       <p>
-        La <b><T id="cuenta-diferencial">cuenta diferencial</T></b> (o fórmula leucocitaria) es la parte de la <b>biometría hemática</b> (BH, el hemograma) que informa, para
-        cada uno de los cinco tipos principales de leucocitos, su <b>porcentaje</b> y su <b>recuento absoluto</b>. Se hace en sangre total con
-        anticoagulante <b>EDTA</b>. Los valores de referencia del adulto que usan los apuntes del curso son estos (varían según el analizador y el
-        laboratorio); el detalle del hemograma está en el módulo <Link to="/m/hemograma">Valores e índices del hemograma humano</Link>.
+        Como viste en la <Link to="/m/hemograma#leucocitos">biometría hemática</Link>, la <b><T id="cuenta-diferencial">cuenta diferencial</T></b> (o
+        fórmula leucocitaria) informa el porcentaje y el recuento absoluto de los cinco tipos de leucocitos; en el adulto, según los apuntes del
+        curso, los neutrófilos son ≈ 59 % (1,8–7,7 × 10³/µL) y los linfocitos ≈ 34 %. Allí se explicaron los valores de referencia y por qué manda
+        el valor <b>absoluto</b> (los porcentajes son datos composicionales). Con lo que ya sabes de cada granulocito, la semana 3 del curso pide
+        relacionar cada tipo con lo que suele elevarlo.
       </p>
-      <div className="table-wrap">
-        <table className="data">
-          <thead><tr><th>Población (adulto)</th><th>Media (× 10³/µL)</th><th>Rango (× 10³/µL)</th><th>% medio</th></tr></thead>
-          <tbody>
-            <tr><td>Leucocitos totales</td><td className="num">7,4</td><td>4,5–11,0</td><td className="num">100</td></tr>
-            <tr><td>Neutrófilos</td><td className="num">4,4</td><td>1,8–7,7</td><td className="num">59</td></tr>
-            <tr><td>Linfocitos</td><td className="num">2,5</td><td>1,0–4,8</td><td className="num">34</td></tr>
-            <tr><td>Monocitos</td><td className="num">0,3</td><td>—</td><td className="num">4</td></tr>
-            <tr><td>Eosinófilos</td><td className="num">0,2</td><td>—</td><td className="num">3</td></tr>
-            <tr><td>Basófilos</td><td className="num">—</td><td>0,003–0,1 (3–100/mm³)</td><td className="num">0–1</td></tr>
-          </tbody>
-        </table>
-      </div>
-      <p className="small muted">
-        Valores de los apuntes del curso. Como contraste, StatPearls da un recuento absoluto de neutrófilos típico del adulto de ≈ 2500–7000/µL
-        <Cite id="statpearls-neutrofilia" />: los intervalos cambian según la población de referencia y el método.
-      </p>
-      <h3 id="absoluto">Por qué manda el valor absoluto</h3>
-      <p>
-        El recuento absoluto se obtiene multiplicando el total de leucocitos por el porcentaje de cada tipo. Parece información redundante,
-        pero no lo es: los porcentajes están obligados a sumar 100, así que <b>un cambio en un solo tipo celular mueve todos los porcentajes</b>.
-        Prueba los escenarios:
-      </p>
-      <Diagram title="Cuenta diferencial: absoluto frente a porcentaje" sub="Mueve los recuentos absolutos y mira cómo cambian los porcentajes de los demás tipos, aunque no hayan cambiado." tag="Interactivo">
-        <DifferentialCount />
-      </Diagram>
-      <Callout kind="analogy" title="Analogía: datos composicionales">
-        Para un matemático, los porcentajes viven en un <b>símplex</b>: el vector (neutrófilos, linfocitos, monocitos, eosinófilos, basófilos)
-        normalizado a suma 1 pierde un grado de libertad, y la covarianza entre componentes queda sesgada hacia lo negativo (si uno sube, otro
-        tiene que bajar). El valor absoluto devuelve la información de escala que la normalización tiró. Por eso los apuntes insisten: el
-        absoluto es el dato <b>más confiable</b>.
-      </Callout>
       <h3 id="variantes">Qué eleva cada tipo (orientación fisiológica)</h3>
       <p>
         Los apuntes del curso resumen, como orientación, qué situaciones suelen elevar cada población. Encaja con lo que hace cada célula:

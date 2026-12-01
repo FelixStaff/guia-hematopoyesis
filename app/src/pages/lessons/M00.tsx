@@ -17,7 +17,7 @@ export default function M00() {
     <Lesson
       num={0}
       objectives={[
-        'Ubicar cada tema del capítulo en un mapa general y saber en qué orden estudiarlo.',
+        'Ubicar cada tema de la guía en un mapa general y saber en qué orden estudiarlo.',
         'Describir qué es la sangre humana: funciones, composición (55 % plasma / 45 % elementos formes), volumen, pH, osmolalidad y hematocrito por sexo.',
         'Distinguir plasma y suero y nombrar las proteínas plasmáticas (albúmina, globulinas, fibrinógeno) con sus porcentajes y funciones.',
         'Recordar la tabla de leucocitos del curso: tamaño, porcentaje, núcleo, vida y función de cada tipo.',
@@ -47,10 +47,11 @@ export default function M00() {
       <p>
         El capítulo original responde a cuatro preguntas: <b>¿desde dónde?</b> (células madre), <b>¿en qué lugar?</b> (la médula ósea),
         <b> ¿cuándo y cómo se organiza?</b> (desarrollo prenatal y posnatal y su regulación) y <b>¿cómo se forma cada tipo de célula?</b> (los cinco
-        linajes). Los módulos de Medicina añaden la regulación genética, la hemoglobina, el hierro, la B12 y el folato, la fisiología del eritrocito,
-        la biometría hemática, la hemostasia, los grupos sanguíneos y el sistema inmunitario. El mapa muestra esas dependencias:
+        linajes). Los módulos de Medicina añaden, en el orden de lectura, la regulación genética, la hemoglobina, el hierro, la B12 y el folato,
+        la fisiología del eritrocito, la biometría hemática, el sistema inmunitario, la hemostasia y los grupos sanguíneos. El mapa muestra ese orden
+        y sus dependencias:
       </p>
-      <Diagram title="Mapa de la guía" sub="Cada caja es un módulo (con su número de orden de lectura). Las flechas indican qué conviene saber antes. Haz clic para abrir.">
+      <Diagram title="Mapa de la guía" sub="Cada caja es un módulo (con su número de orden de lectura) y las columnas siguen ese orden. Las flechas indican qué conviene saber antes. Haz clic para abrir.">
         <ChapterMap />
       </Diagram>
       <h3 id="como-usar">Cómo usar esta guía</h3>
@@ -116,7 +117,7 @@ export default function M00() {
         <Tex block>{String.raw`\frac{dN}{dt} = P - \frac{N}{\tau} \quad\Rightarrow\quad N^{*} = P\,\tau \text{ (en el equilibrio)}`}</Tex>
         <p>
           Cuanto más corta la vida de la célula, más producción hace falta para mantener el mismo número. Por eso la médula ósea es uno de los
-          tejidos que más se dividen del cuerpo, y por eso necesita <b>regulación</b> (módulo 5): si <Tex>N</Tex> baja (p. ej., tras una hemorragia),
+          tejidos que más se dividen del cuerpo, y por eso necesita <b>regulación</b> (módulo {displayNumOf(5)}): si <Tex>N</Tex> baja (p. ej., tras una hemorragia),
           <Tex>P</Tex> debe subir.
         </p>
       </Callout>
@@ -166,7 +167,7 @@ export default function M00() {
       </Callout>
 
       <Sec id="celulas-maduras" />
-      <p>Estas son las células «terminadas» que aparecen en un análisis de sangre. Todo el capítulo trata de cómo se llega hasta ellas:</p>
+      <p>Estas son las células «terminadas» que aparecen en un análisis de sangre. La guía trata de cómo se fabrican y qué hacen:</p>
       <MatureCellsGallery />
       <p className="small muted" style={{ marginTop: 8 }}>
         Tamaños humanos <Cite id="openstax-18-3" also={['openstax-18-4']} />. Tiempos de vida humanos: eritrocito ≈ 120 días <Cite id="openstax-18-3" />; plaquetas 7–10 días <Cite id="kuter-msd" />;
@@ -191,7 +192,7 @@ export default function M00() {
         (media) en su fórmula leucocitaria, más cerca del 2–8 % de OpenStax; los tamaños de eosinófilo y basófilo son los de OpenStax (otros atlas dan 10–16 µm).
         Valores absolutos y fórmula leucocitaria completa: <Link to="/m/hemograma#leucocitos">módulo de hemograma</Link>.
       </p>
-      <p style={{ marginTop: 18 }}>Se suelen clasificar así (memorízalo: el capítulo usa esta jerarquía todo el tiempo):</p>
+      <p style={{ marginTop: 18 }}>Se suelen clasificar así (memorízalo: la guía usa esta jerarquía todo el tiempo):</p>
       <div className="table-wrap">
         <table className="data">
           <thead><tr><th>Grupo</th><th>Subgrupo</th><th>Células</th><th>Se forma por…</th></tr></thead>
@@ -215,7 +216,7 @@ export default function M00() {
 └── Plaqueta  { nucleo: null }   // fragmento, no célula completa`}</pre>
         <p style={{ marginTop: 8 }}>
           Ojo: esta jerarquía es de <b>tipos</b> (por morfología). La jerarquía de <b>origen</b> (quién deriva de quién) es distinta: por ejemplo, el monocito
-          (agranulocito) comparte progenitor con los granulocitos. Lo verás en el árbol de linajes del módulo 4.
+          (agranulocito) comparte progenitor con los granulocitos. Lo verás en el árbol de linajes del módulo {displayNumOf(4)}.
         </p>
       </Callout>
 
@@ -326,7 +327,7 @@ export default function M00() {
           <thead><tr><th>Proceso</th><th>Qué es</th><th>Dónde aparece en el capítulo</th></tr></thead>
           <tbody>
             <tr><td><T id="mitosis" /></td><td>División del núcleo (y luego del citoplasma) en dos células hijas idénticas.</td><td>Proliferación de UFC y precursores (proeritroblasto, mieloblasto, promielocito…).</td></tr>
-            <tr><td><T id="g0" /></td><td>Reposo fuera del ciclo de división.</td><td>Muchas <T id="cmhem">CMHem</T> están en G0 (módulo 4).</td></tr>
+            <tr><td><T id="g0" /></td><td>Reposo fuera del ciclo de división.</td><td>Muchas <T id="cmhem">CMHem</T> están en G0 (módulo {displayNumOf(4)}).</td></tr>
             <tr><td><T id="endomitosis" /></td><td>Replicar el ADN sin división nuclear ni celular → la <T id="ploidia">ploidía</T> se duplica.</td><td>Megacarioblasto y promegacariocito (módulo {displayNumOf(10)}).</td></tr>
             <tr><td><T id="apoptosis" /></td><td>Muerte programada mediante enzimas llamadas caspasas.</td><td>Selección de linfocitos T en el timo (más del 95 % muere <Cite id="bionumbers-timo" />, módulo {displayNumOf(9)}); la <T id="caspasa-3" /> también participa en la enucleación eritroide (módulo {displayNumOf(6)}).</td></tr>
           </tbody>
@@ -359,7 +360,7 @@ export default function M00() {
       <p>
         Los orígenes que muestra el diagrama son datos extra verificados: en la mayoría de las especies, el <b>riñón</b> es a la vez el sensor de oxígeno y la fuente
         principal de <T id="epo" /> <Cite id="msd-rbc" />, y la <T id="tpo" /> la secretan sobre todo los <b>hepatocitos</b>; además, la TPO actúa sobre las células madre <Cite id="hoffmeister-tpo" />.
-        El detalle de cada citocina y del control de la producción está en el <Link to="/m/regulacion">módulo 5</Link>.
+        El detalle de cada citocina y del control de la producción está en el <Link to="/m/regulacion">módulo {displayNumOf(5)}</Link>.
       </p>
 
       <Sec id="vocabulario" />

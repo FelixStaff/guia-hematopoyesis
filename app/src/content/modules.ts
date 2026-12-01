@@ -8,15 +8,17 @@ export interface ModuleMeta {
   subtitle: string
   minutes: number
   pdfPages: string // páginas del capítulo original que cubre ('—' si es material extra)
-  group: 'Fundamentos' | 'El órgano' | 'Desarrollo' | 'El eritrocito' | 'Leucocitos y plaquetas' | 'Hemostasia y transfusión' | 'Cierre'
+  group: 'Fundamentos' | 'El órgano y su desarrollo' | 'Regulación' | 'El eritrocito' | 'Biometría hemática' | 'Leucocitos e inmunidad' | 'Plaquetas, hemostasia y transfusión' | 'Cierre'
+  /** semana del curso (temario MAE) en la que se estudia; ausente = material de apoyo */
+  week?: number
   sections: { id: string; title: string }[]
 }
 
 export const MODULES: ModuleMeta[] = [
   {
     num: 0, slug: 'kit-de-supervivencia', title: 'Kit de supervivencia', short: 'Kit de supervivencia',
-    subtitle: 'Lo que el capítulo da por sabido: sangre, células, tinciones, núcleo, ciclo celular.',
-    minutes: 35, pdfPages: '— (material extra)', group: 'Fundamentos',
+    subtitle: 'Lo que el resto de la guía da por sabido: sangre, células, tinciones, núcleo, ciclo celular.',
+    minutes: 35, pdfPages: '— (material extra)', group: 'Fundamentos', week: 1,
     sections: [
       { id: 'mapa', title: 'Mapa de la guía' },
       { id: 'sangre', title: '¿Qué es la sangre? Funciones, composición y hematocrito' },
@@ -33,7 +35,7 @@ export const MODULES: ModuleMeta[] = [
   {
     num: 1, slug: 'celulas-madre', title: 'Células madre y unidades formadoras de colonias', short: 'Células madre y UFC',
     subtitle: 'La CMHem, la autorrenovación y la restricción progresiva de la potencialidad.',
-    minutes: 30, pdfPages: '188', group: 'Fundamentos',
+    minutes: 30, pdfPages: '188', group: 'Fundamentos', week: 1,
     sections: [
       { id: 'introduccion', title: 'Introducción: qué es la hematopoyesis' },
       { id: 'cmhem', title: 'La célula madre hematopoyética pluripotente' },
@@ -49,7 +51,7 @@ export const MODULES: ModuleMeta[] = [
   {
     num: 2, slug: 'medula-osea', title: 'La médula ósea: estructura', short: 'Médula ósea',
     subtitle: 'Dónde está en el ser humano y cómo cambia con la edad, MO roja y amarilla, microambiente y compartimentos.',
-    minutes: 60, pdfPages: '189–191', group: 'El órgano',
+    minutes: 60, pdfPages: '189–191', group: 'El órgano y su desarrollo', week: 1,
     sections: [
       { id: 'ubicacion', title: 'Ubicación' },
       { id: 'roja-amarilla', title: 'Médula roja y médula amarilla' },
@@ -71,7 +73,7 @@ export const MODULES: ModuleMeta[] = [
   {
     num: 3, slug: 'hematopoyesis-prenatal', title: 'Hematopoyesis prenatal', short: 'Hematopoyesis prenatal',
     subtitle: 'Fases vitelina, hepática (hepatoesplénica) y medular, con el calendario humano por semanas.',
-    minutes: 50, pdfPages: '191–193', group: 'Desarrollo',
+    minutes: 50, pdfPages: '191–193', group: 'El órgano y su desarrollo', week: 1,
     sections: [
       { id: 'vista-general', title: 'Vista general: tres fases que se solapan' },
       { id: 'calendario-humano', title: 'El calendario humano, semana a semana' },
@@ -88,7 +90,7 @@ export const MODULES: ModuleMeta[] = [
   {
     num: 4, slug: 'hematopoyesis-posnatal', title: 'Hematopoyesis posnatal y árbol de linajes', short: 'Posnatal y árbol de linajes',
     subtitle: 'De la CMHem a cada célula madura: el mapa completo.',
-    minutes: 35, pdfPages: '193–194', group: 'Desarrollo',
+    minutes: 35, pdfPages: '193–194', group: 'El órgano y su desarrollo', week: 1,
     sections: [
       { id: 'humano', title: 'Dónde y cuánto: la hematopoyesis del adulto humano' },
       { id: 'quiescencia', title: 'CMHem: pocas y en reposo (G0)' },
@@ -103,7 +105,7 @@ export const MODULES: ModuleMeta[] = [
   {
     num: 5, slug: 'regulacion', title: 'Regulación: citocinas y factores de crecimiento', short: 'Regulación (citocinas)',
     subtitle: 'Quién da las órdenes, a quién y cómo se controla la producción.',
-    minutes: 45, pdfPages: '194–195', group: 'Desarrollo',
+    minutes: 45, pdfPages: '194–195', group: 'Regulación', week: 1,
     sections: [
       { id: 'quien-secreta', title: 'Quién secreta las citocinas' },
       { id: 'tabla', title: 'La tabla de regulación' },
@@ -117,7 +119,7 @@ export const MODULES: ModuleMeta[] = [
   {
     num: 12, slug: 'regulacion-genetica', title: 'Regulación genética y señalización', short: 'Regulación genética',
     subtitle: 'Factores de transcripción que deciden el linaje, receptores y vías de señalización.',
-    minutes: 45, pdfPages: '— (Medicina, fuentes externas)', group: 'Desarrollo',
+    minutes: 45, pdfPages: '— (Medicina, fuentes externas)', group: 'Regulación', week: 1,
     sections: [
       { id: 'por-que', title: 'Del ambiente al genoma: por qué hace falta este nivel' },
       { id: 'factores', title: 'Factores de transcripción maestros de cada linaje' },
@@ -129,7 +131,7 @@ export const MODULES: ModuleMeta[] = [
   {
     num: 6, slug: 'eritropoyesis', title: 'Eritropoyesis', short: 'Eritropoyesis',
     subtitle: 'Del proeritroblasto al eritrocito: tamaño ↓, núcleo fuera, hemoglobina ↑.',
-    minutes: 60, pdfPages: '195–197', group: 'El eritrocito',
+    minutes: 60, pdfPages: '195–197', group: 'El eritrocito', week: 1,
     sections: [
       { id: 'origen', title: 'Origen: de la célula troncal a la UFC-E (BFU-E → CFU-E)' },
       { id: 'fases', title: 'Fases y cifras de la eritropoyesis humana' },
@@ -146,7 +148,7 @@ export const MODULES: ModuleMeta[] = [
   {
     num: 13, slug: 'hemoglobina', title: 'Hemoglobina: estructura, síntesis y cambio de globinas', short: 'Hemoglobina',
     subtitle: 'Hemo y globinas, cambio embrionario → fetal → adulto y unión del oxígeno.',
-    minutes: 60, pdfPages: '— (Medicina, fuentes externas)', group: 'El eritrocito',
+    minutes: 60, pdfPages: '— (Medicina, fuentes externas)', group: 'El eritrocito', week: 1,
     sections: [
       { id: 'estructura', title: 'Estructura de la hemoglobina' },
       { id: 'hemo', title: 'Síntesis del hemo' },
@@ -159,7 +161,7 @@ export const MODULES: ModuleMeta[] = [
   {
     num: 14, slug: 'hierro-b12-folato', title: 'Hierro, vitamina B12 y ácido fólico', short: 'Hierro, B12 y folato',
     subtitle: 'Los insumos de la eritropoyesis: metabolismo del hierro y síntesis de ADN.',
-    minutes: 60, pdfPages: '— (Medicina, fuentes externas)', group: 'El eritrocito',
+    minutes: 60, pdfPages: '— (Medicina, fuentes externas)', group: 'El eritrocito', week: 1,
     sections: [
       { id: 'fe2-fe3', title: 'Hierro ferroso y férrico: por qué importa el estado de oxidación' },
       { id: 'balance', title: 'El balance de hierro del organismo' },
@@ -175,7 +177,7 @@ export const MODULES: ModuleMeta[] = [
   {
     num: 15, slug: 'fisiologia-eritrocito', title: 'Fisiología del eritrocito', short: 'Fisiología del eritrocito',
     subtitle: 'Membrana, citoesqueleto, metabolismo, envejecimiento y destino del hemo.',
-    minutes: 55, pdfPages: '— (Medicina, fuentes externas)', group: 'El eritrocito',
+    minutes: 55, pdfPages: '— (Medicina, fuentes externas)', group: 'El eritrocito', week: 1,
     sections: [
       { id: 'forma', title: 'Forma y deformabilidad' },
       { id: 'membrana', title: 'Membrana y citoesqueleto' },
@@ -185,9 +187,26 @@ export const MODULES: ModuleMeta[] = [
     ],
   },
   {
+    num: 16, slug: 'hemograma', title: 'Valores e índices del hemograma humano (biometría hemática)', short: 'Hemograma (biometría hemática)',
+    subtitle: 'Producción diaria, valores de referencia, índices eritrocitarios, reticulocitos, fórmula leucocitaria y cómo se miden.',
+    minutes: 55, pdfPages: '— (Medicina, fuentes externas)', group: 'Biometría hemática', week: 2,
+    sections: [
+      { id: 'que-es', title: 'Qué es la biometría hemática y cómo se toma la muestra' },
+      { id: 'produccion', title: 'La fábrica en cifras: producción diaria' },
+      { id: 'serie-roja', title: 'Serie roja e índices eritrocitarios' },
+      { id: 'rdw', title: 'RDW e histogramas de volumen' },
+      { id: 'reticulocitos', title: 'Reticulocitos y cuenta corregida' },
+      { id: 'leucocitos', title: 'Leucocitos y fórmula leucocitaria' },
+      { id: 'plaquetas', title: 'Plaquetas' },
+      { id: 'variacion', title: 'Variación con la edad, el sexo y la altitud' },
+      { id: 'medicion', title: 'Cómo se mide: del Coulter a la citometría' },
+      { id: 'algoritmo', title: 'El algoritmo de lectura del curso, desde la fisiología' },
+    ],
+  },
+  {
     num: 7, slug: 'granulopoyesis', title: 'Leucopoyesis I: granulopoyesis', short: 'Granulopoyesis',
     subtitle: 'Neutrófilos, eosinófilos y basófilos: gránulos y núcleos que se segmentan.',
-    minutes: 75, pdfPages: '198–199', group: 'Leucocitos y plaquetas',
+    minutes: 75, pdfPages: '198–199', group: 'Leucocitos e inmunidad', week: 3,
     sections: [
       { id: 'leucopoyesis', title: 'Leucopoyesis: granulo- y agranulopoyesis' },
       { id: 'secuencia', title: 'La secuencia de estadios' },
@@ -208,7 +227,7 @@ export const MODULES: ModuleMeta[] = [
   {
     num: 8, slug: 'monocitopoyesis', title: 'Leucopoyesis II: monocitopoyesis', short: 'Monocitopoyesis',
     subtitle: 'Agranulocitos de origen mieloide: monoblasto → monocito → macrófago.',
-    minutes: 35, pdfPages: '200', group: 'Leucocitos y plaquetas',
+    minutes: 35, pdfPages: '200', group: 'Leucocitos e inmunidad', week: 3,
     sections: [
       { id: 'origen', title: 'Origen común con los granulocitos' },
       { id: 'estadios', title: 'Estadio por estadio' },
@@ -223,7 +242,7 @@ export const MODULES: ModuleMeta[] = [
   {
     num: 9, slug: 'linfopoyesis', title: 'Leucopoyesis III: linfopoyesis', short: 'Linfopoyesis',
     subtitle: 'Linfocitos B, T y NK; selección positiva y negativa en el timo.',
-    minutes: 55, pdfPages: '201–202', group: 'Leucocitos y plaquetas',
+    minutes: 55, pdfPages: '201–202', group: 'Leucocitos e inmunidad', week: 4,
     sections: [
       { id: 'general', title: 'Rasgos generales' },
       { id: 'arbol', title: 'El árbol linfoide (Fig. 11)' },
@@ -242,7 +261,7 @@ export const MODULES: ModuleMeta[] = [
   {
     num: 19, slug: 'sistema-inmunitario', title: 'Sistema inmunitario: generalidades', short: 'Sistema inmunitario',
     subtitle: 'Células, órganos linfoides, inmunidad innata y adaptativa.',
-    minutes: 80, pdfPages: '— (Medicina, fuentes externas)', group: 'Leucocitos y plaquetas',
+    minutes: 80, pdfPages: '— (Medicina, fuentes externas)', group: 'Leucocitos e inmunidad', week: 4,
     sections: [
       { id: 'funciones', title: 'Para qué sirve el sistema inmunitario' },
       { id: 'celulas', title: 'Las células del sistema inmunitario' },
@@ -262,7 +281,7 @@ export const MODULES: ModuleMeta[] = [
   {
     num: 10, slug: 'trombopoyesis', title: 'Trombopoyesis', short: 'Trombopoyesis',
     subtitle: 'Megacariocitos gigantes, endomitosis y la fábrica de plaquetas.',
-    minutes: 35, pdfPages: '202–204', group: 'Leucocitos y plaquetas',
+    minutes: 35, pdfPages: '202–204', group: 'Plaquetas, hemostasia y transfusión', week: 2,
     sections: [
       { id: 'origen', title: 'Origen: UFC-MegE → UFC-Meg' },
       { id: 'endomitosis', title: 'Endomitosis: crecer sin dividirse' },
@@ -278,7 +297,7 @@ export const MODULES: ModuleMeta[] = [
   {
     num: 17, slug: 'hemostasia', title: 'Hemostasia: coagulación, fibrinólisis y anticoagulación', short: 'Hemostasia y coagulación',
     subtitle: 'Tapón plaquetario, cascada de coagulación, control natural, fibrinólisis y fármacos.',
-    minutes: 60, pdfPages: '— (Medicina, fuentes externas)', group: 'Hemostasia y transfusión',
+    minutes: 60, pdfPages: '— (Medicina, fuentes externas)', group: 'Plaquetas, hemostasia y transfusión', week: 2,
     sections: [
       { id: 'vision', title: 'Visión general: tres fases' },
       { id: 'primaria', title: 'Hemostasia primaria: el tapón plaquetario' },
@@ -295,7 +314,7 @@ export const MODULES: ModuleMeta[] = [
   {
     num: 18, slug: 'grupos-sanguineos', title: 'Grupos sanguíneos y medicina transfusional', short: 'Grupos sanguíneos',
     subtitle: 'Antígenos eritrocitarios, ABO y Rh, tipificación, compatibilidad y hemocomponentes.',
-    minutes: 55, pdfPages: '— (Medicina, fuentes externas)', group: 'Hemostasia y transfusión',
+    minutes: 55, pdfPages: '— (Medicina, fuentes externas)', group: 'Plaquetas, hemostasia y transfusión', week: 2,
     sections: [
       { id: 'antigenos', title: 'Antígenos eritrocitarios y sistemas de grupo sanguíneo' },
       { id: 'abo', title: 'El sistema ABO: biosíntesis y genética' },
@@ -309,23 +328,6 @@ export const MODULES: ModuleMeta[] = [
     ],
   },
   {
-    num: 16, slug: 'hemograma', title: 'Valores e índices del hemograma humano (biometría hemática)', short: 'Hemograma (biometría hemática)',
-    subtitle: 'Producción diaria, valores de referencia, índices eritrocitarios, reticulocitos, fórmula leucocitaria y cómo se miden.',
-    minutes: 55, pdfPages: '— (Medicina, fuentes externas)', group: 'Cierre',
-    sections: [
-      { id: 'que-es', title: 'Qué es la biometría hemática y cómo se toma la muestra' },
-      { id: 'produccion', title: 'La fábrica en cifras: producción diaria' },
-      { id: 'serie-roja', title: 'Serie roja e índices eritrocitarios' },
-      { id: 'rdw', title: 'RDW e histogramas de volumen' },
-      { id: 'reticulocitos', title: 'Reticulocitos y cuenta corregida' },
-      { id: 'leucocitos', title: 'Leucocitos y fórmula leucocitaria' },
-      { id: 'plaquetas', title: 'Plaquetas' },
-      { id: 'variacion', title: 'Variación con la edad, el sexo y la altitud' },
-      { id: 'medicion', title: 'Cómo se mide: del Coulter a la citometría' },
-      { id: 'algoritmo', title: 'El algoritmo de lectura del curso, desde la fisiología' },
-    ],
-  },
-  {
     num: 11, slug: 'sintesis', title: 'Síntesis y repaso final', short: 'Síntesis',
     subtitle: 'Patrones comunes, comparación de linajes, errores típicos y referencias.',
     minutes: 30, pdfPages: '204–205', group: 'Cierre',
@@ -334,7 +336,7 @@ export const MODULES: ModuleMeta[] = [
       { id: 'comparativa', title: 'Tabla comparativa de linajes' },
       { id: 'ciclo-vida', title: 'Ciclo de vida: de la médula al tejido' },
       { id: 'escala', title: 'Todas las células a escala' },
-      { id: 'cifras', title: 'Todas las cifras del capítulo' },
+      { id: 'cifras', title: 'Cifras del capítulo original' },
       { id: 'medicina', title: 'Los módulos de Medicina humana: cómo encajan' },
       { id: 'especies', title: 'Diferencias entre especies' },
       { id: 'valores-referencia', title: 'Valores de referencia: humano y otras especies' },

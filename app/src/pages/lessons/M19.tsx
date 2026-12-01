@@ -374,22 +374,24 @@ export default function M19() {
       <Sec id="extravasacion" />
       <p>
         Los leucocitos viajan por la sangre, pero actúan en los tejidos. Para salir de una vénula poscapilar inflamada siguen una secuencia de
-        pasos, cada uno con su par de moléculas. En <Link to="/m/granulopoyesis">granulopoyesis</Link> vimos la <b>reserva marginal</b> (los
-        neutrófilos que ruedan junto a la pared) y en <Link to="/m/monocitopoyesis">monocitopoyesis</Link> la <T id="diapedesis" /> del monocito;
-        aquí se completa el mecanismo. <Cite id="janeway-inducida" also={['schnoor-2015']} />
+        pasos, cada uno con su par de moléculas. Esta sección es la explicación completa del mecanismo, que el curso llama{' '}
+        <b>extravasación leucocitaria</b>: en <Link to="/m/granulopoyesis#reservas">granulopoyesis</Link> viste la <b>reserva marginal</b> (los
+        neutrófilos que ruedan junto a la pared) y en <Link to="/m/monocitopoyesis">monocitopoyesis</Link> la <T id="diapedesis" /> del monocito, y
+        ambos módulos remiten aquí. El ejemplo es un neutrófilo, el primero en llegar a un foco bacteriano. <Cite id="janeway-inducida" also={['schnoor-2015']} />
       </p>
-      <Diagram title="Extravasación leucocitaria, paso a paso" sub="Animación de un neutrófilo. Pulsa un paso para detenerte en él o «Reproducir» para ver la secuencia completa.">
+      <Diagram title="Extravasación leucocitaria, paso a paso" sub="Animación de un neutrófilo. Pulsa un paso para detenerte en él o «Reproducir» para ver la secuencia completa. Debajo, quita una pieza: cada transición necesita su par receptor–ligando." tag="Máquina de estados">
         <ExtravasationDiagram />
       </Diagram>
       <div className="table-wrap">
         <table className="data">
           <thead><tr><th>Paso</th><th>Leucocito</th><th>Endotelio</th><th>Resultado</th></tr></thead>
           <tbody>
+            <tr><td>0. Alarma</td><td>—</td><td>Se activa por la IL-1 y el TNF-α de los macrófagos del tejido</td><td>El vaso «se marca» como zona inflamada (selectinas, ICAM-1)</td></tr>
             <tr><td>1. Rodamiento</td><td>Ligandos glucídicos (sialil-Lewis X, PSGL-1); L-selectina</td><td><T id="selectina">Selectinas</T> P y E</td><td>Uniones débiles y transitorias: rueda</td></tr>
-            <tr><td>2. Activación</td><td>Receptores de quimiocinas (acoplados a proteína G)</td><td>Quimiocinas en la superficie (CXCL8)</td><td>Las integrinas pasan a alta afinidad</td></tr>
+            <tr><td>2. Activación</td><td>Receptores de quimiocinas acoplados a proteína G (en el neutrófilo, <b>CXCR2</b>, receptor de la CXCL8)</td><td>Quimiocinas en la superficie (CXCL8)</td><td>Las integrinas pasan a alta afinidad</td></tr>
             <tr><td>3. Adhesión firme</td><td><T id="integrina">Integrinas</T> LFA-1 y Mac-1 (β2); VLA-4</td><td>ICAM-1; VCAM-1</td><td>Se detiene, se aplana y repta</td></tr>
             <tr><td>4. Diapédesis</td><td>PECAM-1, JAM</td><td>PECAM-1 (CD31), JAM, CD99 en las uniones</td><td>Cruza el endotelio (sobre todo entre células) y la membrana basal</td></tr>
-            <tr><td>5. Quimiotaxis</td><td>Receptores de quimioatrayentes</td><td>— (gradiente en el tejido)</td><td>Avanza hacia el foco: C5a, CXCL8, LTB4, fMLP</td></tr>
+            <tr><td>5. Quimiotaxis</td><td>Receptores de quimioatrayentes</td><td>— (gradiente en el tejido)</td><td>Avanza hacia el foco: C5a, CXCL8, LTB4 y <b>fMLP</b> (péptidos formilados que solo fabrican las bacterias)</td></tr>
           </tbody>
         </table>
       </div>
@@ -399,6 +401,12 @@ export default function M19() {
         pasos</b>: ningún par de moléculas basta por sí solo, así que los leucocitos salen solo donde el endotelio está inflamado y no en cualquier
         vaso. Cambiando la combinación de moléculas (por ejemplo, L-selectina + CCL21 en las HEV) se dirige cada tipo de leucocito a un destino
         distinto: es el «código postal» del <i>homing</i>.
+      </Callout>
+      <Callout kind="concept" title="Qué pasa si falta una guarda">
+        La falta congénita de las integrinas β2 en el ser humano (deficiencia de adhesión leucocitaria de tipo I) es el experimento natural: los
+        neutrófilos ruedan y se activan, pero no pueden detenerse ni salir del vaso, así que abundan en la sangre y faltan en el foco. Pruébalo
+        con el interruptor «sin integrinas β2» del diagrama. El mismo receptor <b>CXCR2</b> que activa las integrinas en la vénula inflamada saca a
+        los neutrófilos de la médula ósea (ver <Link to="/m/granulopoyesis#regulacion-salida">la salida de la MO</Link>). <Cite id="janeway-inducida" also={['schnoor-2015']} />
       </Callout>
 
       <Sec id="adaptativa" />

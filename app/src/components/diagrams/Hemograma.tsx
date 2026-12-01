@@ -20,7 +20,7 @@ export const fmt = (n: number, d = 1) => n.toLocaleString('es-ES', { maximumFrac
 
 function Range({ label, min, max, step, value, onChange, unit }: { label: string; min: number; max: number; step: number; value: number; onChange: (v: number) => void; unit: string }) {
   return (
-    <div className="range-row" style={{ gridTemplateColumns: '170px 1fr 96px' }}>
+    <div className="range-row" style={{ gridTemplateColumns: '170px 1fr 116px' }}>
       <span>{label}</span>
       <input type="range" min={min} max={max} step={step} value={value} onChange={(e) => onChange(+e.target.value)} aria-label={label} />
       <output>{fmt(value, 2)} {unit}</output>
@@ -361,10 +361,22 @@ const WBC_TYPES = [
   { id: 'bas', name: 'Basófilos', color: 'var(--baso)', abs: [0, 0.2], pct: [0, 1] },
 ] as const
 
+type WbcKey = (typeof WBC_TYPES)[number]['id']
+const WBC_BASE: Record<WbcKey, number> = { neu: 4.4, lin: 2.5, mon: 0.3, eos: 0.2, bas: 0.05 }
+const WBC_SLIDER: Record<WbcKey, { max: number; step: number }> = {
+  neu: { max: 16, step: 0.1 }, lin: { max: 9, step: 0.1 }, mon: { max: 2, step: 0.05 }, eos: { max: 2, step: 0.05 }, bas: { max: 0.5, step: 0.01 },
+}
+const WBC_SCEN: { label: string; v: Partial<Record<WbcKey, number>>; note: string }[] = [
+  { label: 'Adulto medio (curso)', v: {}, note: 'Valores medios del adulto según los apuntes del curso: todo en el intervalo, en absoluto y en porcentaje.' },
+  { label: 'Bajan solo los neutrófilos', v: { neu: 1.2 }, note: 'Los linfocitos siguen en 2,5 × 10³/µL (normales), pero su porcentaje sube por encima del 50 %: una «linfocitosis relativa» que no es real.' },
+  { label: 'Bajan solo los linfocitos', v: { lin: 0.6 }, note: 'Los neutrófilos no cambiaron (4,4 × 10³/µL, normales), pero su porcentaje sube a ~80 % porque el denominador encogió: una «neutrofilia relativa» que no es real.' },
+  { label: 'Suben solo los neutrófilos', v: { neu: 14 }, note: 'Los linfocitos siguen en 2,5 × 10³/µL (normales), pero su porcentaje cae a ~15 %: una «linfopenia relativa» que tampoco es real.' },
+  { label: 'Niño pequeño (esquema)', v: { neu: 3.5, lin: 6.5 }, note: 'Esquema de un niño pequeño: predominan los linfocitos. Con los intervalos del adulto, el linfocito «sale alto»; por eso cada edad tiene sus propios intervalos.' },
+]
+
 export function DifferentialDemo() {
-  const [neu, setNeu] = useState(4.4)
-  const [lin, setLin] = useState(2.5)
-  const vals = { neu, lin, mon: 0.3, eos: 0.2, bas: 0.05 } as Record<string, number>
+  const [vals, setVals] = useState<Record<WbcKey, number>>(WBC_BASE)
+  const [note, setNote] = useState(WBC_SCEN[0].note)
   const total = Object.values(vals).reduce((a, b) => a + b, 0)
   const W = 860, H = 128, pl = 120, pr = 20
   const maxAbs = 20
@@ -372,13 +384,14 @@ export function DifferentialDemo() {
   return (
     <div>
       <div className="btn-row" style={{ marginBottom: 8 }}>
-        <button className="btn sm" onClick={() => { setNeu(4.4); setLin(2.5) }}>Adulto medio (curso)</button>
-        <button className="btn sm" onClick={() => { setNeu(1.2); setLin(2.5) }}>Bajan solo los neutrófilos</button>
-        <button className="btn sm" onClick={() => { setNeu(14); setLin(2.5) }}>Suben solo los neutrófilos</button>
-        <button className="btn sm" onClick={() => { setNeu(3.5); setLin(6.5) }}>Niño pequeño (esquema)</button>
+        {WBC_SCEN.map((sc) => (
+          <button key={sc.label} className="btn sm" onClick={() => { setVals({ ...WBC_BASE, ...sc.v }); setNote(sc.note) }}>{sc.label}</button>
+        ))}
       </div>
-      <Range label="Neutrófilos absolutos" min={0.3} max={16} step={0.1} value={neu} onChange={setNeu} unit="×10³/µL" />
-      <Range label="Linfocitos absolutos" min={0.3} max={9} step={0.1} value={lin} onChange={setLin} unit="×10³/µL" />
+      {WBC_TYPES.map((t) => (
+        <Range key={t.id} label={`${t.name} absolutos`} min={WBC_SLIDER[t.id].step} max={WBC_SLIDER[t.id].max} step={WBC_SLIDER[t.id].step} value={vals[t.id]}
+          onChange={(x) => setVals({ ...vals, [t.id]: x })} unit="×10³/µL" />
+      ))}
       <svg viewBox={`0 0 ${W} ${H}`} style={{ width: '100%' }} role="img" aria-label="Fórmula leucocitaria en porcentaje y en valores absolutos">
         <text x={pl - 8} y={36} textAnchor="end" fontSize={13} fontWeight={700} className="svg-text">En % (suma 100)</text>
         <text x={pl - 8} y={92} textAnchor="end" fontSize={13} fontWeight={700} className="svg-text">Absolutos</text>
@@ -423,9 +436,12 @@ export function DifferentialDemo() {
           </tbody>
         </table>
       </div>
+      <p style={{ marginTop: 8, minHeight: 44 }}>{note}</p>
       <p className="small muted" style={{ marginTop: 6 }}>
-        Monocitos, eosinófilos y basófilos se mantienen fijos (0,3 · 0,2 · 0,05 × 10³/µL). Recuadro verde: intervalo del recuento total. Intervalos absolutos de
-        neutrófilos y linfocitos: apuntes del curso; el resto y los porcentajes, StatPearls y los casos del curso (cada laboratorio tiene los suyos).
+        Los porcentajes son <b>datos composicionales</b>: suman 100 por construcción, así que cambiar una sola variable mueve todas las demás; el valor
+        absoluto (= leucocitos totales × porcentaje) no tiene esa restricción. Recuadro verde: intervalo del recuento total. Intervalos absolutos de
+        neutrófilos y linfocitos: apuntes del curso (basófilos del curso: 0,003–0,1 × 10³/µL); el resto y los porcentajes, StatPearls y los casos del
+        curso (cada laboratorio tiene los suyos).
       </p>
     </div>
   )

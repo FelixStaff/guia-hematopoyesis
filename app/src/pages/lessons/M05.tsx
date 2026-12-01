@@ -150,7 +150,7 @@ export default function M05() {
       <p>
         El capítulo nombra dos: <b>TGF-β</b> y <b>TNF-α</b>, que frenan a los progenitores inmaduros. Los apuntes del curso añaden los
         <b> interferones</b> (IFN), la quimiocina <b>CCL3/MIP-1α</b> y la <b>IL-2</b>. Todos tienen en común que frenan la proliferación de las
-        células troncales y los progenitores tempranos, en coherencia con la idea de proteger la reserva en reposo (módulo 4).
+        células troncales y los progenitores tempranos, en coherencia con la idea de proteger la reserva en reposo (ver la <Link to="/m/hematopoyesis-posnatal#quiescencia">quiescencia de las CMHem</Link>).
       </p>
       <Callout kind="warning" title="Ojo: los inhibidores del curso no están en la tabla del capítulo">
         Si te preguntan por «los inhibidores de la hematopoyesis», da la lista completa del curso: <b>TNF-α, TGF-β, IFN, CCL3/MIP-1α e IL-2</b>.
@@ -179,7 +179,7 @@ export default function M05() {
       <Callout kind="concept" title="La paradoja de TGF-β y TNF-α">
         <p>
           Inhiben a los progenitores <b>inmaduros</b> pluripotenciales, pero estimulan a los <b>maduros</b>. Una interpretación útil: frenan
-          la entrada de células madre al sistema (protegen el reservorio, en línea con la quiescencia del módulo 4) mientras favorecen a
+          la entrada de células madre al sistema (protegen el reservorio, en línea con la <Link to="/m/hematopoyesis-posnatal#quiescencia">quiescencia</Link> de las CMHem) mientras favorecen a
           las células que ya están avanzadas. El capítulo no especifica qué células «maduras» estimulan, así que en el árbol solo se
           marcan las dianas inhibidas.
         </p>
@@ -389,7 +389,7 @@ f(E) &= \frac{E_{\max}\,E}{E_{\max}-1+E}
               <tr><td><Tex>{String.raw`\tau_E`}</Tex> (inercia de la EPO)</td><td>0,35 días</td><td>Vida media plasmática de la EPO de 4–8 h; la constante de tiempo equivalente es <Tex>{String.raw`t_{1/2}/\ln 2 \approx 6\text{–}12`}</Tex> h. <Cite id="souma-2015" /> En ovejas anémicas, la EPO llega a su pico a los 0,5–2,6 días; en el modelo, ≈ 1 día después de la hemorragia. <Cite id="neelakantan-2009" /></td></tr>
               <tr><td><Tex>{'g'}</Tex> (ganancia)</td><td>7</td><td>Con un déficit del 30 % la EPO sube ≈ 7×, y con uno del 60 %, ≈ 66×. Las fuentes describen aumentos de cientos a ~1000 veces en la anemia grave, así que el orden de magnitud es razonable. <Cite id="souma-2015" also={['haase-2013']} /></td></tr>
               <tr><td><Tex>{String.raw`E_{\max}`}</Tex></td><td>5</td><td>En ovejas flebotomizadas, la EPO endógena multiplica por ~5 la producción de hemoglobina (función saturable de tipo Hill o Emax). <Cite id="freise-2007" /></td></tr>
-              <tr><td><Tex>{String.raw`\tau`}</Tex> (retardo de maduración)</td><td>5 días</td><td>El precursor eritroide hace hasta 5 divisiones en ~5 días <Cite id="usask-eritro" />. Los reticulocitos suben a los 2–4 días y llegan al pico a los ~7–10 días <Cite id="usask-anemia" />. En el modelo, la producción nueva llega al pico ~9 días después de la hemorragia (en ovejas, el pico de reticulocitos se observó al día 8 <Cite id="neelakantan-2009" />).</td></tr>
+              <tr><td><Tex>{String.raw`\tau`}</Tex> (retardo de maduración)</td><td>5 días</td><td>El precursor eritroide hace <b>4–5 divisiones</b> en unos 5 días (el texto veterinario de Saskatchewan: «hasta 5» <Cite id="usask-eritro" />). Los reticulocitos suben a los 2–4 días y llegan al pico a los ~7–10 días <Cite id="usask-anemia" />. En el modelo, la producción nueva llega al pico ~9 días después de la hemorragia (en ovejas, el pico de reticulocitos se observó al día 8 <Cite id="neelakantan-2009" />).</td></tr>
               <tr><td><Tex>{'L'}</Tex> (vida del eritrocito)</td><td>humano 120 · perro 115 · gato 70 · caballo 145 · bovino 160 días</td><td>Humano: hasta 120 días <Cite id="openstax-18-3" />. Perro 110–120, gato 65–76, caballo 140–150, bovino ~160 días <Cite id="eclinpath-normal" />.</td></tr>
             </tbody>
           </table>

@@ -7,7 +7,7 @@ import { Tex } from '../../components/ui/Tex'
 import { StageExplorer } from '../../components/diagrams/StageExplorer'
 import { EndomitosisExplorer, MegaAnatomy, MitosisVsEndomitosis, PlateletFormation, ThromboOriginChain, ThromboScale } from '../../components/diagrams/Thrombo'
 import { TpoSink } from '../../components/diagrams/ThromboModern'
-import { PlateletAnatomy, PlateletFunction } from '../../components/diagrams/PlateletStructure'
+import { PlateletAnatomy } from '../../components/diagrams/PlateletStructure'
 import { Link } from 'react-router-dom'
 import { MEGA } from '../../content/stages'
 
@@ -27,11 +27,11 @@ export default function M10() {
       summary={[
         <>Camino: <b>UFC-MegE (bipotente) → UFC-Meg → megacarioblasto → promegacariocito → megacariocito → proplaquetas → preplaquetas → plaquetas</b>. EPO y TPO actúan sobre la UFC-MegE; la TPO, además, sobre la maduración del megacariocito (Fig. 12).</>,
         <><b>Endomitosis</b>: replicación del ADN <b>sin división nuclear ni celular</b>. Cada ronda duplica la ploidía (2n → 4n → 8n …) y el tamaño celular, en lugar de producir más células.</>,
-        <><b>Megacarioblasto</b> 15–25 µm, un núcleo arriñonado no lobulado, citoplasma basófilo → <b>promegacariocito</b> ~45 µm, 2–4 lóbulos unidos por puentes de cromatina, gránulos eosinofílicos → <b>megacariocito</b> 100–200 µm, núcleo multilobulado irregular sin nucléolos, citoplasma eosinofílico granular.</>,
+        <><b>Megacarioblasto</b> 15–25 µm, un núcleo arriñonado no lobulado, citoplasma basófilo → <b>promegacariocito</b> ~45 µm, 2–4 lóbulos unidos por puentes de cromatina, gránulos eosinofílicos → <b>megacariocito</b> 50–100 µm (capítulo: 100–200), núcleo multilobulado irregular sin nucléolos, citoplasma eosinofílico granular.</>,
         <>Tendencia <b>opuesta</b> a la del resto de linajes: aquí la célula <b>crece</b> (de ~20 a ~75 µm en humanos; ~150 µm con las cifras del PDF) y su núcleo se hace más grande y lobulado; sí comparte la pérdida de basofilia (gránulos eosinofílicos).</>,
         <>El megacariocito se ubica <b>junto al endotelio sinusoidal</b>; sus evaginaciones se proyectan entre las células endoteliales, se estrangulan en su base (<b>proplaquetas</b>) y se fragmentan dentro del sinusoide en <b>preplaquetas</b> y luego en <b>plaquetas</b>.</>,
         <>Humano: la endomitosis es un fallo tardío de la citocinesis por una activación insuficiente de <b>RhoA/ROCK</b>; megacariocito de ~50–100 µm (el PDF veterinario da 100–200); cada uno libera ~1000–3000 plaquetas.</>,
-        <>Plaqueta humana: disco de <b>2–3 µm</b>, <b>150–400 × 10⁹/L</b>, vive <b>7–10 días</b>, <b>1/3 en el bazo</b>, se producen <b>~10¹¹ al día</b>; VPM 6–10 fL (curso). Gránulos <b>α</b> (50–80: fibrinógeno, vWF, PF4) y <b>densos</b> (3–8: ADP, serotonina, Ca²⁺); <b>SCA</b> (abierto al exterior) y <b>STD</b> (Ca²⁺, tromboxano); <b>GPIb-IX-V</b> (adhesión vía vWF) y <b>GPIIb/IIIa</b> (agregación vía fibrinógeno).</>,
+        <>Plaqueta humana: disco de <b>2–3 µm</b>, <b>150–400 × 10⁹/L</b>, vive <b>7–10 días</b>, <b>1/3 en el bazo</b>, se producen <b>~10¹¹ al día</b>; VPM 6–10 fL (curso). Gránulos <b>α</b> (40–80 según el curso; 50–80 en las revisiones: fibrinógeno, vWF, PF4) y <b>densos</b> (4–6 según el curso; 3–8 en las revisiones: ADP, serotonina, Ca²⁺); <b>SCA</b> (abierto al exterior) y <b>STD</b> (Ca²⁺, tromboxano); <b>GPIb-IX-V</b> (adhesión vía vWF) y <b>GPIIb/IIIa</b> (agregación vía fibrinógeno).</>,
       ]}
     >
       <p>
@@ -57,7 +57,7 @@ export default function M10() {
       </ul>
       <Callout kind="concept" title="EPO y TPO: dos hermanas que cooperan">
         En la Fig. 12 la <T id="epo" /> y la <T id="tpo" /> actúan juntas sobre la UFC-MegE, y la TPO vuelve a aparecer sobre el paso
-        promegacariocito → megacariocito. Según la tabla de regulación (módulo 5), la TPO es «el regulador principal de la proliferación y
+        promegacariocito → megacariocito. Según la <Link to="/m/regulacion#tabla">tabla de regulación</Link>, la TPO es «el regulador principal de la proliferación y
         diferenciación de los megacariocitos» y además «promueve la eritropoyesis de forma sinérgica con la eritropoyetina». Tiene sentido:
         ambos linajes comparten progenitor.
       </Callout>
@@ -135,11 +135,11 @@ export default function M10() {
       </Diagram>
       <div className="table-wrap">
         <table className="data">
-          <thead><tr><th>Estadio</th><th>Tamaño (PDF · humano)</th><th>Núcleo</th><th>Citoplasma</th><th>Ubicación / proceso</th></tr></thead>
+          <thead><tr><th>Estadio</th><th>Tamaño (humano · capítulo)</th><th>Núcleo</th><th>Citoplasma</th><th>Ubicación / proceso</th></tr></thead>
           <tbody>
-            <tr><td><b>Megacarioblasto</b></td><td className="num">15–25 µm · 15–50</td><td>Único, arriñonado, no lobulado (al final empieza a lobularse)</td><td>Basófilo</td><td>Crece y realiza endomitosis</td></tr>
-            <tr><td><b>Promegacariocito</b></td><td className="num">≈ 45 µm · 20–80</td><td>2–4 lóbulos unidos por <T id="puentes-cromatina">puentes de cromatina</T></td><td>Pierde basofilia; gránulos eosinofílicos</td><td>Mayor ploidía; se acerca a los sinusoides</td></tr>
-            <tr><td><b>Megacariocito</b></td><td className="num">100–200 µm · 50–100</td><td>Multilobulado irregular, <b>sin nucléolos</b></td><td>Eosinofílico, abundantes gránulos</td><td>Adyacente al endotelio sinusoidal</td></tr>
+            <tr><td><b>Megacarioblasto</b></td><td className="num">15–50 µm · 15–25</td><td>Único, arriñonado, no lobulado (al final empieza a lobularse)</td><td>Basófilo</td><td>Crece y realiza endomitosis</td></tr>
+            <tr><td><b>Promegacariocito</b></td><td className="num">20–80 µm · ≈ 45</td><td>2–4 lóbulos unidos por <T id="puentes-cromatina">puentes de cromatina</T></td><td>Pierde basofilia; gránulos eosinofílicos</td><td>Mayor ploidía; se acerca a los sinusoides</td></tr>
+            <tr><td><b>Megacariocito</b></td><td className="num">50–100 µm · 100–200</td><td>Multilobulado irregular, <b>sin nucléolos</b></td><td>Eosinofílico, abundantes gránulos</td><td>Adyacente al endotelio sinusoidal</td></tr>
           </tbody>
         </table>
       </div>
@@ -237,8 +237,8 @@ export default function M10() {
         <table className="data">
           <thead><tr><th>Estructura</th><th>Cuántos / cómo</th><th>Contenido o función</th></tr></thead>
           <tbody>
-            <tr><td><T id="granulos-alfa"><b>Gránulos α</b></T></td><td>50–80 por plaqueta, 200–500 nm (curso: 40–80); ~10 % del volumen</td><td>Fibrinógeno, factor de von Willebrand, fibronectina, PF4, factores de coagulación y de crecimiento; P-selectina en la membrana <Cite id="blair-2009" /></td></tr>
-            <tr><td><T id="granulos-densos"><b>Gránulos densos (δ)</b></T></td><td>3–8 por plaqueta (curso: 4–6, 200–300 nm)</td><td>ADP, ATP, serotonina, Ca²⁺, polifosfato <Cite id="sharda-2018" /></td></tr>
+            <tr><td><T id="granulos-alfa"><b>Gránulos α</b></T></td><td>40–80 por plaqueta (curso; 50–80 en las revisiones), 200–500 nm; ~10 % del volumen</td><td>Fibrinógeno, factor de von Willebrand, fibronectina, PF4, factores de coagulación y de crecimiento; P-selectina en la membrana <Cite id="blair-2009" /></td></tr>
+            <tr><td><T id="granulos-densos"><b>Gránulos densos (δ)</b></T></td><td>4–6 por plaqueta (curso; 3–8 en las revisiones), 200–300 nm</td><td>ADP, ATP, serotonina, Ca²⁺, polifosfato <Cite id="sharda-2018" /></td></tr>
             <tr><td><b>Lisosomas</b></td><td>1–3 por plaqueta</td><td>Hidrolasas ácidas <Cite id="sharda-2018" /></td></tr>
             <tr><td><T id="sistema-canalicular-abierto"><b>Sistema canalicular abierto</b></T></td><td>Invaginaciones de la membrana, abiertas al exterior</td><td>Reserva de membrana (×2–3 de superficie) y vía de salida de los gránulos <Cite id="sharda-2018" also={['patel-2005']} /></td></tr>
             <tr><td><T id="sistema-tubular-denso"><b>Sistema tubular denso</b></T></td><td>Retículo endoplasmático liso, cerrado</td><td>Depósito de Ca²⁺ y síntesis de prostaglandinas y tromboxano A2 <Cite id="gerrard-1978" also={['millington-2021']} /></td></tr>
@@ -255,17 +255,12 @@ export default function M10() {
       </Callout>
       <h3 id="funcion-basica">Función básica: adhesión, activación y agregación</h3>
       <p>
-        La función de la plaqueta es formar el <b>tapón plaquetario</b> (hemostasia primaria) y ofrecer la superficie sobre la que trabaja la coagulación.
-        Se entiende bien como una máquina de estados en la que cada paso usa una de las estructuras de arriba <Cite id="yun-2016" also={['millington-2021', 'bennett-2005']} />:
+        Cada estructura de la tabla tiene su papel en el <b>tapón plaquetario</b> (hemostasia primaria): la plaqueta se <b>adhiere</b> al
+        subendotelio con la GPIb-IX-V (vía vWF), se <b>activa</b> (cambia de forma, vacía sus gránulos por el SCA y libera ADP y el TXA2
+        fabricado en el STD) y se <b>agrega</b> a sus vecinas por puentes de fibrinógeno entre GPIIb/IIIa activadas{' '}
+        <Cite id="yun-2016" also={['millington-2021', 'bennett-2005']} />. El mecanismo completo, con su simulador paso a paso, está en{' '}
+        <Link to="/m/hemostasia#primaria">Hemostasia: el tapón plaquetario</Link>.
       </p>
-      <Diagram title="La plaqueta en acción" sub="Esquema propio. Avanza paso a paso: reposo → adhesión → activación → agregación → superficie procoagulante." tag="Esquema">
-        <PlateletFunction />
-      </Diagram>
-      <Callout kind="analogy" title="Analogía: realimentación positiva con freno externo">
-        La activación es un bucle de realimentación <b>positiva</b>: cada plaqueta activada libera ADP y TXA2, que activan a sus vecinas. Un bucle así
-        «explota» si nada lo limita; el freno lo ponen el endotelio sano (prostaciclina, óxido nítrico) y el hecho de que el colágeno solo está expuesto
-        donde hay lesión. La coagulación, la fibrinólisis y los fármacos antiplaquetarios están en el módulo de <Link to="/m/hemostasia">hemostasia</Link>.
-      </Callout>
 
       <Sec id="regulacion-moderna" />
       <p>
@@ -322,7 +317,7 @@ export default function M10() {
 
       <Sec id="clinica" />
       <p className="small muted">
-        La función humana de la plaqueta se explicó en la sección anterior y la hemostasia completa está en el <Link to="/m/hemostasia">módulo de hemostasia</Link>.
+        La función humana de la plaqueta se resumió en la sección anterior y la hemostasia completa está en el <Link to="/m/hemostasia">módulo de hemostasia</Link>.
         Esta sección conserva el contenido veterinario de la versión original de la guía.
       </p>
       <h3 id="funcion">Para qué sirve una plaqueta</h3>

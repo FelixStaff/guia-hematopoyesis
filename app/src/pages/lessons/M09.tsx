@@ -30,7 +30,7 @@ export default function M09() {
         <><b>Linfopoyesis T</b>: las CML-pre T entran en el timo durante el desarrollo embrionario. La <b>selección positiva</b> conserva a las que reconocen el MHC con afinidad débil o moderada; la <b>negativa</b> elimina a las que reconocen con fuerza péptidos propios. Se elimina <b>más del 95 %</b>.</>,
         <><b>NK</b>: derivan de la CMLT, se diferencian en la MO, no tienen los receptores ni los marcadores del linaje T y se parecen a linfocitos grandes con gránulos. La formación de linfocitos continúa en los <b>órganos linfoides secundarios</b> (linfonodos, bazo).</>,
         <><b>B humana</b>: CLP → <b>pro-B</b> (CD34⁺ CD10⁺ CD19⁺ TdT⁺; reordena la cadena pesada D-J y luego V-DJ) → <b>pre-B</b> (pre-BCR = μ + VpreB/λ5 → expansión y exclusión alélica; luego cadena ligera) → <b>B inmadura</b> (IgM; tolerancia central: edición, deleción, anergia) → <b>B transicional</b> (bazo) → <b>B madura naive</b> (IgM + IgD).</>,
-        <><b>Timo humano</b>: colonizado desde la semana 7 posfecundación; involuciona desde antes de la pubertad (≈ 3 %/año hasta la mediana edad y ≈ 1 %/año después) pero sigue produciendo en el adulto; los <b>TREC</b> miden su producción; allí se forman los <b>Treg FOXP3⁺</b>. <b>NK</b> humanas ≈ 15 % de los linfocitos: CD56dim CD16⁺ (citotóxicas, mayoría en sangre) y CD56bright (citocinas, ganglios).</>,
+        <><b>Timo humano</b>: colonizado desde la semana 7 posfecundación; involuciona desde antes de la pubertad (≈ 3 %/año hasta la mediana edad y ≈ 1 %/año después) pero sigue produciendo en el adulto; los <b>TREC</b> miden su producción; allí se forman los <b>Treg FOXP3⁺</b>. <b>NK</b> humanas ≈ 15 % de los linfocitos (los apuntes del curso: ~5 %; para el examen, T 80 / B 15 / NK 5): CD56dim CD16⁺ (citotóxicas, mayoría en sangre) y CD56bright (citocinas, ganglios).</>,
       ]}
     >
       <p>
@@ -108,7 +108,7 @@ export default function M09() {
         diferenciarse a células plasmáticas. Estas tienen capacidad de sintetizar y secretar anticuerpos.
       </PdfQuote>
       <div className="grid-3">
-        <div className="card"><h4>1 · Dónde empieza</h4><p><b>Hígado fetal</b> (fase hepática, módulo 3), luego <b>MO</b>, en la mayoría de las especies, antes del nacimiento. En el <b>humano</b> la MO sigue fabricando linfocitos B durante toda la vida, y la maduración final ocurre en el <b>bazo</b>.</p></div>
+        <div className="card"><h4>1 · Dónde empieza</h4><p><b>Hígado fetal</b> (fase hepática; ver <Link to="/m/hematopoyesis-prenatal#hepatica">hematopoyesis prenatal</Link>), luego <b>MO</b>, en la mayoría de las especies, antes del nacimiento. En el <b>humano</b> la MO sigue fabricando linfocitos B durante toda la vida, y la maduración final ocurre en el <b>bazo</b>.</p></div>
         <div className="card"><h4>2 · Excepción</h4><p>En <b>rumiantes y cerdos</b> continúa en las <b>placas de Peyer</b> del intestino. En <b>aves</b>, en la <b>bolsa de Fabricio</b>.</p></div>
         <div className="card"><h4>3 · Destino</h4><p>Los B circulan desde la MO o las placas de Peyer a los <b>tejidos</b> y <b>órganos linfoides secundarios</b>. Ante una <b>inflamación</b> → <b>célula plasmática</b>.</p></div>
       </div>
@@ -428,7 +428,7 @@ export default function M09() {
       </Callout>
       <h3 id="nk-humanas">Las NK humanas: CD56bright y CD56dim</h3>
       <p>
-        En el humano, las NK son ≈ <b>15 % de los linfocitos circulantes</b> <Cite id="cooper2001" />. No tienen TCR ni CD3 (de ahí «sin los
+        En el humano, las NK son ≈ <b>15 % de los linfocitos circulantes</b> <Cite id="cooper2001" /> (los apuntes del curso: ~5 %; para el examen, T 80 / B 15 / NK 5). No tienen TCR ni CD3 (de ahí «sin los
         marcadores del linaje T» del capítulo) y se reconocen por la molécula de adhesión <b>CD56</b>; la cantidad de CD56 y la presencia de
         <b> CD16</b> (FcγRIII, el receptor que les permite matar células cubiertas de IgG: citotoxicidad dependiente de anticuerpos) separan dos
         subpoblaciones <Cite id="cooper2001" also={['melsen2016']} />:
@@ -455,10 +455,11 @@ export default function M09() {
 
       <Sec id="organos" />
       <p>
-        Juntando todo: en el humano, la <b>MO</b> es el órgano linfoide primario de los B (y el sitio de origen de todos los linfocitos) y el
-        <b> timo</b>, el de los T. En otros grupos animales el lugar donde maduran los B cambia, mientras que el timo es el órgano de los T en
-        todos. Los <T id="organo-linfoide-primario">órganos linfoides primarios</T> son los lugares de producción y selección; los secundarios,
-        donde los linfocitos maduros se encuentran con los antígenos y siguen proliferando.
+        Juntando todo: en el humano, la <b>MO</b> es el <T id="organo-linfoide-primario">órgano linfoide primario</T> de los B (y el sitio de
+        origen de todos los linfocitos) y el <b>timo</b>, el de los T. La clasificación completa (primarios y secundarios, ganglio, bazo y
+        MALT) se estudia en el módulo siguiente, <Link to="/m/sistema-inmunitario#organos">Sistema inmunitario: órganos linfoides</Link>.
+        Aquí queda lo propio de la linfopoyesis: en otros grupos animales cambia el lugar donde maduran los B, mientras que el timo es el
+        órgano de los T en todos.
       </p>
       <Diagram title="Órganos linfoides: humano y otras especies" sub="Elige el grupo: cambia el sitio de maduración de los linfocitos B. Empieza por el humano." tag="Esquema">
         <LymphoidOrgansMap />

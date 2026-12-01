@@ -251,10 +251,11 @@ export default function M12() {
       <Sec id="hsc-humana" />
       <p>
         La célula troncal no se reconoce al microscopio: se define por su función (repoblar a largo plazo) y se aísla por su
-        <b> <T id="inmunofenotipo" /></b>, la combinación de proteínas de superficie (antígenos CD) que lleva. En humanos, el punto de partida es
-        el <b><T id="cd34">CD34</T></b>: se expresa en el <b>1–3 %</b> de las células de la médula ósea, el 0,1–0,4 % de las del cordón umbilical y
-        solo el 0,01–0,1 % de las de sangre periférica. <Cite id="darena-1996" /> Dentro de las CD34⁺, apenas el <b>1–10 %</b> no expresa CD38,
-        y esa fracción CD34⁺ CD38⁻ concentra la actividad troncal. <Cite id="bhatia-1997" /> Después se afina con CD90, CD45RA y CD49f:
+        <b> <T id="inmunofenotipo" /></b>, la combinación de proteínas de superficie (antígenos CD) que lleva. Lo básico ya lo viste en{' '}
+        <Link to="/m/celulas-madre#poblaciones">Células madre: poblaciones</Link>: el punto de partida es el <b><T id="cd34">CD34</T></b> (1–3 % de
+        las células de la MO) y la fracción CD34⁺ CD38⁻ concentra la actividad troncal. <Cite id="darena-1996" also={['bhatia-1997']} /> Lo
+        nuevo aquí: el CD34 baja al 0,1–0,4 % en el cordón umbilical y al 0,01–0,1 % en la sangre periférica <Cite id="darena-1996" />, y la
+        población troncal se afina con CD90, CD45RA y CD49f:
         <Cite id="majeti-2007" also={['notta-2011']} />
       </p>
       <div className="table-wrap">

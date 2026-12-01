@@ -43,17 +43,19 @@ export default function Home() {
       <HeroStrip />
       <div className="btn-row" style={{ margin: '8px 0 28px' }}>
         <Link className="btn primary" to={`/m/${next.slug}`}>
-          {done.length === 0 ? 'Empezar por el módulo 0' : `Continuar: módulo ${displayNum(next)}`} <ArrowRight size={16} />
+          {done.length === 0 ? 'Empezar por el kit de supervivencia' : `Continuar: módulo ${displayNum(next)}`} <ArrowRight size={16} />
         </Link>
         <Link className="btn" to="/mapa"><Layers size={16} /> Ver el mapa general</Link>
         <span className="muted small">{MODULES.length} módulos · ~{Math.round(totalMin / 60 * 10) / 10} h · {done.length} completados · {quizDone} cuestionarios hechos</span>
       </div>
 
       <div className="grid-2" style={{ marginBottom: 10 }}>
-        <Callout kind="key" title="La idea del capítulo en una frase">
+        <Callout kind="key" title="La idea de la guía en una frase">
           La <b>hematopoyesis</b> es un árbol de decisiones celular: una <b>célula madre pluripotente</b> que se autorrenueva genera
           progenitores cada vez más comprometidos (<b>UFC</b>), que proliferan y maduran en la <b>médula ósea</b>, controlados por
-          <b> citocinas</b>, hasta convertirse en células especializadas que salen a la sangre a través de los <b>sinusoides</b>.
+          <b> citocinas</b> y <b>factores de transcripción</b>, hasta convertirse en células especializadas que salen a la sangre a través de
+          los <b>sinusoides</b> y allí cumplen su función: los eritrocitos <b>transportan O₂</b>, los leucocitos <b>defienden</b> y las plaquetas,
+          con la coagulación, hacen la <b>hemostasia</b>.
         </Callout>
         <Callout kind="analogy" title="El modelo mental para ti">
           Piensa en un <b>sistema distribuido de producción</b>: un <i>pool</i> pequeño de procesos raíz que casi siempre duermen (CMHem en G0), un árbol
@@ -63,7 +65,7 @@ export default function Home() {
       </div>
 
       <h2 style={{ fontFamily: 'var(--font-display)', marginTop: 34 }}>Ruta de aprendizaje</h2>
-      <p className="muted" style={{ marginTop: -6 }}>Está pensada para seguirse en orden: cada módulo usa lo anterior. El módulo 0 cubre lo que el capítulo da por sabido.</p>
+      <p className="muted" style={{ marginTop: -6 }}>Está pensada para seguirse en orden: cada módulo usa lo anterior. El kit de supervivencia (módulo {displayNum(MODULES[0])}) cubre lo que el resto de la guía da por sabido.</p>
       <div className="path-grid">
         {MODULES.map((m) => (
           <Link key={m.slug} to={`/m/${m.slug}`} className={`path-card ${done.includes(m.num) ? 'done' : ''}`}>
@@ -71,7 +73,7 @@ export default function Home() {
               <div className="pc-num">{String(displayNum(m)).padStart(2, '0')} · {m.group}</div>
               <h3>{m.title}</h3>
               <p>{m.subtitle}</p>
-              <p style={{ marginTop: 6 }}><span className="chip">{m.minutes} min</span> <span className="chip">{m.pdfPages.includes('Medicina') ? 'Medicina humana' : m.pdfPages.startsWith('—') ? 'material extra' : `PDF pág. ${m.pdfPages}`}</span></p>
+              <p style={{ marginTop: 6 }}>{m.week && <span className="chip" style={{ color: 'var(--accent)' }}>Semana {m.week}</span>} <span className="chip">{m.minutes} min</span> <span className="chip">{m.pdfPages.includes('Medicina') ? 'Medicina humana' : m.pdfPages.startsWith('—') ? 'material extra' : `PDF pág. ${m.pdfPages}`}</span></p>
             </div>
           </Link>
         ))}
@@ -81,8 +83,8 @@ export default function Home() {
       <div className="grid-3">
         <div className="card"><h4>📖 Texto completo, reescrito</h4><p>Todo el contenido del PDF está incluido, ordenado y explicado. Las citas en cursiva con borde gris son el texto original, con su página.</p></div>
         <div className="card"><h4>🔍 Siglas con definición emergente</h4><p>Los términos <span className="term" style={{ cursor: 'default' }}>subrayados con puntos</span> muestran su definición al pasar el cursor. Haz clic para ir al glosario.</p></div>
-        <div className="card"><h4>🧪 Diagramas interactivos</h4><p>Exploradores de estadios a escala, árbol de linajes, simuladores (EPO, reservas de granulocitos, selección tímica) y figuras originales anotadas.</p></div>
-        <div className="card"><h4>💡 Recuadros por color</h4><p><b style={{ color: 'var(--info)' }}>Concepto</b> · <b style={{ color: 'var(--analogy)' }}>Analogía</b> · <b style={{ color: 'var(--ok)' }}>Dato extra</b> (no está en el PDF) · <b style={{ color: 'var(--warn)' }}>Ojo</b> (errores o ambigüedades del texto) · <b style={{ color: 'var(--accent)' }}>Idea clave</b>.</p></div>
+        <div className="card"><h4>🧪 Diagramas interactivos</h4><p>Exploradores de estadios a escala, árbol de linajes, figuras originales anotadas y simuladores: EPO, reservas de granulocitos, selección tímica, interruptor PU.1–GATA1, curva de disociación del O₂, metabolismo del hierro (hepcidina), cascada de coagulación, tipificación ABO/Rh, selección clonal y calculadoras de la biometría hemática (índices y reticulocitos).</p></div>
+        <div className="card"><h4>💡 Recuadros por color</h4><p><b style={{ color: 'var(--info)' }}>Concepto</b> · <b style={{ color: 'var(--analogy)' }}>Analogía</b> · <b style={{ color: 'var(--ok)' }}>Dato extra</b> · <b style={{ color: '#0e8f8f' }}>Ampliación</b> (fuentes externas) · <b style={{ color: 'var(--text-2)' }}>En veterinaria</b> (el capítulo original u otras especies) · <b style={{ color: 'var(--warn)' }}>Ojo</b> (errores o ambigüedades) · <b style={{ color: 'var(--accent)' }}>Idea clave</b> · <b style={{ color: 'var(--text-2)' }}>Para el examen</b>. En los módulos del capítulo, «Dato extra» y «Ampliación» marcan lo que no está en el PDF; en los módulos de Medicina humana, que salen enteros de fuentes externas citadas, «Dato extra» marca un complemento que va más allá del temario del curso.</p></div>
         <div className="card"><h4>✅ Autoevaluación</h4><p>Cada módulo termina con un resumen y un cuestionario con explicaciones. Las puntuaciones y el progreso se guardan en este navegador.</p></div>
         <div className="card"><h4>🎨 Paleta de tinción</h4><p>En toda la app, <b style={{ color: 'var(--baso)' }}>azul-violeta = basófilo</b> (ARN, ADN) y <b style={{ color: 'var(--acido)' }}>rosa-rojo = acidófilo</b> (hemoglobina, gránulos eosinófilos), igual que en el microscopio.</p></div>
       </div>

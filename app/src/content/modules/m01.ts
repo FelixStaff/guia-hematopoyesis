@@ -136,6 +136,6 @@ export const review: ModuleReview = {
     { id: 'm1-15', module: 1, front: '(Ampliación) Equivalencias: UFC-MegE, UFC-GM, CML', back: 'UFC-MegE ≈ MEP; UFC-GM ≈ GMP; CML ≈ CLP. Las siglas inglesas definen poblaciones por marcadores; las UFC, por el tipo de colonia.' },
     { id: 'm1-16', module: 1, front: '(Curso) Las tres poblaciones de la médula ósea', back: 'Troncales 0,01–0,1 % (CD34⁺ CD90⁺ CD117⁺ CD133⁺, CD38⁻; quiescentes, autorrenovables). Progenitoras ≈ 0,5 % (CD34⁺ CD38⁺; ya comprometidas). Precursoras ≈ 90 % (morfología reconocible; mieloides CD33⁺ ≈ 60 %, eritroides CD71⁺ ≈ 25 %, linfoides ≈ 15 %; CD45⁺ salvo eritroides maduros).' },
     { id: 'm1-17', module: 1, front: '¿Cuántas células troncales hay en el ser humano?', back: 'CD34⁺ = 1–3 % de las células de la MO; de ellas, 1–10 % son CD34⁺ CD38⁻ (≈ 0,01–0,3 % de la MO). Células troncales funcionales: ≈ 11 000–22 000 por individuo (modelos).' },
-    { id: 'm1-18', module: 1, front: '¿Desde cuándo es hematopoyética la médula ósea humana?', back: 'Toma el relevo del hígado fetal hacia la semana 16 (los apuntes: a partir del 5.º mes) y sigue toda la vida.' },
+    { id: 'm1-18', module: 1, front: '¿Desde cuándo es hematopoyética la médula ósea humana?', back: 'Se coloniza hacia la semana 11–12 posconcepción y es dominante después de la semana 20, cuando toma el relevo del hígado fetal (apuntes del curso: desde el 5.º mes). Sigue siéndolo toda la vida.' },
   ],
 }

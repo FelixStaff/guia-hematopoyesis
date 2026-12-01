@@ -95,7 +95,7 @@ export default function M17() {
         La plaqueta llega a la escena como un disco liso de 2–3 µm que lleva días circulando sin pegarse a nada. En milisegundos tiene que
         reconocer que hay una brecha, frenar en medio del flujo, pegarse, avisar a las demás y unirse a ellas. Cada uno de esos verbos es
         un receptor concreto. Si quieres repasar de dónde sale la plaqueta y qué lleva dentro, está en el{' '}
-        <Link to="/m/trombopoyesis">módulo de trombopoyesis</Link>.
+        <Link to="/m/trombopoyesis#plaqueta-humana">módulo de trombopoyesis</Link>.
       </p>
 
       <Diagram title="Hemostasia primaria paso a paso" sub="Avanza por los cuatro pasos: fíjate en qué receptor se ilumina abajo en cada uno." tag="Interactivo">
@@ -335,7 +335,7 @@ export default function M17() {
               <td>Activador de contacto (caolín, sílice, ácido elágico), fosfolípidos sin FT («tromboplastina parcial») y Ca²⁺</td>
               <td>Intrínseca + común</td>
               <td>XII · XI · IX · VIII · X · V · II · I</td>
-              <td className="num">25–35 s</td>
+              <td className="num">25–30 s (curso; 25–35 s según el laboratorio)</td>
             </tr>
           </tbody>
         </table>

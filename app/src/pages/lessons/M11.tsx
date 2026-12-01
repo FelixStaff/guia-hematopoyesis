@@ -6,41 +6,51 @@ import { Callout } from '../../components/ui/Callout'
 import { AllCellsToScale } from '../../components/diagrams/Scale'
 import { LifeLanes, TrendsDiagram } from '../../components/diagrams/Synthesis'
 
-const NUMBERS: { v: string; what: string; page: number; mod: number }[] = [
+// Cifras del capítulo veterinario original; `hum` = cifra humana o de los apuntes del curso cuando difiere.
+const NUMBERS: { v: string; what: string; page: number; mod: number; hum?: string }[] = [
   { v: '> 70 %', what: 'del volumen del hígado fetal formado por tejido hematopoyético en el pico de actividad', page: 192, mod: 3 },
   { v: '2/3', what: 'de la longitud de los sinusoides cubierta por células reticulares adventicias en el ratón', page: 190, mod: 2 },
   { v: '1/4', what: 'de la superficie sinusoidal cubierta por células adventicias en el perro (más superficie de liberación)', page: 190, mod: 2 },
-  { v: '20–25 µm', what: 'proeritroblasto', page: 196, mod: 6 },
-  { v: '16–18 µm', what: 'eritroblasto basófilo', page: 196, mod: 6 },
-  { v: '12–15 µm', what: 'eritroblasto policromatófilo', page: 196, mod: 6 },
+  { v: '20–25 µm', what: 'proeritroblasto', page: 196, mod: 6, hum: '14–19 µm' },
+  { v: '16–18 µm', what: 'eritroblasto basófilo', page: 196, mod: 6, hum: '12–15 µm' },
+  { v: '12–15 µm', what: 'eritroblasto policromatófilo', page: 196, mod: 6, hum: '10–15 µm' },
   { v: '≈ ½', what: 'del volumen celular ocupado por el núcleo en el eritroblasto policromatófilo', page: 196, mod: 6 },
-  { v: '10–15 µm', what: 'eritroblasto ortocromático (normoblasto)', page: 196, mod: 6 },
+  { v: '10–15 µm', what: 'eritroblasto ortocromático (normoblasto)', page: 196, mod: 6, hum: '8–12 µm' },
   { v: '1–2', what: 'nucléolos del proeritroblasto', page: 196, mod: 6 },
   { v: '24–48 h', what: 'maduración del reticulocito en la circulación', page: 197, mod: 6 },
   { v: '3–5', what: 'nucléolos del mieloblasto', page: 199, mod: 7 },
   { v: '3–5', what: 'lóbulos del neutrófilo maduro (segmentado)', page: 199, mod: 7 },
   { v: '2', what: 'lóbulos del eosinófilo maduro (bilobulado); el basófilo puede serlo', page: 199, mod: 7 },
-  { v: '12–24 h', what: 'permanencia de los granulocitos en el torrente sanguíneo', page: 199, mod: 7 },
-  { v: 'horas – 2 semanas', what: 'funciones de los granulocitos en el tejido conectivo', page: 199, mod: 7 },
+  { v: '12–24 h', what: 'permanencia de los granulocitos en el torrente sanguíneo', page: 199, mod: 7, hum: 'curso: < 12 h' },
+  { v: 'horas – 2 semanas', what: 'funciones de los granulocitos en el tejido conectivo', page: 199, mod: 7, hum: 'curso: 1–2 días' },
   { v: '1–2', what: 'nucléolos del monoblasto', page: 200, mod: 8 },
   { v: '> 95 %', what: 'de los timocitos eliminados por la selección positiva y la negativa', page: 201, mod: 9 },
-  { v: '15–25 µm', what: 'megacarioblasto', page: 203, mod: 10 },
-  { v: '45 µm', what: 'promegacariocito', page: 203, mod: 10 },
+  { v: '15–25 µm', what: 'megacarioblasto', page: 203, mod: 10, hum: 'atlas: 15–50 µm' },
+  { v: '45 µm', what: 'promegacariocito', page: 203, mod: 10, hum: 'atlas: 20–80 µm' },
   { v: '2–4', what: 'lóbulos del núcleo del promegacariocito', page: 203, mod: 10 },
-  { v: '100–200 µm', what: 'megacariocito', page: 203, mod: 10 },
+  { v: '100–200 µm', what: 'megacariocito', page: 203, mod: 10, hum: '50–100 µm' },
   { v: '8', what: 'citocinas/factores en la tabla de regulación (6 estimulantes, 2 inhibidores)', page: 195, mod: 5 },
   { v: '3', what: 'fases de la hematopoyesis prenatal (vitelina, hepática, medular)', page: 191, mod: 3 },
 ]
 
-const MEDICINA: { num: number; q: string; base: number[] }[] = [
-  { num: 12, q: '¿Qué genes y señales deciden el linaje de cada célula?', base: [1, 4, 5] },
-  { num: 13, q: '¿Cómo es, cómo se fabrica y cómo une el O₂ la hemoglobina?', base: [3, 6] },
-  { num: 14, q: '¿De dónde salen el hierro, la B12 y el folato, y por qué los necesita la médula?', base: [6, 13] },
-  { num: 15, q: '¿Cómo sobrevive el eritrocito 120 días y qué pasa al final?', base: [6, 13] },
-  { num: 16, q: '¿Qué valores normales tiene la sangre humana y cómo se miden?', base: [6, 7, 10] },
-  { num: 17, q: '¿Cómo detienen el sangrado las plaquetas y la coagulación?', base: [10] },
-  { num: 18, q: '¿Qué antígenos llevan los eritrocitos y cómo se hace una transfusión segura?', base: [15, 9] },
-  { num: 19, q: '¿Qué hacen los leucocitos en la defensa del organismo?', base: [7, 8, 9] },
+// En el orden de lectura (content/modules.ts).
+const MEDICINA: { num: number; q: string; idea: string; base: number[] }[] = [
+  { num: 12, q: '¿Qué genes y señales deciden el linaje de cada célula?', base: [1, 4, 5],
+    idea: 'El linaje lo deciden redes de factores de transcripción; las citocinas permiten sobrevivir (permisivas) o inclinan la decisión (instructivas). PU.1 y GATA1 se inhiben entre sí (interruptor biestable: mieloide frente a eritro-megacariocítico); los receptores de tipo I señalizan por JAK → STAT.' },
+  { num: 13, q: '¿Cómo es, cómo se fabrica y cómo une el O₂ la hemoglobina?', base: [3, 6],
+    idea: 'Tetrámero α₂β₂ con cuatro hemos; el hemo se sintetiza entre la mitocondria y el citosol (la ALA sintasa es el paso limitante). La unión cooperativa da la curva sigmoidea; el efecto Bohr y el 2,3-BPG la desplazan a la derecha. Globinas ε/ζ → γ (HbF) → β (HbA).' },
+  { num: 14, q: '¿De dónde salen el hierro, la B12 y el folato, y por qué los necesita la médula?', base: [6, 13],
+    idea: 'El hierro se absorbe como Fe²⁺ (DMT1), sale por la ferroportina y viaja en la transferrina; la hepcidina degrada la ferroportina. La B12 y el folato hacen falta para sintetizar timidina: sin ellos, el ADN se retrasa y aparecen megaloblastos.' },
+  { num: 15, q: '¿Cómo sobrevive el eritrocito 120 días y qué pasa al final?', base: [6, 13],
+    idea: 'Sin mitocondrias: ATP por glucólisis y NADPH por la vía de las pentosas (glutatión). El citoesqueleto de espectrina le da deformabilidad; envejecido, lo retiran los macrófagos del bazo y el hemo acaba como bilirrubina.' },
+  { num: 16, q: '¿Qué valores normales tiene la sangre humana y cómo se miden?', base: [6, 13, 14, 15],
+    idea: 'La biometría hemática mide el producto: Hb, Hto y recuento → índices (VCM, HCM, CMHC), RDW, reticulocitos (producción medular), fórmula leucocitaria y plaquetas.' },
+  { num: 19, q: '¿Qué hacen los leucocitos en la defensa del organismo?', base: [7, 8, 9],
+    idea: 'Innata (barreras, fagocitos, complemento, receptores de patrones) y adaptativa (linfocitos con receptores únicos, selección clonal y memoria). Los anticuerpos (B) y la presentación por MHC I y II (T) son sus dos brazos.' },
+  { num: 17, q: '¿Cómo detienen el sangrado las plaquetas y la coagulación?', base: [10],
+    idea: 'Tres fases: tapón plaquetario (adhesión por el vWF, activación y agregación por el fibrinógeno), coagulación (factor tisular → trombina → fibrina) y fibrinólisis (plasmina). El TP y el TTPa miden la cascada.' },
+  { num: 18, q: '¿Qué antígenos llevan los eritrocitos y cómo se hace una transfusión segura?', base: [15, 19],
+    idea: 'Los antígenos A y B son azúcares que añaden glucosiltransferasas; los anticuerpos anti-A y anti-B son naturales (IgM). El Rh (D) es una proteína y sus anticuerpos aparecen solo tras sensibilizarse (IgG).' },
 ]
 
 export default function M11() {
@@ -50,24 +60,26 @@ export default function M11() {
       objectives={[
         'Reconocer los patrones comunes de maduración y sus excepciones.',
         'Comparar los cinco linajes en una sola tabla: origen, estadios, último estadio que se divide, factor regulador y destino.',
-        'Recordar todas las cifras del capítulo, los valores de referencia y tiempos de vida humanos y las diferencias entre especies.',
+        'Recordar las cifras clave humanas (apuntes del curso), los valores de referencia y tiempos de vida humanos, las cifras del capítulo original con su equivalente humano y las diferencias entre especies.',
         'Ubicar los módulos de Medicina humana (regulación genética, hemoglobina, hierro, fisiología del eritrocito, hemograma, hemostasia, grupos sanguíneos e inmunidad) dentro del mapa general.',
         'Evitar las confusiones que provocan las inconsistencias del texto original.',
       ]}
       summary={[
         <>Todos los linajes siguen un mismo «programa»: <b>tamaño ↓, cromatina más densa, pérdida de nucléolos, pérdida de basofilia y de la capacidad de dividirse</b>, con dos grandes excepciones: el megacariocito (crece por endomitosis) y el macrófago (crece y vuelve a proliferar).</>,
         <>Cada linaje pierde la capacidad mitótica en un punto concreto: <b>ortocromático</b> (eritroide), <b>metamielocito</b> (granulocítico) y <b>monocito</b> (monocítico, aunque el macrófago prolifera).</>,
-        <>Los linfocitos salen a madurar fuera de la MO (los T al timo; los B a las placas de Peyer en rumiantes y cerdos o a la bolsa de Fabricio en las aves); el resto madura en la MO y sale por los sinusoides.</>,
-        <>Cifras clave: 20–25 / 16–18 / 12–15 / 10–15 µm (eritroide); 24–48 h (reticulocito); 12–24 h en sangre (granulocitos); &gt;95 % (timo); 15–25 / 45 / 100–200 µm (megacariocítico).</>,
+        <>Los linfocitos T salen a madurar al timo; en el humano, los B maduran en la propia MO (en rumiantes y cerdos, en las placas de Peyer; en las aves, en la bolsa de Fabricio). El resto de los linajes madura en la MO y sale por los sinusoides.</>,
+        <>Cifras clave (humano o curso primero; capítulo veterinario entre paréntesis): del proeritroblasto al ortocromático, 14–19 / 12–15 / 10–15 / 8–12 µm (capítulo: 20–25 / 16–18 / 12–15 / 10–15); 24–48 h (reticulocito); granulocitos: curso &lt; 12 h en sangre y 1–2 d en tejido (capítulo: 12–24 h y de horas a 2 semanas); &gt; 95 % (timo); megacariocito 50–100 µm (capítulo: 100–200; el capítulo da además 15–25 µm para el megacarioblasto y 45 µm para el promegacariocito).</>,
         <>Humano: eritrocito ~120 días, plaqueta 7–10 días (1/3 en el bazo), monocito ~1 día, neutrófilo horas en sangre. Adulto: Hb H 13–18 / M 12–15 g/dL, leucocitos 4,5–11,0 × 10³/µL, plaquetas ~150–400 × 10⁹/L.</>,
         <>Los módulos de Medicina profundizan cada nivel: genes y señales (regulación genética), producto (hemoglobina), insumos (hierro, B12, folato), célula madura (fisiología del eritrocito), medida (hemograma), función (hemostasia, grupos sanguíneos, inmunidad).</>,
         <>Cuidado con la nomenclatura: «CMP» y «pluripotente» se usan de forma laxa en el texto.</>,
       ]}
     >
       <p>
-        Este módulo no añade temas nuevos: <b>comprime</b> todo lo anterior en patrones, tablas y cifras para repasar antes de un examen. Si algo
-        no te suena, cada fila enlaza al módulo donde se explica. Como la guía se adaptó a un curso de Medicina, los datos <b>humanos</b> van primero
-        y los veterinarios del capítulo original quedan como comparación.
+        Este módulo no añade temas nuevos: reúne en patrones, tablas y cifras la <b>morfología de los cinco linajes</b> y, en la sección{' '}
+        <Link to="/m/sintesis#medicina">«Los módulos de Medicina humana»</Link>, resume en una tabla la <b>idea clave de cada módulo de Medicina</b> (regulación genética,
+        hemoglobina, hierro, fisiología del eritrocito, biometría, inmunidad, hemostasia y grupos sanguíneos). Si algo no te suena, cada fila enlaza al
+        módulo donde se explica. Como la guía se adaptó a un curso de Medicina, los datos <b>humanos</b> van primero y los veterinarios del capítulo
+        original quedan como comparación.
       </p>
 
       <Sec id="patrones" />
@@ -107,7 +119,7 @@ export default function M11() {
               <td>Mieloblasto → promielocito → mielocito → metamielocito → banda → segmentado</td>
               <td>Mielocito (el metamielocito no prolifera)</td>
               <td><T id="g-csf" />, <T id="gm-csf" />, <T id="il3" /></td>
-              <td>Neutrófilo, eosinófilo, basófilo; sangre 12–24 h → tejido conectivo</td>
+              <td>Neutrófilo, eosinófilo, basófilo; sangre &lt; 12 h → tejido 1–2 d (curso; capítulo: 12–24 h y de horas a 2 semanas)</td>
               <td><Link to="/m/granulopoyesis">{displayNumOf(7)}</Link></td>
             </tr>
             <tr>
@@ -124,7 +136,7 @@ export default function M11() {
               <td>CML/PL (UFC-L) → CMLT y CMLB</td>
               <td>Pro-T → pre-T → T (timo) · pro-B → pre-B → B (MO)</td>
               <td>Siguen proliferando en los órganos linfoides secundarios</td>
-              <td>— (el capítulo no detalla los factores linfoides)</td>
+              <td>IL-7 (+ SCF y FLT3L); el capítulo no los detalla: ver la <Link to="/m/regulacion-genetica#receptores">regulación genética</Link></td>
               <td>Linfocitos T, B (→ célula plasmática) y NK</td>
               <td><Link to="/m/linfopoyesis">{displayNumOf(9)}</Link></td>
             </tr>
@@ -181,13 +193,16 @@ export default function M11() {
       </Diagram>
 
       <Sec id="cifras" />
-      <p>Todas las cifras que aparecen en el capítulo, en una sola tabla (útil para tarjetas de memoria):</p>
+      <p>
+        Las cifras que aparecen en el capítulo veterinario original, en una sola tabla (útil para tarjetas de memoria). Cuando la cifra humana o la de
+        los apuntes del curso es distinta, va en la segunda columna («=» si coinciden o el dato no depende de la especie): <b>para el examen manda el curso</b>.
+      </p>
       <div className="table-wrap">
         <table className="data">
-          <thead><tr><th>Valor</th><th>Qué es</th><th>Pág.</th><th>Módulo</th></tr></thead>
+          <thead><tr><th>Valor del capítulo</th><th style={{ background: 'var(--info-soft)' }}>Humano / curso</th><th>Qué es</th><th>Pág.</th><th>Módulo</th></tr></thead>
           <tbody>
             {NUMBERS.map((n, i) => (
-              <tr key={i}><td className="num"><b>{n.v}</b></td><td>{n.what}</td><td className="num">{n.page}</td><td><Link to={`/m/${['kit-de-supervivencia', 'celulas-madre', 'medula-osea', 'hematopoyesis-prenatal', 'hematopoyesis-posnatal', 'regulacion', 'eritropoyesis', 'granulopoyesis', 'monocitopoyesis', 'linfopoyesis', 'trombopoyesis', 'sintesis'][n.mod]}`}>{displayNumOf(n.mod)}</Link></td></tr>
+              <tr key={i}><td className="num"><b>{n.v}</b></td><td className="num" style={{ background: 'var(--info-soft)' }}>{n.hum ?? '='}</td><td>{n.what}</td><td className="num">{n.page}</td><td><Link to={`/m/${['kit-de-supervivencia', 'celulas-madre', 'medula-osea', 'hematopoyesis-prenatal', 'hematopoyesis-posnatal', 'regulacion', 'eritropoyesis', 'granulopoyesis', 'monocitopoyesis', 'linfopoyesis', 'trombopoyesis', 'sintesis'][n.mod]}`}>{displayNumOf(n.mod)}</Link></td></tr>
             ))}
           </tbody>
         </table>
@@ -200,7 +215,7 @@ export default function M11() {
       </p>
       <div className="table-wrap">
         <table className="data">
-          <thead><tr><th>Módulo</th><th>Pregunta que responde</th><th>Se apoya en…</th></tr></thead>
+          <thead><tr><th>Módulo</th><th>Pregunta que responde</th><th>Idea clave</th><th>Se apoya en…</th></tr></thead>
           <tbody>
             {MEDICINA.map((r) => {
               const m = moduleByNum(r.num)
@@ -209,6 +224,7 @@ export default function M11() {
                 <tr key={r.num}>
                   <td><Link to={`/m/${m.slug}`}><b>{displayNumOf(r.num)} · {m.short}</b></Link></td>
                   <td>{r.q}</td>
+                  <td className="small">{r.idea}</td>
                   <td className="small">{r.base.map((b, i) => { const mb = moduleByNum(b); return mb ? <span key={b}>{i > 0 && ', '}<Link to={`/m/${mb.slug}`}>{mb.short}</Link></span> : null })}</td>
                 </tr>
               )
@@ -221,7 +237,7 @@ export default function M11() {
         por citocinas</b>, los mensajes entre servicios; la <b>hemoglobina</b> y el <b>hierro, B12 y folato</b>, el producto y sus materias primas; la
         <b> fisiología del eritrocito</b>, el comportamiento del producto en producción; el <b>hemograma</b>, la monitorización; y la <b>hemostasia</b>, los
         <b> grupos sanguíneos</b> y la <b>inmunidad</b>, los servicios que el producto presta. El mapa completo, con las dependencias, está en el{' '}
-        <Link to="/m/kit-de-supervivencia#mapa">módulo 0</Link>.
+        <Link to="/m/kit-de-supervivencia#mapa">kit de supervivencia (módulo {displayNumOf(0)})</Link>.
       </Callout>
 
       <Sec id="especies" />
@@ -230,7 +246,7 @@ export default function M11() {
         <table className="data">
           <thead><tr><th>Especie / grupo</th><th>Particularidad</th><th>Fuente</th></tr></thead>
           <tbody>
-            <tr style={{ background: 'var(--info-soft)' }}><td><b>Humano</b></td><td>La MO es el órgano hematopoyético desde el 5.º mes de gestación; hasta los ~5 años hay médula roja en todos los huesos y, en el adulto (después de los ~20), solo en los huesos planos y axiales. Los linfocitos B maduran en la MO y los T en el timo. Eritrocito de ~7,5–8 µm que vive ~120 días; plaquetas de 2–3 µm que viven 7–10 días.</td><td>Apuntes del curso; <Cite id="dzierzak-2013" also={['kuter-msd']} /></td></tr>
+            <tr style={{ background: 'var(--info-soft)' }}><td><b>Humano</b></td><td>La MO fetal se coloniza hacia la semana 11–12 posconcepción y domina después de la semana 20 (apuntes del curso: desde el 5.º mes); hasta los ~5 años hay médula roja en todos los huesos y, en el adulto (después de los ~20), solo en los huesos planos y axiales. Los linfocitos B maduran en la MO y los T en el timo. Eritrocito de ~7,5–8 µm que vive ~120 días; plaquetas de 2–3 µm que viven 7–10 días.</td><td>Apuntes del curso; <Cite id="dzierzak-2013" also={['kuter-msd']} /></td></tr>
             <tr><td>Ratón</td><td>Las células reticulares adventicias cubren ~2/3 de la longitud de los sinusoides. Nace con un desarrollo menos avanzado: el hígado mantiene una intensa hematopoyesis al inicio del periodo posnatal.</td><td>PDF págs. 190, 192</td></tr>
             <tr><td>Roedores (algunas especies)</td><td>El bazo mantiene la capacidad hematopoyética durante toda la vida.</td><td>PDF pág. 192</td></tr>
             <tr><td>Perro</td><td>Las células adventicias rodean solo ~1/4 de la superficie sinusoidal, lo que deja más superficie para liberar células a la circulación.</td><td>PDF pág. 190</td></tr>
@@ -330,7 +346,7 @@ export default function M11() {
       </ul>
       <p className="small"><b>Referencias de figuras:</b> Fig. 1: Archivo de la Cátedra de Histología y Embriología, FCV-UNLP. Figs. 2, 4, 5 y 10–12: Méd. Vet. Vanesa Ucedo (VU), FCV-UNLP. Fig. 3: Méd. Vet. S. R. Herrera Sampóns (SRHS), adaptada de Ortiz-Hidalgo y col. Figs. 6 y 13: VU. Fig. 7: SRHS. Fig. 8: SRHS. Fig. 9: A–D: VU; E: SRHS.</p>
       <Callout kind="extra" title="Material añadido en esta guía">
-        Los recuadros verdes «Dato extra», el módulo 0, los tiempos orientativos marcados como tales y los módulos de Medicina humana provienen de conocimiento general de histología y
+        Los recuadros verdes «Dato extra», el kit de supervivencia, los tiempos orientativos marcados como tales y los módulos de Medicina humana provienen de conocimiento general de histología y
         hematología humana y veterinaria, y se han verificado con fuentes externas abiertas (eClinPath, MSD Veterinary Manual, NCBI Bookshelf, revisiones
         científicas) que se citan con números entre corchetes en cada módulo; las «Ampliaciones» se redactaron a partir de esas fuentes. Cuando el PDF y
         una fuente moderna difieren, la guía explica las dos versiones.

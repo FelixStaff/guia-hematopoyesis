@@ -158,7 +158,7 @@ export default function M14() {
       <Callout kind="extra" title="Dato extra: por qué el ácido y la vitamina C ayudan">
         El Fe³⁺ precipita a pH neutro; el ácido gástrico lo mantiene soluble hasta el duodeno, y el ascorbato (vitamina C) lo reduce a
         Fe²⁺, el sustrato del DMT1. Además, la hipoxia del enterocito estabiliza el factor <T id="hif">HIF-2α</T>, que aumenta la absorción
-        intestinal de hierro: el mismo sensor de O₂ que controla la EPO (módulo 5) ajusta la entrada de hierro <Cite id="haase-2013" />.
+        intestinal de hierro: el mismo sensor de O₂ que controla la EPO (<Link to="/m/regulacion#epo-molecular">Regulación</Link>) ajusta la entrada de hierro <Cite id="haase-2013" />.
       </Callout>
 
       {/* ───────────────────────── 4. Transporte y almacenamiento ───────────────────────── */}

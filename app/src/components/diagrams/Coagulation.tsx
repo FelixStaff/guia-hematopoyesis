@@ -205,7 +205,7 @@ export function CascadeExplorer() {
         </div>
         <div className="card" style={{ borderLeft: `4px solid ${ttpaLong ? 'var(--bad)' : 'var(--ok)'}` }}>
           <h4>TTPa <span className="muted" style={{ fontWeight: 400 }}>(intrínseca + común)</span></h4>
-          <p><b style={{ color: ttpaLong ? 'var(--bad)' : 'var(--ok)' }}>{ttpaLong ? 'ALARGADO' : 'normal (≈ 25–35 s)'}</b> · evalúa XII, XI, IX, VIII, X, V, II y fibrinógeno.</p>
+          <p><b style={{ color: ttpaLong ? 'var(--bad)' : 'var(--ok)' }}>{ttpaLong ? 'ALARGADO' : 'normal: 25–30 s (curso; 25–35 s según el laboratorio)'}</b> · evalúa XII, XI, IX, VIII, X, V, II y fibrinógeno.</p>
         </div>
       </div>
 

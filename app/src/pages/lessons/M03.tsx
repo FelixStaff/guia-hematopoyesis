@@ -4,7 +4,7 @@ import { EmbryonicWavesDiagram } from '../../components/diagrams/EmbryonicWaves'
 import { T } from '../../components/ui/Term'
 import { Callout, PdfQuote } from '../../components/ui/Callout'
 import { Tex } from '../../components/ui/Tex'
-import { EmbryoMigration, FetalLiverTree, HemangioblastDiagram, O2Curve, PrenatalTimeline } from '../../components/diagrams/Prenatal'
+import { EmbryoMigration, FetalLiverTree, HemangioblastDiagram, PrenatalTimeline } from '../../components/diagrams/Prenatal'
 import { NicheDiagram } from '../../components/diagrams/PrenatalNiche'
 
 export default function M03() {
@@ -15,7 +15,7 @@ export default function M03() {
         'Nombrar las tres fases de la hematopoyesis prenatal y el órgano protagonista de cada una, y explicar que se solapan.',
         'Ubicar en el calendario humano (semanas posconcepción y de gestación) el inicio del saco vitelino, la AGM, el hígado, el bazo, el timo y la MO, y el momento en que la MO pasa a ser el órgano principal.',
         'Describir el hemangioblasto y por qué los primeros eritrocitos son nucleados, macrocíticos y con hemoglobinas embrionarias.',
-        'Nombrar las hemoglobinas humanas de cada fase (Gower 1, Gower 2, Portland, HbF, HbA, HbA2) con sus cadenas y explicar con la curva de disociación por qué las prenatales tienen más afinidad por el O₂.',
+        'Nombrar las hemoglobinas humanas de cada fase (Gower 1, Gower 2, Portland, HbF, HbA, HbA2) con sus cadenas y explicar de forma cualitativa (P₅₀ y 2,3-DPG) por qué las prenatales tienen más afinidad por el O₂.',
         'Ubicar la región AGM y los demás sitios con endotelio hemogénico, y trazar la migración de las CMHem.',
         'Distinguir las tres oleadas embrionarias (primitiva, pro-definitiva y CMHem) y explicar el origen embrionario de los macrófagos residentes.',
         'Describir la fase hepática en el feto humano y comparar lo que dice el capítulo sobre el ratón y los rumiantes.',
@@ -191,25 +191,16 @@ export default function M03() {
       <p>
         ¿Por qué hace falta una Hb con <b>más afinidad</b>? El feto no respira aire: obtiene O₂ de la sangre materna en la{' '}
         <T id="placenta">placenta</T>, donde la <T id="po2" /> es mucho menor que en el pulmón. Para «robar» O₂ a la Hb materna a esa pO₂ baja, la Hb
-        fetal debe unirse al O₂ con más fuerza. Esto se ve con la curva de disociación, que se modela con la <b>ecuación de Hill</b>:
+        fetal debe unirse al O₂ con más fuerza: a la misma pO₂, la sangre fetal queda más saturada que la materna y el O₂ pasa de la madre
+        al feto. En humanos, la <T id="p50" /> (la pO₂ con el 50 % de saturación) de la Hb fetal es de unos 19 mmHg y la de la adulta, de unos
+        27 mmHg: <b>P₅₀ menor = más afinidad</b> <Cite id="statpearls-hbf" />. La causa es molecular: las cadenas γ de la HbF se unen peor al{' '}
+        <b>2,3-DPG</b> (2,3-difosfoglicerato o 2,3-BPG), una molécula del eritrocito que reduce la afinidad de la Hb por el O₂{' '}
+        <Cite id="statpearls-hbf" />.
       </p>
-      <Tex block>{String.raw`S(p) = \frac{p^{\,n}}{P_{50}^{\,n} + p^{\,n}}`}</Tex>
-      <p className="small">
-        <Tex>S</Tex> = fracción de Hb saturada; <Tex>p</Tex> = pO₂; <Tex>{'P_{50}'}</Tex> = pO₂ con el 50 % de saturación (<T id="p50" />); <Tex>n</Tex> ≈ 2,8 = coeficiente
-        de Hill (cooperatividad: la curva es sigmoidea; 1 sería sin cooperatividad y 4 el máximo teórico para cuatro sitios de unión){' '}
-        <Cite id="jakubowski-hill" />. <b>Más afinidad = <Tex>{'P_{50}'}</Tex> menor = curva desplazada a la izquierda.</b> En humanos, la
-        P₅₀ de la Hb fetal es de unos 19 mmHg y la de la adulta, de unos 27 mmHg <Cite id="statpearls-hbf" />. La HbF tiene más afinidad
-        porque sus cadenas γ se unen peor al <b>2,3-DPG</b> (2,3-difosfoglicerato o 2,3-BPG), una molécula del eritrocito que reduce la
-        afinidad de la Hb por el O₂ <Cite id="statpearls-hbf" />.
-      </p>
-      <Diagram title="Curva de disociación del O₂: Hb embrionaria, fetal y adulta" sub="Esquema propio. Desliza la pO₂ y compara cuánto O₂ carga cada hemoglobina en la placenta y en el pulmón. Cambia a «vaca» para ver valores medidos en un rumiante.">
-        <O2Curve />
-      </Diagram>
-      <Callout kind="analogy">
-        Matemáticamente, una <Tex>{'P_{50}'}</Tex> menor es una traslación del umbral de una función sigmoidea (como bajar el sesgo de una
-        neurona logística): para la misma entrada <Tex>p</Tex>, la salida <Tex>S</Tex> es mayor. En la zona placentaria (la parte empinada
-        de la curva), una diferencia pequeña de <Tex>{'P_{50}'}</Tex> produce una gran diferencia de saturación, y ese gradiente es el que
-        mueve el O₂ de la madre al feto.
+      <Callout kind="concept" title="La curva de disociación, en el módulo de la hemoglobina">
+        La curva sigmoidea, la ecuación de Hill y el simulador que compara la Hb embrionaria, la fetal y la materna (con sus valores en la
+        placenta y en el pulmón) están en <Link to="/m/hemoglobina#oxigeno">Hemoglobina: unión del oxígeno</Link>. Aquí basta la idea
+        cualitativa: la Hb prenatal tiene la curva desplazada a la izquierda respecto de la materna.
       </Callout>
       <Callout kind="veterinaria" title="En veterinaria: las hemoglobinas prenatales por especie (con cautela)">
         <p>
@@ -227,7 +218,8 @@ export default function M03() {
           Además, los rumiantes y los felinos tienen muy poco o nada de 2,3-DPG en sus eritrocitos, con hemoglobinas que se adaptaron a
           funcionar sin él <Cite id="scott1976" />. <b>Corrección</b> (esta guía decía antes otra cosa): la idea de que el perro carece de
           una HbF distinta y depende del 2,3-DPG aparece en textos antiguos, pero no encontré un estudio fetal canino que la confirme; para
-          el caballo y el cerdo sí hay datos funcionales.
+          el caballo y el cerdo sí hay datos funcionales. Las curvas de la vaca se pueden ver con el botón «Vaca» del simulador del módulo{' '}
+          <Link to="/m/hemoglobina#oxigeno">Hemoglobina</Link>.
         </p>
       </Callout>
 
@@ -417,7 +409,7 @@ export default function M03() {
         </p>
         <Tex block>{String.raw`\begin{aligned} \text{EM} &= \{\text{eritroide}, \text{mieloide}\} \\ \text{ML} &= \{\text{mieloide}, \text{linfoide}\} \\ \text{EM} \cap \text{ML} &= \{\text{mieloide}\} \end{aligned}`}</Tex>
         <p>
-          A diferencia de la MO adulta (módulo 4), donde la primera bifurcación separa limpiamente linfoide y mieloide, en el hígado fetal
+          A diferencia de la MO adulta (<Link to="/m/hematopoyesis-posnatal#dos-ramas">hematopoyesis posnatal</Link>), donde la primera bifurcación separa limpiamente linfoide y mieloide, en el hígado fetal
           los destinos se reparten de otro modo. Y los primeros <T id="eritroblasto">eritroblastos</T> hepáticos ya producen eritrocitos{' '}
           <b>anucleados</b>, a diferencia de los eritrocitos embrionarios nucleados del saco vitelino.
         </p>
@@ -493,10 +485,9 @@ export default function M03() {
         entorno que seleccionan qué rama del programa de diferenciación se ejecuta.
       </Callout>
       <Callout kind="ampliacion" title="¿Qué se sabe hoy de esos nichos?">
-        La dicotomía «endostio frente a vasos» del capítulo es la formulación clásica. Hoy se sabe, sobre todo por estudios en ratón, que las
-        señales clave (CXCL12 y SCF) las producen principalmente células reticulares perivasculares (CAR/LepR+) y el endotelio, y que la
-        mayoría de las CMHem adultas son perisinusoidales; la colonización fetal de la MO también depende de CXCL12 y SCF{' '}
-        <Cite id="christensen2004" />. Lo verás en detalle en el módulo de la médula ósea (microambiente y «El nicho de la MO hoy»).
+        La dicotomía «endostio frente a vasos» es la formulación clásica; los nichos del adulto (CAR/LepR+, CXCL12 y SCF) ya los viste en el
+        módulo de la médula ósea (<Link to="/m/medula-osea#microambiente">microambiente medular</Link>). Lo propio de esta etapa: la
+        colonización fetal de la MO también depende de CXCL12 y SCF <Cite id="christensen2004" />.
       </Callout>
 
       <Sec id="comparacion" />
@@ -510,7 +501,7 @@ export default function M03() {
             <tr><td>Ubicación</td><td>Extraembrionaria → intraembrionaria (AGM)</td><td>Intraembrionaria</td><td>Intraembrionaria (dentro de los huesos)</td></tr>
             <tr><td>Célula de origen</td><td>Hemangioblasto; luego endotelio hemogénico</td><td>Progenitores del saco vitelino y CMHem que migraron (desde la AGM)</td><td>CMHem que llegan a la MO y forman nichos</td></tr>
             <tr><td>Productos destacados</td><td>Eritroblastos primitivos <b>nucleados</b> y macrocíticos; macrófagos; células endoteliales</td><td>Todos los linajes; primero eritroblastos → eritrocitos <b>anucleados</b>; primeros linfocitos</td><td>Todos los linajes</td></tr>
-            <tr><td>Relación con los vasos</td><td>Unida al endotelio</td><td><b>Extravascular</b> (sin células endoteliales)</td><td>Cordones entre sinusoides (módulo 2)</td></tr>
+            <tr><td>Relación con los vasos</td><td>Unida al endotelio</td><td><b>Extravascular</b> (sin células endoteliales)</td><td>Cordones entre sinusoides (<Link to="/m/medula-osea">médula ósea</Link>)</td></tr>
             <tr><td>Hemoglobina (humano)</td><td>Embrionarias: Gower 1 (ζ₂ε₂), Gower 2 (α₂ε₂), Portland (ζ₂γ₂)</td><td>Fetal: HbF (α₂γ₂)</td><td>HbF → HbA (α₂β₂) y HbA2 (α₂δ₂) después del nacimiento</td></tr>
             <tr><td>Fin</td><td>Reemplazada por la intraembrionaria</td><td>Humano: cede ante la MO en la segunda mitad de la gestación. Ratón: inicio posnatal; rumiantes: final de la vida fetal. Puede reactivarse en patologías</td><td>Persiste toda la vida</td></tr>
           </tbody>
